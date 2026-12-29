@@ -1,5 +1,6 @@
 import type { Tier } from "./tiers.ts";
 
+/** `fact` says why the answer sits in its tier. */
 export type Answer = { name: string; tier: Tier; aliases: string[]; fact?: string };
 /** A tempting wrong answer, rejected with a short explanation. */
 export type Trap = { name: string; aliases: string[]; reason: string };
@@ -38,7 +39,8 @@ export function spellings(term: { name: string; aliases: string[] }): string[] {
 }
 
 /** Medical opposites that are only a letter or two apart. Never suggest one for the other. */
-const OPPOSITES = [["hypo", "hyper"], ["tachy", "brady"], ["intra", "inter"], ["macro", "micro"], ["ectomy", "otomy"]];
+const OPPOSITES = [["hypo", "hyper"], ["tachy", "brady"], ["intra", "inter"], ["macro", "micro"], ["ectomy", "otomy"],
+  ["primary", "secondary"], ["acute", "chronic"], ["left", "right"]];
 
 export function areOpposites(a: string, b: string): boolean {
   return OPPOSITES.some(([x, y]) =>
@@ -57,6 +59,24 @@ export function distance(a: string, b: string): number {
   return d[a.length][b.length];
 }
 
+/** Same words in any order, singular or plural: "carcinoma of the anal sac" is "anal sac carcinoma". */
+const wordKey = (s: string) => s.split(" ").filter((w) => !/^(of|the|in|a|an|and|with|due|to|from)$/.test(w))
+  .map((w) => (w.length > 3 ? w.replace(/(?<![sui])s$/, "") : w)).sort().join(" ");
+
+/** Words too general to identify an answer on their own. */
+const GENERAL = new Set(("disease syndrome disorder condition infection infections deficiency toxicosis toxicity poisoning failure "
+  + "carcinoma adenocarcinoma sarcoma chronic secondary primary bacterial inflammation inflammatory congenital idiopathic").split(" "));
+
+/** The same medical root with a different ending ("granulomatosis", "granulomatous"), or a shared distinctive word. */
+function sharesRoot(a: string, b: string): boolean {
+  const words = (s: string) => s.split(" ").filter((w) => w.length >= 7 && !GENERAL.has(w));
+  return words(a).some((x) => words(b).some((y) => {
+    let n = 0;
+    while (n < x.length && x[n] === y[n]) n++;
+    return x === y || (n >= 9 && n >= 0.7 * Math.max(x.length, y.length));
+  }));
+}
+
 const allowance = (length: number) => (length < 5 ? 0 : length < 9 ? 1 : 2);
 
 /**
@@ -72,6 +92,9 @@ export function checkAnswer(prompt: Prompt, raw: string, knownTerms: ReadonlySet
     if (spellings(a).includes(typed)) return { status: "accepted", name: a.name, tier: a.tier, fact: a.fact };
   }
   for (const t of prompt.traps) if (spellings(t).includes(typed)) return { status: "rejected", reason: t.reason };
+  const key = wordKey(typed);
+  const reordered = prompt.answers.filter((a) => spellings(a).some((s) => wordKey(s) === key));
+  if (reordered.length === 1) return { status: "accepted", name: reordered[0].name, tier: reordered[0].tier, fact: reordered[0].fact };
   if (knownTerms.has(typed)) return { status: "rejected" };
 
   let best = Infinity;
@@ -86,5 +109,8 @@ export function checkAnswer(prompt: Prompt, raw: string, knownTerms: ReadonlySet
   }
   if (matches.size === 1) return { status: "suggest", suggestion: [...matches.values()][0] };
   if (matches.size > 1) return { status: "rejected", reason: "That is close to more than one answer. Check your spelling." };
+  // Last resort: point to the one answer built on the same root, and let the player decide.
+  const related = prompt.answers.filter((a) => spellings(a).some((s) => !areOpposites(typed, s) && sharesRoot(typed, s)));
+  if (related.length === 1) return { status: "suggest", suggestion: normalize(related[0].name) };
   return { status: "rejected" };
 }

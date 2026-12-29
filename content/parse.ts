@@ -4,7 +4,7 @@ import type { Tier } from "../lib/tiers.ts";
 const CODES: Record<string, Tier> = { h: "horse", p: "painted", m: "mule", z: "zebra", o: "okapi", q: "quagga" };
 
 /**
- * One answer per line:   tier | Name | alias; alias | fact (optional)
+ * One answer per line:   tier | Name | alias; alias | why it is in that tier
  * One trap per line:     x    | Name | alias; alias | why it is wrong
  */
 export function prompt(id: string, text: string, scope: string, lines: string): Prompt {

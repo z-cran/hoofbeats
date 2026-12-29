@@ -47,6 +47,24 @@ test("typos are suggested, never scored", () => {
   assert.deepEqual(check("ruminant", "girafe"), { status: "suggest", suggestion: "giraffe" });
 });
 
+test("the vet's rejected answers now count", () => {
+  for (const [typed, name] of [["granulomatosis", "Granulomatous disease"], ["osteolytic sarcoma", "Osteolytic bone disease"]]) {
+    const r = check("dog-hypercalcemia", typed);
+    assert.equal(r.status === "accepted" && r.name, name);
+  }
+});
+
+test("word order and plurals do not matter", () => {
+  for (const [id, typed] of [["dog-hypercalcemia", "carcinoma of the anal sac"], ["dog-hypercalcemia", "lymphomas"], ["horse-colic", "impaction of the large colon"], ["horse-colic", "inguinal hernias"]]) {
+    assert.notEqual(check(id, typed).status, "rejected", typed);
+  }
+});
+
+test("a different ending on the same root is suggested, not rejected", () => {
+  assert.deepEqual(check("dog-tick-borne", "hepatozoonotic infection"), { status: "suggest", suggestion: "hepatozoonosis" });
+  assert.equal(check("horse-colic", "large colon displacement").status, "rejected"); // two answers fit
+});
+
 test("medical opposites are never suggested for each other", () => {
   assert.ok(areOpposites("hyperglycemia", "hypoglycemia"));
   assert.equal(check("seizure-cause", "hyperglycemia").status, "rejected");

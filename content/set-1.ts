@@ -17,8 +17,8 @@ z | Dehydration | hemoconcentration
 z | Normal growth | growth; puppy; young dog; being a puppy; young age
 z | Blastomycosis | blasto
 z | Fungal infection | fungal disease; systemic mycosis
-z | Granulomatous disease | granulomatous inflammation
-z | Osteolytic bone disease | osteolysis; osteomyelitis; bone lysis; bone metastasis
+z | Granulomatous disease | granulomatous inflammation; granulomatosis; granuloma; granulomas
+z | Osteolytic bone disease | osteolysis; osteomyelitis; bone lysis; bone metastasis; bone cancer; bone tumor; osteosarcoma; osteolytic sarcoma; osteolytic tumor; osteolytic lesions; lytic bone lesions; osteolytic disease; metastatic bone tumor
 z | Calcium supplementation | calcium supplements; calcium gluconate; excess calcium
 z | Laboratory error | lab error; spurious; lipemia; artifact
 z | Leukemia |

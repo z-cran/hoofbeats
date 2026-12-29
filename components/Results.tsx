@@ -52,6 +52,7 @@ export default function Results({ puzzle, title, results, history, onReplay }: P
       </section>
 
       <h2 className="striped">Every answer</h2>
+      <p className="tier-note">Tiers are our estimate of how readily people think of an answer, not how common or serious it is.</p>
       {results.map((r, i) => (
         <details key={r.promptId} className="sheet card">
           <summary><Animal kind={r.tier ?? "miss"} />
@@ -61,8 +62,9 @@ export default function Results({ puzzle, title, results, history, onReplay }: P
           {[...TIER_IDS].reverse().map((t) => {
             const found = puzzle.prompts[i].answers.filter((a) => a.tier === t);
             return <div key={t} className="tier-row"><h3><Animal kind={t} />{TIERS[t].name}</h3>
-              <p>{found.map((a, n) => <span key={a.name}><span className={a.name === r.answer ? "yours" : undefined}>{a.name}</span>{n < found.length - 1 ? ", " : ""}</span>)}
-                {found[0]?.fact && <em>{found[0].fact}</em>}</p></div>;
+              <ul className={found.some((a) => a.fact) ? "why" : "names"}>{found.map((a) => (
+                <li key={a.name}><b className={a.name === r.answer ? "yours" : undefined}>{a.name}</b>{a.fact && <span>{a.fact}</span>}</li>))}
+              </ul></div>;
           })}
         </details>
       ))}

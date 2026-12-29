@@ -144,6 +144,9 @@ form button { margin:3px; }
 .sheet > p { padding-block:.4rem; }
 .tier-row { display:grid; grid-template-columns:10rem 1fr; gap:.75rem; padding-block:.75rem; border-top:2px solid var(--lilac); }
 .tier-row h3 { font-size:1rem; font-weight:800; display:flex; gap:.6rem; align-items:center; align-self:start; } .tier-row h3 .px { --px:2px; }
+.tier-row ul { list-style:none; margin:0; padding:0; display:grid; gap:.6rem; line-height:1.4; } .why span { display:block; color:var(--dim); }
+.tier-row .names { display:block; } .names li { display:inline; } .names b:not(.yours) { font-weight:inherit; } .names li:not(:last-child)::after { content:", "; }
+.tier-note { color:var(--dim); }
 .yours { background:var(--butter); font-weight:800; padding-inline:.3rem; }
 em { display:block; font-style:normal; color:var(--dim); margin-top:.25rem; }
 
