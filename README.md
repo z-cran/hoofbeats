@@ -22,6 +22,12 @@ npm run build
 
 Every push to `main` runs `.github/workflows/pages.yml`, which tests, builds a static site into `out/` and publishes it to GitHub Pages. The site is public even if the repo is private.
 
+## Analytics
+
+[GoatCounter](https://www.goatcounter.com) counts page views, visitors and their countries, without cookies. The dashboard is at <https://hoofbeats.goatcounter.com>. Only the deployed site is counted: `.github/workflows/pages.yml` sets the site code in `NEXT_PUBLIC_GOATCOUNTER_CODE`, and without it the script is not loaded.
+
+`components/Analytics.tsx` sends the page's path, the site the visitor came from and the screen width. It leaves out the query string, so challenge scores are not sent. Answers and game scores are not sent either. To leave out your own visits, open the live site once with `#toggle-goatcounter` at the end of the address.
+
 ## How it works
 
 - `content/set-*.ts`: the prompts and answers. Days cycle through the sets, changing at midnight US Eastern.
@@ -78,4 +84,4 @@ Players can also tap **This should count** beside a rejected guess to share it, 
 
 ## Left out on purpose
 
-No accounts, database, leaderboard or analytics. Scores are kept on the device. The answer lists ship with the page, so a determined player can read them. Move answer checks to a server before adding a leaderboard.
+No accounts, database or leaderboard. Scores are kept on the device. The answer lists ship with the page, so a determined player can read them. Move answer checks to a server before adding a leaderboard.
