@@ -2,19 +2,22 @@
 import Link from "next/link";
 import { useState } from "react";
 import { streak } from "@/lib/day";
-import { SETS } from "@/lib/game";
+import { points } from "@/lib/progress";
 import { ROUNDS, TIER_IDS, TIERS } from "@/lib/tiers";
-import { points, type Puzzle, type Result } from "./Game";
+import { ChallengeResult } from "./Challenge";
+import type { Puzzle, Result } from "./Game";
 import Mascot, { Clouds, Confetti, Meadow, type Mood } from "./Mascot";
+import Menu from "./Menu";
 import { Animal } from "./Pixel";
+import ReportGuess from "./ReportGuess";
+import Sources from "./Sources";
 
-type Props = { puzzle: Puzzle; title: string; results: Result[]; history: Record<string, number>; onReplay?: () => void };
+type Props = { puzzle: Puzzle; title: string; results: Result[]; history: Record<string, number>; beat: number | null; onReplay?: () => void };
 
-export default function Results({ puzzle, title, results, history, onReplay }: Props) {
+export default function Results({ puzzle, title, results, history, beat, onReplay }: Props) {
   const [message, setMessage] = useState("");
   const score = points(results);
   const days = streak(history, puzzle.date);
-  const nextSet = (puzzle.set % SETS.length) + 1;
 
   const copy = async (text: string, done: string) => {
     try { await navigator.clipboard.writeText(text); setMessage(done); }
@@ -40,15 +43,16 @@ export default function Results({ puzzle, title, results, history, onReplay }: P
         <p className="kicker">{title}</p>
         <h1><span className="num">{score}</span> points</h1>
         <p className="lede">You got {(score * 10).toLocaleString("en-US")} meters from the herd.</p>
-        {!puzzle.practice && <p>{days}-day streak. New prompts at midnight Eastern.</p>}
+        {puzzle.mode === "daily" && <p>{days}-day streak. New prompts at midnight Eastern.</p>}
         <div className="actions">
           <button className="primary" onClick={() => copy(share, "Result copied. It contains no answers.")}>Copy result</button>
           <button onClick={() => copy(notes, "Playtest notes copied. They include your answers.")}>Copy playtest notes</button>
           {onReplay && <button onClick={onReplay}>Play again</button>}
-          <Link className="button" href={`/?set=${nextSet}`}>{puzzle.practice ? `Practice set ${nextSet}` : "Practice another set"}</Link>
-          {puzzle.practice && <Link className="button" href="/">Today’s set</Link>}
+          <Link className="button" href="/past">Play a past day</Link>
+          {puzzle.mode !== "daily" && <Link className="button" href="/">Today’s set</Link>}
         </div>
         <p role="status" className="note">{message}</p>
+        <ChallengeResult puzzle={puzzle} score={score} beat={beat} />
       </section>
 
       <h2 className="striped">Every answer</h2>
@@ -58,7 +62,7 @@ export default function Results({ puzzle, title, results, history, onReplay }: P
           <summary><Animal kind={r.tier ?? "miss"} />
             <span><small>{puzzle.prompts[i].text}</small><b>{r.answer ?? "No answer"}</b></span>
             <b className="num">{r.tier ? TIERS[r.tier].points : 0}</b></summary>
-          {r.tried.length > 0 && <p>Not accepted: {r.tried.join(", ")}</p>}
+          <ReportGuess prompt={puzzle.prompts[i]} tried={r.tried} />
           {[...TIER_IDS].reverse().map((t) => {
             const found = puzzle.prompts[i].answers.filter((a) => a.tier === t);
             return <div key={t} className="tier-row"><h3><Animal kind={t} />{TIERS[t].name}</h3>
@@ -66,8 +70,10 @@ export default function Results({ puzzle, title, results, history, onReplay }: P
                 <li key={a.name}><b className={a.name === r.answer ? "yours" : undefined}>{a.name}</b>{a.fact && <span>{a.fact}</span>}</li>))}
               </ul></div>;
           })}
+          <Sources promptId={r.promptId} />
         </details>
       ))}
+      <Menu />
       <p className="fine">Prototype. Answers have not been reviewed by a veterinarian. This is a game, not clinical guidance.</p>
     </main>
   );

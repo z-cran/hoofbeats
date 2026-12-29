@@ -13,3 +13,7 @@ export const setForDay = (day: number) => ((day - 1) % SETS.length) + 1;
 export function getSet(number: number): Prompt[] | undefined {
   return Number.isInteger(number) ? SETS[number - 1] : undefined;
 }
+/** The set a prompt belongs to, or undefined if it has been removed. */
+export function setNumberOf(promptId: string): number | undefined {
+  return SETS.findIndex((set) => set.some((p) => p.id === promptId)) + 1 || undefined;
+}

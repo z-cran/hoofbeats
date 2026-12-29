@@ -1,17 +1,22 @@
 "use client";
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
-import { dayNumber, easternDate } from "@/lib/day";
-import { getSet, KNOWN_TERMS, setForDay } from "@/lib/game";
+import { dayNumber, easternDate, EPOCH, isDate } from "@/lib/day";
+import { getSet, KNOWN_TERMS, setForDay, setNumberOf } from "@/lib/game";
 import { checkAnswer, type Prompt } from "@/lib/match";
+import { load, loadHistory, points, recordGame, store, type Mode } from "@/lib/progress";
+import { cue } from "@/lib/sound";
 import { ANSWER_MS, MAX_ANSWER_LENGTH, PREVIEW_MS, ROUNDS, TIERS, type Tier } from "@/lib/tiers";
+import { ChallengeBanner } from "./Challenge";
 import Mascot, { Burst, Clouds, Meadow, moodFor, type Mood } from "./Mascot";
+import Menu from "./Menu";
 import { Animal, Hoofprint, Sprite } from "./Pixel";
 import Results from "./Results";
 import { HOOF } from "./sprites";
 
 export type Puzzle = {
-  date: string; day: number; set: number; practice: boolean;
+  /** The day being played. For a practice set, the date it was opened. */
+  date: string; day: number; set: number; mode: Mode;
   prompts: Prompt[];
 };
 /** `tried` keeps rejected guesses on this device, for playtest notes. */
@@ -20,26 +25,24 @@ type Phase = "intro" | "preview" | "answering" | "feedback" | "done";
 type Saved = { phase: Phase; results: Result[]; endsAt: number; tried: string[] };
 
 const FRESH: Saved = { phase: "intro", results: [], endsAt: 0, tried: [] };
-const HISTORY = "hoofbeats:history";
+const saveKey = (p: Puzzle) => (p.mode === "practice" ? `hoofbeats:set:${p.set}` : `hoofbeats:day:${p.date}`);
 
-export const points = (results: Result[]) => results.reduce((sum, r) => sum + (r.tier ? TIERS[r.tier].points : 0), 0);
-
-function load<T>(key: string, fallback: T): T {
-  try { return JSON.parse(localStorage.getItem(key) ?? "null") ?? fallback; } catch { return fallback; }
-}
-function store(key: string, value: unknown) {
-  try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* private mode: play on without saving */ }
-}
-
-/** `set` picks a practice set. Null means today's set. */
-function loadPuzzle(set: string | null): Puzzle | null {
-  const date = easternDate(), day = dayNumber(date);
-  const number = set === null ? setForDay(day) : Number(set);
-  const prompts = getSet(number);
-  return prompts ? { date, day, set: number, practice: set !== null, prompts } : null;
+/** `/` is today, `?day=2026-12-28` an earlier day and `?set=2` a set on its own. */
+function loadPuzzle(set: string | null, asked: string | null): { puzzle: Puzzle; saved: Saved } | null {
+  const today = easternDate();
+  const mode: Mode = set !== null ? "practice" : asked && asked !== today ? "past" : "daily";
+  const date = mode === "past" ? asked! : today;
+  if (mode === "past" && (!isDate(date) || date > today || date < EPOCH)) return null;
+  const day = dayNumber(date);
+  const puzzle: Puzzle = { date, day, set: set !== null ? Number(set) : setForDay(day), mode, prompts: [] };
+  const saved = load(saveKey(puzzle), FRESH);
+  // Adding sets can change which one falls on a day. A game already started keeps its own.
+  if (saved.results.length) puzzle.set = setNumberOf(saved.results[0].promptId) ?? puzzle.set;
+  const prompts = getSet(puzzle.set);
+  return prompts ? { puzzle: { ...puzzle, prompts }, saved } : null;
 }
 
-export default function Game({ set }: { set: string | null }) {
+export default function Game({ set, day = null, beat = null }: { set: string | null; day?: string | null; beat?: number | null }) {
   const [puzzle, setPuzzle] = useState<Puzzle | null>(null);
   const [failed, setFailed] = useState(false);
   const [game, setGame] = useState<Saved>(FRESH);
@@ -51,21 +54,20 @@ export default function Game({ set }: { set: string | null }) {
   const input = useRef<HTMLInputElement>(null);
   const next = useRef<HTMLButtonElement>(null);
 
-  const saveKey = puzzle && (puzzle.practice ? `hoofbeats:set:${puzzle.set}` : `hoofbeats:day:${puzzle.date}`);
   const update = useCallback((state: Saved) => {
     setGame(state);
-    if (saveKey) store(saveKey, state);
-  }, [saveKey]);
+    if (puzzle) store(saveKey(puzzle), state);
+  }, [puzzle]);
 
   useEffect(() => {
     // Runs in the browser only: the date and saved progress are not known at build time.
-    const p = loadPuzzle(set);
-    if (!p) return setFailed(true);
-    setGame(load(p.practice ? `hoofbeats:set:${p.set}` : `hoofbeats:day:${p.date}`, FRESH));
-    setHistory(load(HISTORY, {}));
+    const found = loadPuzzle(set, day);
+    if (!found) return setFailed(true);
+    setGame(found.saved);
+    setHistory(loadHistory());
     setNow(Date.now());
-    setPuzzle(p);
-  }, [set]);
+    setPuzzle(found.puzzle);
+  }, [set, day]);
 
   const round = game.phase === "feedback" ? game.results.length - 1 : game.results.length;
   const prompt = puzzle?.prompts[round];
@@ -75,6 +77,7 @@ export default function Game({ set }: { set: string | null }) {
   const finishRound = useCallback((r: Pick<Result, "answer" | "tier" | "fact">, tried: string[]) => {
     if (!prompt) return;
     setDraft(""); setNote(""); setSuggestion(null);
+    cue(r.tier ? "accept" : "miss", r.tier ?? undefined);
     update({ phase: "feedback", results: [...game.results, { promptId: prompt.id, ...r, tried }], endsAt: 0, tried: [] });
   }, [game, prompt, update]);
 
@@ -85,9 +88,10 @@ export default function Game({ set }: { set: string | null }) {
     if (!typed) { if (late) finishRound({ answer: null, tier: null }, game.tried); return; }
     const r = checkAnswer(prompt, typed, KNOWN_TERMS);
     if (r.status === "accepted") return finishRound({ answer: r.name, tier: r.tier, fact: r.fact }, game.tried);
-    if (r.status === "suggest") { setDraft(typed); setSuggestion(r.suggestion); return; }
+    if (r.status === "suggest") { cue("suggest"); setDraft(typed); setSuggestion(r.suggestion); return; }
     const tried = game.tried.includes(typed) ? game.tried : [...game.tried, typed];
     if (late) return finishRound({ answer: null, tier: null }, tried);
+    cue("reject");
     update({ ...game, tried });
     setDraft("");
     setNote(r.reason ?? `“${typed}” is not on our list. Try another.`);
@@ -113,26 +117,28 @@ export default function Game({ set }: { set: string | null }) {
     if (game.phase === "feedback") next.current?.focus();
   }, [game.phase, suggestion]);
 
-  const startRound = () => { const t = Date.now(); setNow(t); update({ ...game, phase: "preview", endsAt: t + PREVIEW_MS }); };
+  const seconds = Math.ceil(left / 1000);
+  useEffect(() => { if (game.phase === "answering" && seconds > 0 && seconds <= 5) cue("tick"); }, [game.phase, seconds]);
+
+  const startRound = () => { cue("start"); const t = Date.now(); setNow(t); update({ ...game, phase: "preview", endsAt: t + PREVIEW_MS }); };
   const advance = () => {
     if (!puzzle) return;
     if (game.results.length < ROUNDS) return startRound();
-    if (!puzzle.practice) {
-      const updated = { ...load<Record<string, number>>(HISTORY, {}), [puzzle.date]: points(game.results) };
-      store(HISTORY, updated); setHistory(updated);
-    }
+    recordGame({ mode: puzzle.mode, date: puzzle.date, set: puzzle.set, results: game.results });
+    setHistory(loadHistory());
+    cue("finish");
     update({ ...game, phase: "done" });
   };
 
   if (failed) return (
-    <main className="center"><Clouds /><Mascot mood="curious" /><h1>There is no set {set}</h1><p><Link className="button primary" href="/">Play today’s set</Link></p></main>
+    <main className="center"><Clouds /><Mascot mood="curious" /><h1>{set !== null ? `There is no set ${set}` : "That day isn’t available"}</h1><p><Link className="button primary" href="/">Play today’s set</Link></p></main>
   );
   if (!puzzle) return <main className="center"><Clouds /><Mascot mood="idle" /><p role="status">Loading today’s prompts…</p></main>;
-  const title = puzzle.practice ? `Practice set ${puzzle.set}` : `Day ${puzzle.day}`;
+  const title = puzzle.mode === "practice" ? `Practice set ${puzzle.set}` : `Day ${puzzle.day}`;
 
   if (game.phase === "done") return (
-    <Results puzzle={puzzle} title={title} results={game.results} history={history}
-      onReplay={puzzle.practice ? () => update(FRESH) : undefined} />
+    <Results puzzle={puzzle} title={title} results={game.results} history={history} beat={beat}
+      onReplay={puzzle.mode !== "daily" ? () => update(FRESH) : undefined} />
   );
 
   if (game.phase === "intro") return (
@@ -142,6 +148,7 @@ export default function Game({ set }: { set: string | null }) {
         <h1>Hoofbeats</h1>
         <p className="lede">Most people think horses. You’re after zebras.</p>
         <p>Seven veterinary prompts, {ANSWER_MS / 1000} seconds each. Any correct answer scores, and the rarer it is, the farther you get from the herd.</p>
+        {beat !== null && <ChallengeBanner beat={beat} />}
         <button className="primary" onClick={startRound}>Start {title.toLowerCase()}</button>
         <details><summary>How scoring works</summary>
           <ul className="tiers">{Object.entries(TIERS).map(([id, t]) => (
@@ -149,6 +156,7 @@ export default function Game({ set }: { set: string | null }) {
           </ul>
           <p>Wrong guesses are free until time runs out. Your first accepted answer is final.</p>
         </details>
+        <Menu />
         <p className="fine">Prototype. Answers have not been reviewed by a veterinarian. This is a game, not clinical guidance.</p>
       </div>
     </main>
