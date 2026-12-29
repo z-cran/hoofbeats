@@ -1,0 +1,90 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { SETS, KNOWN_TERMS, findPrompt, setForDay } from "../lib/game.ts";
+import { areOpposites, checkAnswer, distance, normalize, spellings } from "../lib/match.ts";
+import { dayNumber, easternDate, streak } from "../lib/day.ts";
+import { ROUNDS, TIER_IDS } from "../lib/tiers.ts";
+
+const check = (id: string, answer: string) => checkAnswer(findPrompt(id)!, answer, KNOWN_TERMS);
+
+test("every set has seven prompts with unique ids", () => {
+  for (const set of SETS) assert.equal(set.length, ROUNDS);
+  const ids = SETS.flat().map((p) => p.id);
+  assert.equal(new Set(ids).size, ids.length);
+});
+
+for (const p of SETS.flat()) {
+  test(`content: ${p.id}`, () => {
+    for (const tier of TIER_IDS) assert.ok(p.answers.some((a) => a.tier === tier), `no ${tier} answer`);
+    const gems = p.answers.filter((a) => a.tier === "quagga");
+    assert.equal(gems.length, 1);
+    assert.ok(gems[0].fact);
+    const owner = new Map<string, string>();
+    for (const term of [...p.answers, ...p.traps]) for (const s of spellings(term)) {
+      assert.ok(s, `empty spelling for ${term.name}`);
+      assert.ok(!owner.has(s) || owner.get(s) === term.name, `"${s}" belongs to ${owner.get(s)} and ${term.name}`);
+      owner.set(s, term.name);
+    }
+  });
+}
+
+test("accepts aliases, UK spelling, punctuation and case", () => {
+  for (const [id, typed, name] of [
+    ["dog-hypercalcemia", "  ADDISON’S ", "Addison's disease"],
+    ["dog-tick-borne", "lyme", "Lyme disease"],
+    ["cattle-infectious", "bovine viral diarrhoea", "Bovine viral diarrhea"],
+    ["seizure-cause", "hypoglycaemia", "Hypoglycemia"],
+    ["suture-pattern", "Bühner", "Buhner"],
+    ["seizure-cause", "xylitol poisoning", "Xylitol toxicosis"],
+  ]) {
+    const r = check(id, typed);
+    assert.equal(r.status === "accepted" && r.name, name, typed);
+  }
+});
+
+test("typos are suggested, never scored", () => {
+  assert.deepEqual(check("dog-hypercalcemia", "lymphmoa"), { status: "suggest", suggestion: "lymphoma" });
+  assert.deepEqual(check("ruminant", "girafe"), { status: "suggest", suggestion: "giraffe" });
+});
+
+test("medical opposites are never suggested for each other", () => {
+  assert.ok(areOpposites("hyperglycemia", "hypoglycemia"));
+  assert.equal(check("seizure-cause", "hyperglycemia").status, "rejected");
+  assert.equal(check("seizure-cause", "hypercalcemia").status, "rejected");
+  assert.equal(check("dog-hypercalcemia", "hypoparathyroidism").status, "rejected");
+  assert.equal(check("seizure-cause", "hypotension").status, "rejected");
+});
+
+test("traps explain themselves; blanks and nonsense are rejected", () => {
+  const r = check("ruminant", "llama");
+  assert.ok(r.status === "rejected" && r.reason?.includes("pseudoruminants"));
+  assert.deepEqual(check("ruminant", "  !! "), { status: "rejected" });
+  assert.deepEqual(check("ruminant", "toaster"), { status: "rejected" });
+});
+
+test("a real term from another prompt is not treated as a typo", () => {
+  // Medetomidine and detomidine are different drugs two letters apart.
+  const r = check("sedation-anesthesia-drug", "detomidine");
+  assert.equal(r.status === "accepted" && r.name, "Detomidine");
+  assert.equal(check("suture-pattern", "senn").status, "rejected");
+});
+
+test("helpers", () => {
+  assert.equal(distance("lymphmoa", "lymphoma"), 1);
+  assert.equal(normalize("The Père David's Deer"), "pere davids deer");
+});
+
+test("days change at midnight Eastern and cycle through sets", () => {
+  assert.equal(easternDate(new Date("2026-12-29T04:59:00Z")), "2026-12-28");
+  assert.equal(easternDate(new Date("2026-12-29T05:00:00Z")), "2026-12-29");
+  assert.equal(dayNumber("2026-12-28"), 1);
+  assert.equal(dayNumber("2027-01-01"), 5);
+  assert.deepEqual([1, 2, 3].map(setForDay), [1, 2, 1]);
+});
+
+test("streaks survive until the next day is missed", () => {
+  const played = { "2026-12-28": 200, "2026-12-29": 0 };
+  assert.equal(streak(played, "2026-12-29"), 2);
+  assert.equal(streak(played, "2026-12-30"), 2);
+  assert.equal(streak(played, "2026-12-31"), 0);
+});
