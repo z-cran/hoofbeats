@@ -26,7 +26,7 @@ export default function ClearData({ stats }: { stats: Stats }) {
           <p>This deletes everything Hoofbeats has saved in this browser:</p>
           <ul>
             <li>{games ? `${games === 1 ? "Your 1 daily score" : `All ${games} daily scores`}, your current streak (${days(stats.current)}) and your best streak (${days(stats.best)})` : "Your daily scores and streaks"}</li>
-            <li>Your past-day and practice scores</li>
+            <li>Your past-day, shuffle and practice scores</li>
             <li>Your answers, and any game you haven’t finished</li>
             <li>Your herd, Quagga collection and zebra outfits</li>
             <li>Your sound setting</li>

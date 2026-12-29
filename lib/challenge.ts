@@ -1,3 +1,4 @@
+import { hasDay, type Mode } from "./progress.ts";
 import { ROUNDS, TIERS } from "./tiers.ts";
 
 /** Every total that seven rounds can add up to. */
@@ -11,14 +12,14 @@ const POSSIBLE = (() => {
 /** Links can be edited by hand. A score nobody could get is ignored, and the game plays as usual. */
 export const validBeat = (beat: number | null) => (beat !== null && POSSIBLE.has(beat) ? beat : null);
 
-type Played = { mode: "daily" | "past" | "practice"; date: string; set: number };
+type Played = { mode: Mode; date: string; set: number };
 /** The set goes along with the day, because adding sets changes which one a day gets.
  * `home` is the address of the game page, with or without its slash or query. */
 export function challengeUrl(home: string, { mode, date, set }: Played, score: number): string {
   const url = new URL(home);
   url.pathname = url.pathname.replace(/\/*(index\.html)?$/, "") + "/";
   url.hash = "";
-  url.search = String(new URLSearchParams({ ...(mode === "practice" ? { set: String(set) } : { day: date, dayset: String(set) }), beat: String(score) }));
+  url.search = String(new URLSearchParams({ ...(hasDay(mode) ? { day: date, dayset: String(set) } : { set: String(set) }), beat: String(score) }));
   return url.href;
 }
 

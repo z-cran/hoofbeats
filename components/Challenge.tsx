@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { challengeUrl, validBeat, verdict } from "@/lib/challenge";
-import type { Mode } from "@/lib/progress";
+import { hasDay, type Mode } from "@/lib/progress";
 import s from "./Challenge.module.css";
 import type { Puzzle } from "./Game";
 import { Sprite } from "./Pixel";
@@ -58,7 +58,7 @@ function Send({ puzzle, score, label }: { puzzle: Puzzle; score: number; label: 
   const send = async () => {
     // Results are only shown on the game page, so its address already includes the base path.
     const url = challengeUrl(location.href, puzzle, score);
-    const text = `I got ${score} on Hoofbeats${puzzle.mode === "practice" ? "" : ` Day ${puzzle.day}`}. Can you beat it?`;
+    const text = `I got ${score} on Hoofbeats${hasDay(puzzle.mode) ? ` Day ${puzzle.day}` : ""}. Can you beat it?`;
     setMessage(""); setLink("");
     if (navigator.share) {
       try { return await navigator.share({ text, url }); }

@@ -5,7 +5,8 @@ import { dayNumber, easternDate, EPOCH, isDate } from "@/lib/day";
 import { couldBeSetFor, isSet, loadSet, setForDay, setOfResults } from "@/lib/catalog";
 import { checkAnswer, termsIn, type Prompt } from "@/lib/match";
 import { spoilsToday } from "@/lib/past";
-import { load, loadHistory, loadLog, points, recordGame, store, type Mode } from "@/lib/progress";
+import { hasDay, load, loadHistory, loadLog, points, recordGame, store, type Mode } from "@/lib/progress";
+import { dealSet } from "@/lib/shuffle";
 import { cue } from "@/lib/sound";
 import { ANSWER_MS, MAX_ANSWER_LENGTH, PREVIEW_MS, ROUNDS, TIERS, type Tier } from "@/lib/tiers";
 import { ChallengeBanner } from "./Challenge";
@@ -17,20 +18,24 @@ import { MuteButton } from "./SoundToggle";
 import { HOOF } from "./sprites";
 
 export type Puzzle = {
-  /** The day being played. For a practice set, the date it was opened. */
+  /** The day being played. For a practice or shuffled set, the date it was opened. */
   date: string; day: number; set: number; mode: Mode;
+  /** Shuffle only: the player has finished every set it could offer, so this is one they know. */
+  repeat?: boolean;
   prompts: Prompt[];
 };
 /** `tried` keeps rejected guesses on this device, for playtest notes. */
 export type Result = { promptId: string; answer: string | null; tier: Tier | null; fact?: string; tried: string[] };
 type Phase = "intro" | "preview" | "answering" | "feedback" | "done";
-/** `recorded`: already in the player's log, which happens as soon as the last round ends. */
-type Saved = { phase: Phase; results: Result[]; endsAt: number; tried: string[]; recorded?: boolean };
+/** `recorded`: already in the player's log, which happens as soon as the last round ends.
+ * `set`: the set shuffle dealt, kept until the results can tell. */
+type Saved = { phase: Phase; results: Result[]; endsAt: number; tried: string[]; recorded?: boolean; set?: number };
 
 const FRESH: Saved = { phase: "intro", results: [], endsAt: 0, tried: [] };
 /** Ignore presses this soon after focus moves to a button: they were meant for the answer box. */
 const SETTLE_MS = 600;
-const saveKey = (p: Puzzle) => (p.mode === "practice" ? `hoofbeats:set:${p.set}` : `hoofbeats:day:${p.date}`);
+const saveKey = (p: Pick<Puzzle, "mode" | "set" | "date">) =>
+  p.mode === "shuffle" ? "hoofbeats:shuffle" : hasDay(p.mode) ? `hoofbeats:day:${p.date}` : `hoofbeats:set:${p.set}`;
 
 const readRaw = (key: string) => { try { return localStorage.getItem(key); } catch { return null; } };
 
@@ -52,10 +57,24 @@ async function loadPuzzle(set: string | null, asked: string | null, dayset: numb
   return { puzzle: { ...puzzle, prompts: await loadSet(puzzle.set) }, saved };
 }
 
-type Props = { set: string | null; day?: string | null; dayset?: number | null; beat?: number | null };
-export default function Game({ set, day = null, dayset = null, beat = null }: Props) {
+/** `/?shuffle=1`. Goes on with an unfinished shuffle game, and otherwise deals a new set. */
+async function loadShuffle(): Promise<{ puzzle: Puzzle; saved: Saved } | "empty"> {
+  const date = easternDate(), key = saveKey({ mode: "shuffle", set: 0, date });
+  let saved = load(key, FRESH), set = saved.phase === "done" ? undefined : setOfResults(saved.results), repeat = false;
+  if (!set) {
+    const dealt = dealSet(saved.phase === "done" ? undefined : saved.set);
+    if (!dealt) return "empty";
+    ({ set, repeat } = dealt);
+    // Kept, so a refresh does not deal again.
+    if (saved.phase === "done" || saved.set !== set) store(key, saved = { ...FRESH, set });
+  }
+  return { puzzle: { date, day: dayNumber(date), set, mode: "shuffle", repeat, prompts: await loadSet(set) }, saved };
+}
+
+type Props = { shuffle?: boolean; set: string | null; day?: string | null; dayset?: number | null; beat?: number | null };
+export default function Game({ shuffle = false, set, day = null, dayset = null, beat = null }: Props) {
   const [puzzle, setPuzzle] = useState<Puzzle | null>(null);
-  const [failed, setFailed] = useState<"missing" | "locked" | "offline" | null>(null);
+  const [failed, setFailed] = useState<"missing" | "locked" | "empty" | "offline" | null>(null);
   const [game, setGame] = useState<Saved>(FRESH);
   const [history, setHistory] = useState<Record<string, number>>({});
   const [now, setNow] = useState(0);
@@ -90,7 +109,7 @@ export default function Game({ set, day = null, dayset = null, beat = null }: Pr
     setFailed(null);
     setDraft(""); setNote(""); setSuggestion(null);
     loadLog(); // Collects games from before the log existed, before a replay can overwrite one.
-    loadPuzzle(set, day, dayset).then((found) => {
+    (shuffle ? loadShuffle() : loadPuzzle(set, day, dayset)).then((found) => {
       if (!current) return;
       if (typeof found === "string") return setFailed(found);
       seen.current = readRaw(saveKey(found.puzzle));
@@ -100,7 +119,7 @@ export default function Game({ set, day = null, dayset = null, beat = null }: Pr
       setPuzzle(found.puzzle);
     }, () => current && setFailed("offline"));
     return () => { current = false; };
-  }, [set, day, dayset, version]);
+  }, [shuffle, set, day, dayset, version]);
 
   // A tab left open overnight would otherwise start yesterday's game.
   const outdated = useCallback(() => puzzle?.mode === "daily" && game.phase === "intro" && easternDate() !== puzzle.date, [puzzle, game.phase]);
@@ -197,15 +216,19 @@ export default function Game({ set, day = null, dayset = null, beat = null }: Pr
   if (failed === "locked") return (
     <main className="center"><Clouds /><Mascot mood="curious" /><h1>Play today’s set first</h1><p>That day has the same prompts as today, so it opens once you finish.</p><p><Link className="button primary" href="/">Play today’s set</Link></p></main>
   );
+  if (failed === "empty") return (
+    <main className="center"><Clouds /><Mascot mood="curious" /><h1>Nothing to shuffle yet</h1><p>Every set is coming up in the next two weeks. Shuffle opens once there are more.</p><p><Link className="button primary" href="/">Play today’s set</Link></p></main>
+  );
   if (failed) return (
     <main className="center"><Clouds /><Mascot mood="curious" /><h1>{set !== null ? `There is no set ${set}` : "That day isn’t available"}</h1><p><Link className="button primary" href="/">Play today’s set</Link></p></main>
   );
   if (!puzzle) return <main className="center"><Clouds /><Mascot mood="idle" /><p role="status">Loading prompts…</p></main>;
-  const title = puzzle.mode === "practice" ? `Practice set ${puzzle.set}` : `Day ${puzzle.day}`;
+  const title = puzzle.mode === "shuffle" ? "Shuffle" : puzzle.mode === "practice" ? `Practice set ${puzzle.set}` : `Day ${puzzle.day}`;
 
   if (game.phase === "done") return (
     <Results puzzle={puzzle} title={title} results={game.results} history={history} beat={beat}
-      onReplay={puzzle.mode !== "daily" ? () => setGame(FRESH) : undefined} />
+      onReplay={puzzle.mode === "past" || puzzle.mode === "practice" ? () => setGame(FRESH) : undefined}
+      onShuffle={puzzle.mode === "shuffle" ? () => { scrollTo(0, 0); reload(); } : undefined} />
   );
 
   if (game.phase === "intro") return (
@@ -216,6 +239,7 @@ export default function Game({ set, day = null, dayset = null, beat = null }: Pr
         <p className="lede">Most people think horses. You’re after zebras.</p>
         <p>Seven veterinary prompts, {ANSWER_MS / 1000} seconds each. Any correct answer scores, and the rarer it is, the farther you get from the herd.</p>
         {puzzle.mode === "past" && <p><b>This is a past day.</b> Your score is saved, but it won’t change your streak.</p>}
+        {puzzle.mode === "shuffle" && <p><b>This is a random set from another day.</b> {puzzle.repeat ? "You’ve played every set that’s open, so it’s one you’ve seen before." : "Your score is saved, but it won’t change your streak."}</p>}
         {beat !== null && <ChallengeBanner beat={beat} mode={puzzle.mode} />}
         <button className="primary" onClick={startRound}>Start {title.toLowerCase()}</button>
         <details><summary>How scoring works</summary>
@@ -224,7 +248,8 @@ export default function Game({ set, day = null, dayset = null, beat = null }: Pr
           </ul>
           <p>Wrong guesses are free until time runs out. Your first accepted answer is final.</p>
         </details>
-        <Menu />
+        {puzzle.mode === "shuffle" && <Link className="button" href="/">Today’s set</Link>}
+        <Menu shuffle={puzzle.mode !== "shuffle"} />
         <p className="fine">Prototype. Answers have not been reviewed by a veterinarian. This is a game, not clinical guidance.</p>
       </div>
     </main>
