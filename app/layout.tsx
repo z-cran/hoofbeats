@@ -1,14 +1,23 @@
 import type { Metadata, Viewport } from "next";
 import { Jersey_10, Nunito } from "next/font/google";
 import Analytics from "@/components/Analytics";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const display = Jersey_10({ subsets: ["latin"], weight: "400", variable: "--display" });
 const body = Nunito({ subsets: ["latin"], variable: "--body" });
 
+const SOCIAL = {
+  title: "Think horses. Then find the zebras.",
+  description: "A free daily vet med game. Seven prompts, 45 seconds each, and something to learn from every answer.",
+};
 export const metadata: Metadata = {
-  title: "Hoofbeats: the daily vet med game",
-  description: "Seven veterinary prompts a day. Common answers are horses. Go find the zebras.",
+  // The host only: Next adds the base path to app/opengraph-image.png itself, so including it here would double it.
+  metadataBase: new URL(new URL(SITE_URL).origin),
+  title: "Hoofbeats: a free daily vet med learning game",
+  description: "Seven quick veterinary prompts a day, with a short note on every answer. Free, no account. Made for vet and vet tech students, and anyone still learning.",
+  openGraph: { ...SOCIAL, type: "website", siteName: "Hoofbeats", locale: "en_US", url: SITE_URL },
+  twitter: { ...SOCIAL, card: "summary_large_image" },
 };
 export const viewport: Viewport = {
   themeColor: "#cfe0ff",

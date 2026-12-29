@@ -16,6 +16,7 @@ import { Animal, Hoofprint, Sprite } from "./Pixel";
 import Results from "./Results";
 import { MuteButton } from "./SoundToggle";
 import { HOOF } from "./sprites";
+import Welcome, { AboutLine, Tagline } from "./Welcome";
 
 export type Puzzle = {
   /** The day being played. For a practice or shuffled set, the date it was opened. */
@@ -222,7 +223,7 @@ export default function Game({ shuffle = false, set, day = null, dayset = null, 
   if (failed) return (
     <main className="center"><Clouds /><Mascot mood="curious" /><h1>{set !== null ? `There is no set ${set}` : "That day isn’t available"}</h1><p><Link className="button primary" href="/">Play today’s set</Link></p></main>
   );
-  if (!puzzle) return <main className="center"><Clouds /><Mascot mood="idle" /><p role="status">Loading prompts…</p></main>;
+  if (!puzzle) return <Welcome />;
   const title = puzzle.mode === "shuffle" ? "Shuffle" : puzzle.mode === "practice" ? `Practice set ${puzzle.set}` : `Day ${puzzle.day}`;
 
   if (game.phase === "done") return (
@@ -236,7 +237,7 @@ export default function Game({ shuffle = false, set, day = null, dayset = null, 
       <div className="sky" aria-hidden="true"><Clouds /><Mascot mood="idle" /><Meadow /></div>
       <div className="intro-copy">
         <h1>Hoofbeats</h1>
-        <p className="lede">Most people think horses. You’re after zebras.</p>
+        <Tagline />
         <p>Seven veterinary prompts, {ANSWER_MS / 1000} seconds each. Any correct answer scores, and the rarer it is, the farther you get from the herd.</p>
         {puzzle.mode === "past" && <p><b>This is a past day.</b> Your score is saved, but it won’t change your streak.</p>}
         {puzzle.mode === "shuffle" && <p><b>This is a random set from another day.</b> {puzzle.repeat ? "You’ve played every set that’s open, so it’s one you’ve seen before." : "Your score is saved, but it won’t change your streak."}</p>}
@@ -250,7 +251,7 @@ export default function Game({ shuffle = false, set, day = null, dayset = null, 
         </details>
         {puzzle.mode === "shuffle" && <Link className="button" href="/">Today’s set</Link>}
         <Menu shuffle={puzzle.mode !== "shuffle"} />
-        <p className="fine">Prototype. Answers have not been reviewed by a veterinarian. This is a game, not clinical guidance.</p>
+        <AboutLine />
       </div>
     </main>
   );
