@@ -18,6 +18,8 @@ type Props = { puzzle: Puzzle; title: string; results: Result[]; history: Record
 export default function Results({ puzzle, title, results, history, beat, onReplay }: Props) {
   const [message, setMessage] = useState("");
   const score = points(results);
+  // Sets can be edited after a game is played, so match by id. A prompt that is gone keeps only the score.
+  const prompts = results.map((r) => puzzle.prompts.find((p) => p.id === r.promptId));
   const days = streak(history, puzzle.date);
 
   const copy = async (text: string, done: string) => {
@@ -26,7 +28,7 @@ export default function Results({ puzzle, title, results, history, beat, onRepla
   };
   const share = `Hoofbeats ${title}\n${score}/${ROUNDS * 100} · ${(score * 10).toLocaleString("en-US")} m from the herd\n${results.map((r) => (r.tier ? TIERS[r.tier].emoji : "⬛")).join("")}`;
   const notes = [`Hoofbeats playtest notes, ${title} (set ${puzzle.set}), score ${score}`,
-    ...results.map((r, i) => `${i + 1}. ${puzzle.prompts[i].text}\n   Scored: ${r.answer ?? "none"}${r.tier ? ` (${TIERS[r.tier].name})` : ""}\n   Not accepted: ${r.tried.join(", ") || "none"}`),
+    ...results.map((r, i) => `${i + 1}. ${prompts[i]?.text ?? r.promptId}\n   Scored: ${r.answer ?? "none"}${r.tier ? ` (${TIERS[r.tier].name})` : ""}\n   Not accepted: ${r.tried.join(", ") || "none"}`),
   ].join("\n");
 
   const mood: Mood = score >= 400 ? "wow" : score >= 150 ? "cheer" : score > 0 ? "happy" : "console";
@@ -64,11 +66,11 @@ export default function Results({ puzzle, title, results, history, beat, onRepla
       {results.map((r, i) => (
         <details key={r.promptId} className="sheet card">
           <summary><Animal kind={r.tier ?? "miss"} />
-            <span><small>{puzzle.prompts[i].text}</small><b>{r.answer ?? "No answer"}</b></span>
+            <span><small>{prompts[i]?.text ?? "This prompt has since changed"}</small><b>{r.answer ?? "No answer"}</b></span>
             <b className="num">{r.tier ? TIERS[r.tier].points : 0}</b></summary>
-          <ReportGuess prompt={puzzle.prompts[i]} tried={r.tried} />
-          {[...TIER_IDS].reverse().map((t) => {
-            const found = puzzle.prompts[i].answers.filter((a) => a.tier === t);
+          {prompts[i] && <ReportGuess prompt={prompts[i]} tried={r.tried} />}
+          {prompts[i] && [...TIER_IDS].reverse().map((t) => {
+            const found = prompts[i]!.answers.filter((a) => a.tier === t);
             return <div key={t} className="tier-row"><h3><Animal kind={t} />{TIERS[t].name}</h3>
               <ul className={found.some((a) => a.fact) ? "why" : "names"}>{found.map((a) => (
                 <li key={a.name}><b className={a.name === r.answer ? "yours" : undefined}>{a.name}</b>{a.fact && <span>{a.fact}</span>}</li>))}

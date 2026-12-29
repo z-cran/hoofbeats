@@ -575,6 +575,7 @@ o | Aortic insufficiency | aortic regurgitation; aortic valve insufficiency; AI;
 o | Pulmonic insufficiency | pulmonic regurgitation; pulmonary regurgitation; PI; pulmonary insufficiency; pulmonary valve insufficiency; pulmonic valve insufficiency; pulmonic valve regurgitation | Tiny leaks here are common on ultrasound and seldom matter.
 o | Ebstein's anomaly | ebstein anomaly; ebsteins malformation; ebstein | A tricuspid valve set too low, named after a German doctor.
 o | Endocardial fibroelastosis | EFE; fibroelastosis | Burmese and Siamese kittens are the historical patients.
+o | Left-to-right shunt | left to right shunting; L to R shunt; cardiac shunt | Holes and open ducts usually send blood this way, but most people name the defect itself.
 o | Eisenmenger's syndrome | eisenmenger syndrome; eisenmengers complex; right-to-left shunt; reversed shunt; eisenmengers physiology; eisenmenger physiology; eisenmenger; shunt reversal | A hole in the heart reverses its flow when lung pressure climbs too high.
 o | Double-chambered right ventricle | DCRV; double chamber right ventricle | A muscle band splits the right pumping chamber in two.
 o | Double outlet right ventricle | DORV; double outlet; double outlet ventricle | Both great arteries leave from the same side, a rare find in kittens.

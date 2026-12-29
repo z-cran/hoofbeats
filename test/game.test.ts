@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { gems, index, SETS } from "../scripts/all-sets.ts";
-import { loadSet, PROMPT_IDS, SET_COUNT, setForDay, setNumberOf } from "../lib/catalog.ts";
+import { couldBeSetFor, loadSet, PROMPT_IDS, SET_COUNT, setForDay, setNumberOf, setOfResults } from "../lib/catalog.ts";
 import { GEMS } from "../lib/gems.ts";
 import { areOpposites, checkAnswer, distance, normalize, spellings, termsIn } from "../lib/match.ts";
 import { prompt } from "../content/parse.ts";
@@ -58,8 +58,8 @@ test("accepts aliases, UK spelling, punctuation and case", () => {
 });
 
 test("typos are suggested, never scored", () => {
-  assert.deepEqual(check("dog-hypercalcemia", "lymphmoa"), { status: "suggest", suggestion: "lymphoma" });
-  assert.deepEqual(check("ruminant", "girafe"), { status: "suggest", suggestion: "giraffe" });
+  assert.deepEqual(check("dog-hypercalcemia", "lymphmoa"), { status: "suggest", suggestion: "Lymphoma" });
+  assert.deepEqual(check("ruminant", "girafe"), { status: "suggest", suggestion: "Giraffe" });
 });
 
 test("the vet's rejected answers now count", () => {
@@ -95,6 +95,55 @@ test("medical opposites are never suggested for each other", () => {
   assert.equal(checkSample("hyperglycemia").status, "rejected");
   assert.equal(checkSample("hypoglycemai").status, "suggest");
   assert.equal(check("dog-hypercalcemia", "hypoparathyroidism").status, "rejected");
+});
+
+// Another made-up prompt, for word order, plurals and UK spelling.
+const words = prompt("words", "Words", "For tests.", `
+h | Vitamin A | A |
+h | Vitamin D | D |
+m | Sulfonamides | sulfa |
+z | Right-to-left shunt | |
+z | Rat kangaroo | |
+z | Primary ciliary dyskinesia | ciliary dyskinesia |
+o | Leucocytozoon | |
+x | Kangaroo rat | | A rodent.
+`);
+const checkWords = (answer: string) => checkAnswer(words, answer, new Set());
+const named = (answer: string) => { const r = checkWords(answer); return r.status === "accepted" ? r.name : r.status; };
+
+test("filler words are not an answer, and the letter in a name counts", () => {
+  for (const text of ["the", "of", "and", "vitamin", "vitamins"]) assert.equal(named(text), "rejected", text);
+  for (const text of ["a", "vitamin a", "Vitamin A"]) assert.equal(named(text), "Vitamin A", text);
+});
+
+test("left to right is not right to left", () => {
+  assert.equal(named("left to right shunt"), "rejected");
+  assert.equal(named("left-to-right shunts"), "rejected");
+  assert.equal(named("shunt, right to left"), "Right-to-left shunt");
+});
+
+test("plurals and word order never turn a trap into an answer", () => {
+  for (const text of ["kangaroo rat", "kangaroo rats"]) assert.deepEqual(checkWords(text), { status: "rejected", reason: "A rodent." });
+  for (const text of ["rat kangaroo", "rat-kangaroos"]) assert.equal(named(text), "Rat kangaroo");
+});
+
+test("an opposite is not suggested through a shorter alias", () => {
+  assert.equal(named("secondary ciliary dyskinesia"), "rejected");
+  assert.ok(areOpposites("gastrotomy", "gastrostomy"));
+});
+
+test("UK spellings count, and suggestions keep the listed spelling", () => {
+  assert.equal(named("sulpha"), "Sulfonamides");
+  for (const [uk, us] of [["oestrogen", "estrogen"], ["bovine leucosis", "bovine leukosis"], ["foetus", "fetus"], ["dyspnoea", "dyspnea"], ["African Greys", "african grays"]])
+    assert.equal(normalize(uk), normalize(us));
+  assert.deepEqual(checkWords("leucocytozon"), { status: "suggest", suggestion: "Leucocytozoon" });
+});
+
+test("a saved game finds its set even if some prompts are gone, and links cannot open upcoming sets", () => {
+  assert.equal(setOfResults([{ promptId: "gone" }, { promptId: SETS[2][4].id }]), 3);
+  assert.equal(setOfResults([{ promptId: "gone" }]), undefined);
+  assert.ok(couldBeSetFor(2, 2) && couldBeSetFor(3, 1) && couldBeSetFor(3, 3)); // day 3 was set 1 while there were two sets
+  assert.ok(!couldBeSetFor(2, 9) && !couldBeSetFor(3, 0));
 });
 
 test("traps explain themselves; blanks and nonsense are rejected", () => {

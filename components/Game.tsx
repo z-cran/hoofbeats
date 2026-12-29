@@ -1,10 +1,10 @@
 "use client";
-import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import Link from "next/link";
 import { dayNumber, easternDate, EPOCH, isDate } from "@/lib/day";
-import { isSet, loadSet, setForDay, setNumberOf } from "@/lib/catalog";
+import { couldBeSetFor, isSet, loadSet, setForDay, setOfResults } from "@/lib/catalog";
 import { checkAnswer, termsIn, type Prompt } from "@/lib/match";
-import { playerDays } from "@/lib/past";
+import { spoilsToday } from "@/lib/past";
 import { load, loadHistory, loadLog, points, recordGame, store, type Mode } from "@/lib/progress";
 import { cue } from "@/lib/sound";
 import { ANSWER_MS, MAX_ANSWER_LENGTH, PREVIEW_MS, ROUNDS, TIERS, type Tier } from "@/lib/tiers";
@@ -24,13 +24,19 @@ export type Puzzle = {
 /** `tried` keeps rejected guesses on this device, for playtest notes. */
 export type Result = { promptId: string; answer: string | null; tier: Tier | null; fact?: string; tried: string[] };
 type Phase = "intro" | "preview" | "answering" | "feedback" | "done";
-type Saved = { phase: Phase; results: Result[]; endsAt: number; tried: string[] };
+/** `recorded`: already in the player's log, which happens as soon as the last round ends. */
+type Saved = { phase: Phase; results: Result[]; endsAt: number; tried: string[]; recorded?: boolean };
 
 const FRESH: Saved = { phase: "intro", results: [], endsAt: 0, tried: [] };
+/** Ignore presses this soon after focus moves to a button: they were meant for the answer box. */
+const SETTLE_MS = 600;
 const saveKey = (p: Puzzle) => (p.mode === "practice" ? `hoofbeats:set:${p.set}` : `hoofbeats:day:${p.date}`);
 
-/** `/` is today, `?day=2026-12-28` an earlier day and `?set=2` a set on its own. */
-async function loadPuzzle(set: string | null, asked: string | null): Promise<{ puzzle: Puzzle; saved: Saved } | "missing" | "locked"> {
+const readRaw = (key: string) => { try { return localStorage.getItem(key); } catch { return null; } };
+
+/** `/` is today, `?day=2026-12-28` an earlier day and `?set=2` a set on its own.
+ * A challenge link adds `dayset`, the set the sender had that day. */
+async function loadPuzzle(set: string | null, asked: string | null, dayset: number | null): Promise<{ puzzle: Puzzle; saved: Saved } | "missing" | "locked"> {
   const today = easternDate();
   const mode: Mode = set !== null ? "practice" : asked && asked !== today ? "past" : "daily";
   const date = mode === "past" ? asked! : today;
@@ -39,13 +45,15 @@ async function loadPuzzle(set: string | null, asked: string | null): Promise<{ p
   const puzzle: Puzzle = { date, day, set: set !== null ? Number(set) : setForDay(day), mode, prompts: [] };
   const saved = load(saveKey(puzzle), FRESH);
   // Adding sets can change which one falls on a day. A game already started keeps its own.
-  if (saved.results.length) puzzle.set = setNumberOf(saved.results[0].promptId) ?? puzzle.set;
+  if (saved.results.length) puzzle.set = setOfResults(saved.results) ?? puzzle.set;
+  else if (mode !== "practice" && dayset !== null && couldBeSetFor(day, dayset)) puzzle.set = dayset;
   if (!isSet(puzzle.set)) return "missing";
-  if (mode === "past" && !saved.results.length && saved.phase === "intro" && playerDays().find((d) => d.date === date)?.spoilsToday) return "locked";
+  if (mode === "past" && !saved.results.length && saved.phase === "intro" && spoilsToday(puzzle.set)) return "locked";
   return { puzzle: { ...puzzle, prompts: await loadSet(puzzle.set) }, saved };
 }
 
-export default function Game({ set, day = null, beat = null }: { set: string | null; day?: string | null; beat?: number | null }) {
+type Props = { set: string | null; day?: string | null; dayset?: number | null; beat?: number | null };
+export default function Game({ set, day = null, dayset = null, beat = null }: Props) {
   const [puzzle, setPuzzle] = useState<Puzzle | null>(null);
   const [failed, setFailed] = useState<"missing" | "locked" | "offline" | null>(null);
   const [game, setGame] = useState<Saved>(FRESH);
@@ -57,40 +65,69 @@ export default function Game({ set, day = null, beat = null }: { set: string | n
   const input = useRef<HTMLInputElement>(null);
   const next = useRef<HTMLButtonElement>(null);
 
+  /** Goes up to load the game again: the day changed, or another tab moved it on. */
+  const [version, setVersion] = useState(0);
+  const reload = useCallback(() => setVersion((v) => v + 1), []);
+  /** What this tab last saw in storage. Anything else there came from another tab. */
+  const seen = useRef<string | null>(null);
+  const focusMoved = useRef(0);
+
+  /** Saves and shows a new state. If another tab got there first, shows that game instead and returns false. */
   const update = useCallback((state: Saved) => {
+    if (!puzzle) return false;
+    const key = saveKey(puzzle);
+    if (readRaw(key) !== seen.current) { reload(); return false; }
+    store(key, state);
+    seen.current = readRaw(key);
     setGame(state);
-    if (puzzle) store(saveKey(puzzle), state);
-  }, [puzzle]);
+    return true;
+  }, [puzzle, reload]);
 
   useEffect(() => {
     // Runs in the browser only: the date and saved progress are not known at build time.
     let current = true;
     setPuzzle(null);
     setFailed(null);
+    setDraft(""); setNote(""); setSuggestion(null);
     loadLog(); // Collects games from before the log existed, before a replay can overwrite one.
-    loadPuzzle(set, day).then((found) => {
+    loadPuzzle(set, day, dayset).then((found) => {
       if (!current) return;
       if (typeof found === "string") return setFailed(found);
-      setGame(found.saved);
+      seen.current = readRaw(saveKey(found.puzzle));
+      setGame(load(saveKey(found.puzzle), found.saved));
       setHistory(loadHistory());
       setNow(Date.now());
       setPuzzle(found.puzzle);
     }, () => current && setFailed("offline"));
     return () => { current = false; };
-  }, [set, day]);
+  }, [set, day, dayset, version]);
+
+  // A tab left open overnight would otherwise start yesterday's game.
+  const outdated = useCallback(() => puzzle?.mode === "daily" && game.phase === "intro" && easternDate() !== puzzle.date, [puzzle, game.phase]);
+  useEffect(() => {
+    const check = () => { if (!document.hidden && outdated()) reload(); };
+    document.addEventListener("visibilitychange", check);
+    window.addEventListener("focus", check);
+    return () => { document.removeEventListener("visibilitychange", check); window.removeEventListener("focus", check); };
+  }, [outdated, reload]);
 
   const terms = useMemo(() => termsIn(puzzle?.prompts ?? []), [puzzle]);
   const round = game.phase === "feedback" ? game.results.length - 1 : game.results.length;
-  const prompt = puzzle?.prompts[round];
+  // By id, so a game saved before a set was edited still lines up with its prompts.
+  const prompt = game.phase === "feedback" ? puzzle?.prompts.find((p) => p.id === game.results[round]?.promptId)
+    : puzzle?.prompts.find((p) => !game.results.some((r) => r.promptId === p.id));
   const left = Math.max(0, game.endsAt - now);
   const expired = game.phase === "answering" && now >= game.endsAt;
 
   const finishRound = useCallback((r: Pick<Result, "answer" | "tier" | "fact">, tried: string[]) => {
-    if (!prompt) return;
+    if (!prompt || !puzzle) return;
     setDraft(""); setNote(""); setSuggestion(null);
+    const results = [...game.results, { promptId: prompt.id, ...r, tried }], finished = results.length >= ROUNDS;
+    if (!update({ phase: "feedback", results, endsAt: 0, tried: [], recorded: finished })) return;
+    // Now rather than on "See results", so closing the page here keeps the score and the streak.
+    if (finished) recordGame({ mode: puzzle.mode, date: puzzle.date, set: puzzle.set, results });
     cue(r.tier ? "accept" : "miss", r.tier ?? undefined);
-    update({ phase: "feedback", results: [...game.results, { promptId: prompt.id, ...r, tried }], endsAt: 0, tried: [] });
-  }, [game, prompt, update]);
+  }, [game, prompt, puzzle, update]);
 
   const submit = useCallback((text: string) => {
     if (!prompt) return;
@@ -124,6 +161,7 @@ export default function Game({ set, day = null, beat = null }: { set: string | n
   }, [expired, suggestion, draft, submit]);
 
   useEffect(() => {
+    focusMoved.current = performance.now();
     if (game.phase === "answering" && !suggestion) input.current?.focus();
     if (game.phase === "feedback") next.current?.focus();
   }, [game.phase, suggestion]);
@@ -131,14 +169,26 @@ export default function Game({ set, day = null, beat = null }: { set: string | n
   const seconds = Math.ceil(left / 1000);
   useEffect(() => { if (game.phase === "answering" && seconds > 0 && seconds <= 5) cue("tick"); }, [game.phase, seconds]);
 
-  const startRound = () => { cue("start"); const t = Date.now(); setNow(t); update({ ...game, phase: "preview", endsAt: t + PREVIEW_MS }); };
+  /** For buttons that take focus from the answer box: skips a held key and a press that came just too late. */
+  const deliberate = (act: () => void) => ({
+    onKeyDown: (e: KeyboardEvent) => { if (e.repeat) e.preventDefault(); },
+    onClick: () => { if (performance.now() - focusMoved.current >= SETTLE_MS) act(); },
+  });
+
+  const startRound = () => {
+    if (outdated()) return reload();
+    const t = Date.now();
+    setNow(t);
+    if (update({ ...game, phase: "preview", endsAt: t + PREVIEW_MS })) cue("start");
+  };
   const advance = () => {
     if (!puzzle) return;
     if (game.results.length < ROUNDS) return startRound();
-    recordGame({ mode: puzzle.mode, date: puzzle.date, set: puzzle.set, results: game.results });
+    if (!update({ ...game, phase: "done", recorded: true })) return;
+    // Games that reached the last round before this was saved earlier.
+    if (!game.recorded) recordGame({ mode: puzzle.mode, date: puzzle.date, set: puzzle.set, results: game.results });
     setHistory(loadHistory());
     cue("finish");
-    update({ ...game, phase: "done" });
   };
 
   if (failed === "offline") return (
@@ -206,7 +256,7 @@ export default function Game({ set, day = null, beat = null }: { set: string | n
       <section className="prompt card">
         <div className={`hooves is-${mood}`} aria-hidden="true"><Sprite grid={HOOF} /><Sprite grid={HOOF} /></div>
         <p className="scope">Name</p>
-        <h1>{prompt?.text}</h1>
+        <h1>{prompt?.text ?? "This prompt has changed"}</h1>
         <p className="scope">{prompt?.scope}</p>
       </section>
 
@@ -220,7 +270,7 @@ export default function Game({ set, day = null, beat = null }: { set: string | n
           {suggestion ? (
             <div className="suggest card" role="alertdialog" aria-label="Spelling suggestion">
               <p>You typed “{draft}”. Did you mean <b>{suggestion}</b>?</p>
-              <button className="primary" autoFocus onClick={() => { const s = suggestion; setSuggestion(null); submit(s); }}>Yes, submit it</button>
+              <button className="primary" autoFocus {...deliberate(() => { const s = suggestion; setSuggestion(null); submit(s); })}>Yes, submit it</button>
               {expired
                 ? <button onClick={() => finishRound({ answer: null, tier: null }, [...game.tried, draft.trim()])}>No, take zero</button>
                 : <button onClick={() => { update({ ...game, tried: [...game.tried, draft.trim()] }); setSuggestion(null); setDraft(""); }}>No, try another</button>}
@@ -246,7 +296,7 @@ export default function Game({ set, day = null, beat = null }: { set: string | n
             {last.answer ? <p><b>{last.answer}.</b> {tier?.blurb}</p> : <p>Time ran out. The full list is shown after round {ROUNDS}.</p>}
             {last.fact && <p>{last.fact}</p>}
           </div>
-          <button ref={next} className="primary" onClick={advance}>{game.results.length < ROUNDS ? "Next prompt" : "See results"}</button>
+          <button ref={next} className="primary" {...deliberate(advance)}>{game.results.length < ROUNDS ? "Next prompt" : "See results"}</button>
         </section>
       )}
       <Meadow><div className="herd">{game.results.map((r, i) => <Animal key={i} kind={r.tier ?? "miss"} full />)}</div></Meadow>

@@ -30,7 +30,7 @@ Every push to `main` runs `.github/workflows/pages.yml`, which tests, builds a s
 - `components/Game.tsx`: rounds and timer. Everything runs in the browser, including answer checks; progress and streaks stay there too.
 - `lib/progress.ts`: saved games. Stats, stickers, outfits and past days all read from its log.
 - `lib/sound.ts`: sound effects, made in the browser with no audio files. Off until the player turns them on.
-- `lib/challenge.ts`: challenge links. The link carries only a score and which set was played.
+- `lib/challenge.ts`: challenge links. The link carries only a score, the day and which set was played.
 - `components/sprites.ts`: all the pixel art, drawn as text grids. `Mascot.tsx` animates the zebra and `Pixel.tsx` turns grids into inline SVG.
 
 ## Editing answers

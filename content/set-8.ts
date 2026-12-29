@@ -828,7 +828,8 @@ z | Nares resection | rhinoplasty; alarplasty; alaplasty; wedge resection of the
 z | Debarking | devocalization; vocal cordectomy; bark softening; cordectomy | Rarely taught now, and illegal in some places.
 z | Tracheal stenting | tracheal stent | A wire tube holds open a collapsing windpipe.
 z | Hemilaminectomy | back surgery; disc surgery; IVDD surgery; spinal surgery; decompressive surgery; spinal decompression; disk surgery; mini-hemilaminectomy | The rescue operation for a paralyzed Dachshund.
-z | Laminectomy | dorsal laminectomy; laminotomy; deep dorsal laminectomy | Opens the roof of the spine, often for lumbosacral disease.
+z | Laminotomy | dorsal laminotomy | A window in the roof of the spine that removes less bone than a laminectomy.
+z | Laminectomy | dorsal laminectomy; deep dorsal laminectomy | Opens the roof of the spine, often for lumbosacral disease.
 z | Ventral slot | ventral slot decompression; ventral slotting | The underside route to a slipped neck disc.
 z | Disc fenestration | fenestration; intervertebral disc fenestration | Scoops out disc material so that it cannot slip again.
 z | Craniotomy | craniectomy; brain surgery; brain tumor removal; trephination of the skull | Neurosurgeons do it for tumors, and everyone else refers it.

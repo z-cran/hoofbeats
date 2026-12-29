@@ -127,6 +127,7 @@ o | Arsenic | As | Famous as a poison, yet traces seem to help goats, chicks and
 o | Bromine | bromide; Br | Lab work ties traces of it to building collagen, which surprises most clinicians.
 o | Lithium | Li | Goats fed almost none grew poorly, though no requirement has been set.
 o | Tin | Sn | One old rat study called it essential, and textbooks still list it as possible.
+x | Vitamin | vitamins; mineral; minerals; multivitamin | That is the category. Name one.
 x | Taurine | arginine; lysine; methionine; amino acid; amino acids; carnitine; l-carnitine | That is an amino acid, not a vitamin or mineral.
 x | Lead | mercury; cadmium | That is a toxic metal with no accepted dietary requirement.
 x | Omega-3 fatty acids | omega 3; fish oil; linoleic acid; arachidonic acid; EPA; DHA; fatty acids; vitamin F | That is a fat, not a vitamin or mineral.

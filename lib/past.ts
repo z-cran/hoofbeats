@@ -1,5 +1,6 @@
 import { setForDay, setNumberOf } from "./catalog.ts";
 import { dayNumber, easternDate, EPOCH, previousDate } from "./day.ts";
+import { ROUNDS } from "./tiers.ts";
 import { load, loadLog, type GameRecord } from "./progress.ts";
 
 export type PastDay = {
@@ -23,13 +24,22 @@ type Options = {
   unfinished: (date: string) => boolean;
 };
 
+const setPlayed = (g: GameRecord, setNumberOf: Options["setNumberOf"]) => g.results.map((r) => setNumberOf(r.promptId)).find(Boolean) ?? g.set;
+
+/** Tells which set would give away today's: the same one, when the player has neither finished today nor met its prompts. */
+function spoiler({ today, log, setForDay, setNumberOf }: Omit<Options, "unfinished">) {
+  const finished = log.some((g) => g.mode !== "practice" && g.date === today);
+  const seen = new Set(log.map((g) => setPlayed(g, setNumberOf)));
+  return (set: number) => !finished && !seen.has(set) && set === setForDay(dayNumber(today));
+}
+
 /** Every day from the first up to yesterday, newest first. */
 export function pastDays({ today, log, setForDay, setNumberOf, unfinished }: Options): PastDay[] {
-  const setOf = (g: GameRecord) => (g.results[0] && setNumberOf(g.results[0].promptId)) ?? g.set;
+  const setOf = (g: GameRecord) => setPlayed(g, setNumberOf);
   const games = new Map<string, GameRecord[]>();
   for (const g of log) if (g.mode !== "practice") games.set(g.date, [...(games.get(g.date) ?? []), g]);
   const seen = new Set(log.map(setOf));
-  const todaySet = games.has(today) ? null : setForDay(dayNumber(today));
+  const spoils = spoiler({ today, log, setForDay, setNumberOf });
 
   const days: PastDay[] = [];
   for (let date = previousDate(today); date >= EPOCH; date = previousDate(date)) {
@@ -39,7 +49,7 @@ export function pastDays({ today, log, setForDay, setNumberOf, unfinished }: Opt
     const set = first ? setOf(played.at(-1)!) : setForDay(day);
     days.push({
       date, day, set, score: first?.score ?? null, bestReplay: replays.length ? Math.max(...replays) : null,
-      onTheDay: first?.mode === "daily", unfinished: unfinished(date), sameAs: null, seen: seen.has(set), spoilsToday: !first && !seen.has(set) && set === todaySet,
+      onTheDay: first?.mode === "daily", unfinished: unfinished(date), sameAs: null, seen: seen.has(set), spoilsToday: !first && spoils(set),
     });
   }
   const firstDay = new Map<number, number>();
@@ -50,12 +60,15 @@ export function pastDays({ today, log, setForDay, setNumberOf, unfinished }: Opt
   return days;
 }
 
+/** Whether playing this set now would give away today's. Browser only. */
+export const spoilsToday = (set: number) => spoiler({ today: easternDate(), log: loadLog(), setForDay, setNumberOf })(set);
+
 /** `pastDays` for this player, right now. Browser only. */
 export const playerDays = () => pastDays({
   today: easternDate(), log: loadLog(), setForDay, setNumberOf,
   unfinished: (date) => {
-    const saved = load<{ phase?: string } | null>(`hoofbeats:day:${date}`, null);
-    return !!saved?.phase && saved.phase !== "intro" && saved.phase !== "done";
+    const saved = load<{ phase?: string; results?: unknown[]; recorded?: boolean } | null>(`hoofbeats:day:${date}`, null);
+    return !!saved?.phase && saved.phase !== "intro" && saved.phase !== "done" && !(saved.recorded && saved.results?.length === ROUNDS);
   },
 });
 
