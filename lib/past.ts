@@ -1,7 +1,7 @@
 import { setForDay, setNumberOf } from "./catalog.ts";
 import { dayNumber, easternDate, EPOCH, previousDate } from "./day.ts";
 import { ROUNDS } from "./tiers.ts";
-import { load, loadLog, type GameRecord } from "./progress.ts";
+import { hasDay, load, loadLog, type GameRecord } from "./progress.ts";
 
 export type PastDay = {
   date: string; day: number; set: number;
@@ -10,7 +10,7 @@ export type PastDay = {
   unfinished: boolean;
   /** An earlier day with the same prompts. */
   sameAs: number | null;
-  /** The player has finished this set before, on any day or in practice. */
+  /** The player has finished this set before, on any day, in practice or in shuffle. */
   seen: boolean;
   /** Would give away today's set: same prompts, and the player has not met them yet. */
   spoilsToday: boolean;
@@ -24,11 +24,12 @@ type Options = {
   unfinished: (date: string) => boolean;
 };
 
-const setPlayed = (g: GameRecord, setNumberOf: Options["setNumberOf"]) => g.results.map((r) => setNumberOf(r.promptId)).find(Boolean) ?? g.set;
+/** The set a finished game was played on. */
+export const setPlayed = (g: GameRecord, setNumberOf: Options["setNumberOf"]) => g.results.map((r) => setNumberOf(r.promptId)).find(Boolean) ?? g.set;
 
 /** Tells which set would give away today's: the same one, when the player has neither finished today nor met its prompts. */
 function spoiler({ today, log, setForDay, setNumberOf }: Omit<Options, "unfinished">) {
-  const finished = log.some((g) => g.mode !== "practice" && g.date === today);
+  const finished = log.some((g) => hasDay(g.mode) && g.date === today);
   const seen = new Set(log.map((g) => setPlayed(g, setNumberOf)));
   return (set: number) => !finished && !seen.has(set) && set === setForDay(dayNumber(today));
 }
@@ -37,7 +38,7 @@ function spoiler({ today, log, setForDay, setNumberOf }: Omit<Options, "unfinish
 export function pastDays({ today, log, setForDay, setNumberOf, unfinished }: Options): PastDay[] {
   const setOf = (g: GameRecord) => setPlayed(g, setNumberOf);
   const games = new Map<string, GameRecord[]>();
-  for (const g of log) if (g.mode !== "practice") games.set(g.date, [...(games.get(g.date) ?? []), g]);
+  for (const g of log) if (hasDay(g.mode)) games.set(g.date, [...(games.get(g.date) ?? []), g]);
   const seen = new Set(log.map(setOf));
   const spoils = spoiler({ today, log, setForDay, setNumberOf });
 

@@ -16,7 +16,7 @@ npm run typecheck
 npm run build
 ```
 
-`/` is today's set and counts toward the streak. `/?day=2026-12-28` is an earlier day. `/?set=1`, `/?set=2` and so on open any set for practice, which is the easy way to review one; the game itself never links to a set that has not come up yet.
+`/` is today's set and counts toward the streak. `/?day=2026-12-28` is an earlier day. `/?set=1`, `/?set=2` and so on open any set for practice, which is the easy way to review one; apart from shuffle, the game never links to a set that has not come up yet. `/?shuffle=1` deals a random set.
 
 ## Deploy
 
@@ -32,6 +32,7 @@ Every push to `main` runs `.github/workflows/pages.yml`, which tests, builds a s
 
 - `content/set-*.ts`: the prompts and answers. Days cycle through the sets, changing at midnight US Eastern.
 - `lib/catalog.ts`: which set belongs to which day. The answer lists are large, so the game loads only the set being played.
+- `lib/shuffle.ts`: which sets shuffle can deal. Unplayed past days come first, then unplayed sets at least 15 days away, then repeats. Today's set and the next 14 days are never offered. A shuffle game does not count toward the streak, and its set can still come up later as a daily.
 - `lib/match.ts`: answer checking. Exact names and aliases score. Near misses only produce a "Did you mean…?", and opposites such as hypo/hyper are never suggested for each other. Word order and plurals do not matter.
 - `components/Game.tsx`: rounds and timer. Everything runs in the browser, including answer checks; progress and streaks stay there too.
 - `lib/progress.ts`: saved games. Stats, stickers, outfits and past days all read from its log.
@@ -50,17 +51,19 @@ x    | Name | alias; alias | why it is wrong
 
 Tiers: `h` Horse 10, `p` Painted Horse 15, `m` Mule 30, `z` Zebra 60, `o` Okapi 85, `q` Quagga 100. Each prompt needs at least one of every tier and exactly one Quagga with a fact. `npm test` checks this and catches a spelling that belongs to two answers.
 
-To add a set, create the next `content/set-N.ts`, give each prompt a topic in `lib/topics.ts`, then run:
+To add a set, create the next `content/set-N.ts`, check it with `npm run check-set -- N`, give each prompt a topic in `lib/topics.ts`, then run:
 
 ```sh
 npm run catalog
 ```
 
-Run it after editing a prompt or a Quagga too. It rebuilds `content/index.json` and `content/gems.json`, and `npm test` fails if they are out of date. Adding a set changes which set falls on later days, so publish new ones before the current sets start to repeat.
+Run it after editing a prompt or a Quagga too. It rebuilds `content/index.json` and `content/gems.json`, and `npm test` fails if they are out of date. The full process, from choosing topics to a blind review, is in `.claude/skills/new-set/SKILL.md`. In Claude Code, `/new-set` runs it. Ideas for more sets are in `backlog.md` beside it.
+
+Adding a set changes which set falls on later days, so publish new ones before the current sets start to repeat.
 
 ## References
 
-Each prompt can show a **References** list on the results page. Writers keep notes in files named `set-1.md`, `set-2.md` and so on:
+Each prompt can show a **References** list on the results page. Writers keep notes in `content/notes/set-1.md`, `set-2.md` and so on:
 
 ```
 ## horse-colic
@@ -71,10 +74,10 @@ Each prompt can show a **References** list on the results page. Writers keep not
 Then rebuild `content/sources.ts`, which should not be edited by hand:
 
 ```sh
-npm run sources -- path/to/notes
+npm run sources -- content/notes
 ```
 
-Point it at the folder with **every** set, because it replaces the whole file. It keeps only links to pages that were opened, and leaves out bullets marked as search results, unread pages or general knowledge. It then prints pages named without a link, links it left out, links that need a title in `scripts/source-titles.json`, and prompts with no references. Read that report and skim the changes before committing.
+It replaces the whole file, so the folder must hold the notes for **every** set. It keeps only links to pages that were opened, and leaves out bullets marked as search results, unread pages or general knowledge. It then prints pages named without a link, links it left out, links that need a title in `scripts/source-titles.json`, and prompts with no references. Read that report and skim the changes before committing.
 
 ## Playtesting
 

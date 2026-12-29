@@ -21,7 +21,7 @@ export default function Stats() {
 
   const { stats: s, saved, cleared } = state;
   const notice = cleared && <p role="status" className={styles.center}><b>Your data has been deleted.</b></p>;
-  if (!s.daily.length && !s.past && !s.practice) return (
+  if (!s.daily.length && !s.past && !s.shuffle && !s.practice) return (
     <>
       {notice}
       <section className={`card ${styles.empty}`}>
@@ -33,7 +33,9 @@ export default function Stats() {
     </>
   );
 
-  const extras = [s.past ? count(s.past, "past-day game") : "", s.practice ? count(s.practice, "practice game") : ""].filter(Boolean).join(" and ");
+  const extras = new Intl.ListFormat("en-US").format([
+    s.past ? count(s.past, "past-day game") : "", s.shuffle ? count(s.shuffle, "shuffle game") : "", s.practice ? count(s.practice, "practice game") : "",
+  ].filter(Boolean));
   return (
     <>
       {notice}
@@ -54,7 +56,7 @@ export default function Stats() {
 
       <section className={styles.section} aria-labelledby="herd">
         <h2 id="herd" className="striped">Your herd</h2>
-        <p className={styles.dim}>One animal for every accepted answer in a daily game.{extras && " Past days and practice are counted separately."}</p>
+        <p className={styles.dim}>One animal for every accepted answer in a daily game.{extras && " Your other games are counted separately."}</p>
         <ul className={styles.herd}>{TIER_IDS.map((t) => {
           const { daily, other } = s.herd[t];
           return (

@@ -1,5 +1,5 @@
 import { previousDate } from "./day.ts";
-import { load, store, type GameRecord } from "./progress.ts";
+import { hasDay, load, store, type GameRecord } from "./progress.ts";
 import type { Tier } from "./tiers.ts";
 
 /** What an outfit asks for: finished games, days in a row, different Quaggas, or animals of one tier. */
@@ -53,7 +53,7 @@ export function unlocked(log: GameRecord[]): (typeof OUTFITS)[number][] {
 
 /** What one finished game added. Worked out from the log, so it reads the same after a refresh. */
 export function gainedBy(log: GameRecord[], game: Pick<GameRecord, "mode" | "date" | "set">) {
-  const at = log.findLastIndex((g) => g.mode === game.mode && (g.mode === "practice" ? g.set === game.set : g.date === game.date));
+  const at = log.findLastIndex((g) => g.mode === game.mode && (hasDay(g.mode) ? g.date === game.date : g.set === game.set));
   if (at < 0) return { outfits: [], quaggas: [] };
   const before = log.slice(0, at), after = log.slice(0, at + 1);
   const had = new Set(unlocked(before).map((o) => o.id)), known = new Set(quaggaPrompts(before));

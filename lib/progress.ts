@@ -8,8 +8,10 @@ export function store(key: string, value: unknown) {
   try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* private mode: play on without saving */ }
 }
 
-/** daily: today's game, counts toward the streak. past: an earlier day. practice: a set opened directly. */
-export type Mode = "daily" | "past" | "practice";
+/** daily: today's game, counts toward the streak. past: an earlier day. practice: a set opened directly. shuffle: a random set. */
+export type Mode = "daily" | "past" | "practice" | "shuffle";
+/** Whether a game belongs to a day. Practice and shuffle games belong only to their set. */
+export const hasDay = (mode: Mode) => mode === "daily" || mode === "past";
 export type RoundRecord = { promptId: string; answer: string | null; tier: Tier | null };
 export type GameRecord = { mode: Mode; date: string; set: number; score: number; finishedAt: number; results: RoundRecord[] };
 

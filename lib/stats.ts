@@ -16,7 +16,7 @@ export type Stats = {
   daily: { date: string; score: number }[];
   current: number; best: number; playedToday: boolean;
   bestScore: number | null; average: number | null;
-  past: number; practice: number;
+  past: number; shuffle: number; practice: number;
   herd: Record<Tier, { daily: number; other: number }>;
   /** Topics with enough prompts, highest average first, then the rest, most prompts first. */
   topics: TopicStat[]; waiting: TopicStat[];
@@ -59,7 +59,7 @@ export function summarize(log: GameRecord[], today: string): Stats {
     daily, current: streak(scores, today), best: bestStreak(Object.keys(scores)), playedToday: today in scores,
     bestScore: daily.length ? Math.max(...daily.map((d) => d.score)) : null,
     average: daily.length >= MIN_GAMES ? Math.round(daily.reduce((sum, d) => sum + d.score, 0) / daily.length) : null,
-    past: log.filter((g) => g.mode === "past").length, practice: log.filter((g) => g.mode === "practice").length,
+    ...Object.fromEntries((["past", "shuffle", "practice"] as const).map((mode) => [mode, log.filter((g) => g.mode === mode).length])) as Pick<Stats, "past" | "shuffle" | "practice">,
     herd, topics,
     waiting: all.filter((t) => t.prompts < MIN_PROMPTS && TOPICS[t.topic]).sort((a, b) => b.prompts - a.prompts),
     strongest: ends(named[0], named[1]), toughest: ends(named.at(-1), named.at(-2)),
