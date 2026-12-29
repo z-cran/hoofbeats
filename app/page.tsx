@@ -1,14 +1,10 @@
-"use client";
-import { useSearchParams } from "next/navigation";
-import { Suspense } from "react";
-import Game from "@/components/Game";
+import type { Metadata } from "next";
+import PlayGame from "@/components/PlayGame";
+import { SITE_URL } from "@/lib/site";
 
-function Play() {
-  const params = useSearchParams();
-  const set = params.get("set"), day = params.get("day"), beat = params.get("beat"), dayset = params.get("dayset"), shuffle = set === null && params.has("shuffle");
-  return <Game key={`${set}/${day}/${shuffle}`} shuffle={shuffle} set={set} day={day} dayset={dayset && /^\d{1,3}$/.test(dayset) ? Number(dayset) : null} beat={beat && /^\d{1,3}$/.test(beat) ? Number(beat) : null} />;
-}
+// One address for the game: links such as ?day=, ?set=, ?beat= and ?shuffle=1 all open this page.
+export const metadata: Metadata = { alternates: { canonical: SITE_URL } };
 
 export default function Page() {
-  return <Suspense><Play /></Suspense>;
+  return <PlayGame />;
 }

@@ -22,6 +22,10 @@ npm run build
 
 Every push to `main` runs `.github/workflows/pages.yml`, which tests, builds a static site into `out/` and publishes it to GitHub Pages. The site is public even if the repo is private.
 
+## Search and link previews
+
+`app/layout.tsx` holds the title, description and social text, and `app/opengraph-image.png` is the preview image. Every link shows the same preview, because a static page cannot vary with the query string. `components/Welcome.tsx` is the text in the page before the game loads. My stats, past days, the Quagga collection and outfits ask not to be indexed. If the site moves, change `lib/site.ts`.
+
 ## Analytics
 
 [GoatCounter](https://www.goatcounter.com) counts page views, visitors and their countries, without cookies. The dashboard is at <https://hoofbeats.goatcounter.com>. Only the deployed site is counted: `.github/workflows/pages.yml` sets the site code in `NEXT_PUBLIC_GOATCOUNTER_CODE`, and without it the script is not loaded.
