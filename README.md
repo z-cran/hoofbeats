@@ -18,12 +18,15 @@ npm run build
 
 `/` is today's set and counts toward the streak. `/?set=1` and `/?set=2` are practice and can be replayed.
 
+## Deploy
+
+Every push to `main` runs `.github/workflows/pages.yml`, which tests, builds a static site into `out/` and publishes it to GitHub Pages. The site is public even if the repo is private.
+
 ## How it works
 
 - `content/set-*.ts`: the prompts and answers. Days cycle through the sets, changing at midnight US Eastern.
 - `lib/match.ts`: answer checking. Exact names and aliases score. Near misses only produce a "Did you mean…?", and opposites such as hypo/hyper are never suggested for each other.
-- `app/api`: `today` (prompts only), `check` (one answer) and `reveal` (full lists).
-- `components/Game.tsx`: rounds and timer. Progress and streaks stay in the browser.
+- `components/Game.tsx`: rounds and timer. Everything runs in the browser, including answer checks; progress and streaks stay there too.
 
 ## Editing answers
 
@@ -44,4 +47,4 @@ The results page has **Copy playtest notes**, which lists each player's answers 
 
 ## Left out on purpose
 
-No accounts, database, leaderboard or analytics. Scores are kept on the device, and the API does not try to stop someone looking up answers. Add signed scores before adding a leaderboard.
+No accounts, database, leaderboard or analytics. Scores are kept on the device. The answer lists ship with the page, so a determined player can read them. Move answer checks to a server before adding a leaderboard.

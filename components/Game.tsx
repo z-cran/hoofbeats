@@ -1,13 +1,16 @@
 "use client";
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
-import type { CheckResult } from "@/lib/match";
+import Link from "next/link";
+import { dayNumber, easternDate } from "@/lib/day";
+import { getSet, KNOWN_TERMS, setForDay } from "@/lib/game";
+import { checkAnswer, type Prompt } from "@/lib/match";
 import { ANSWER_MS, MAX_ANSWER_LENGTH, PREVIEW_MS, ROUNDS, TIERS, type Tier } from "@/lib/tiers";
 import Hide from "./Hide";
 import Results from "./Results";
 
 export type Puzzle = {
   date: string; day: number; set: number; practice: boolean;
-  prompts: { id: string; text: string; scope: string }[];
+  prompts: Prompt[];
 };
 /** `tried` keeps rejected guesses on this device, for playtest notes. */
 export type Result = { promptId: string; answer: string | null; tier: Tier | null; fact?: string; tried: string[] };
@@ -26,6 +29,14 @@ function store(key: string, value: unknown) {
   try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* private mode: play on without saving */ }
 }
 
+/** `set` picks a practice set. Null means today's set. */
+function loadPuzzle(set: string | null): Puzzle | null {
+  const date = easternDate(), day = dayNumber(date);
+  const number = set === null ? setForDay(day) : Number(set);
+  const prompts = getSet(number);
+  return prompts ? { date, day, set: number, practice: set !== null, prompts } : null;
+}
+
 export default function Game({ set }: { set: string | null }) {
   const [puzzle, setPuzzle] = useState<Puzzle | null>(null);
   const [failed, setFailed] = useState(false);
@@ -35,9 +46,6 @@ export default function Game({ set }: { set: string | null }) {
   const [draft, setDraft] = useState("");
   const [note, setNote] = useState("");
   const [suggestion, setSuggestion] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
-  const [offline, setOffline] = useState(false);
-  const checking = useRef(false);
   const input = useRef<HTMLInputElement>(null);
   const next = useRef<HTMLButtonElement>(null);
 
@@ -48,18 +56,13 @@ export default function Game({ set }: { set: string | null }) {
   }, [saveKey]);
 
   useEffect(() => {
-    let live = true;
-    fetch(set === null ? "/api/today" : `/api/today?set=${encodeURIComponent(set)}`)
-      .then((r) => { if (!r.ok) throw new Error(); return r.json(); })
-      .then((p: Puzzle) => {
-        if (!live) return;
-        setGame(load(p.practice ? `hoofbeats:set:${p.set}` : `hoofbeats:day:${p.date}`, FRESH));
-        setHistory(load(HISTORY, {}));
-        setNow(Date.now());
-        setPuzzle(p);
-      })
-      .catch(() => { if (live) setFailed(true); });
-    return () => { live = false; };
+    // Runs in the browser only: the date and saved progress are not known at build time.
+    const p = loadPuzzle(set);
+    if (!p) return setFailed(true);
+    setGame(load(p.practice ? `hoofbeats:set:${p.set}` : `hoofbeats:day:${p.date}`, FRESH));
+    setHistory(load(HISTORY, {}));
+    setNow(Date.now());
+    setPuzzle(p);
   }, [set]);
 
   const round = game.phase === "feedback" ? game.results.length - 1 : game.results.length;
@@ -69,36 +72,23 @@ export default function Game({ set }: { set: string | null }) {
 
   const finishRound = useCallback((r: Pick<Result, "answer" | "tier" | "fact">, tried: string[]) => {
     if (!prompt) return;
-    setDraft(""); setNote(""); setSuggestion(null); setOffline(false);
+    setDraft(""); setNote(""); setSuggestion(null);
     update({ phase: "feedback", results: [...game.results, { promptId: prompt.id, ...r, tried }], endsAt: 0, tried: [] });
   }, [game, prompt, update]);
 
-  const submit = useCallback(async (text: string) => {
-    if (!prompt || checking.current) return;
+  const submit = useCallback((text: string) => {
+    if (!prompt) return;
     const typed = text.trim();
-    const late = () => Date.now() >= game.endsAt;
-    if (!typed) { if (late()) finishRound({ answer: null, tier: null }, game.tried); return; }
-    checking.current = true;
-    setBusy(true); setNote(""); setOffline(false);
-    try {
-      const res = await fetch("/api/check", {
-        method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ promptId: prompt.id, answer: typed }), signal: AbortSignal.timeout(8000),
-      });
-      if (!res.ok) throw new Error();
-      const r: CheckResult = await res.json();
-      if (r.status === "accepted") return finishRound({ answer: r.name, tier: r.tier, fact: r.fact }, game.tried);
-      if (r.status === "suggest") { setDraft(typed); setSuggestion(r.suggestion); return; }
-      const tried = game.tried.includes(typed) ? game.tried : [...game.tried, typed];
-      if (late()) return finishRound({ answer: null, tier: null }, tried);
-      update({ ...game, tried });
-      setDraft("");
-      setNote(r.reason ?? `“${typed}” is not on our list. Try another.`);
-    } catch {
-      setDraft(typed); setOffline(true);
-    } finally {
-      checking.current = false; setBusy(false);
-    }
+    const late = Date.now() >= game.endsAt;
+    if (!typed) { if (late) finishRound({ answer: null, tier: null }, game.tried); return; }
+    const r = checkAnswer(prompt, typed, KNOWN_TERMS);
+    if (r.status === "accepted") return finishRound({ answer: r.name, tier: r.tier, fact: r.fact }, game.tried);
+    if (r.status === "suggest") { setDraft(typed); setSuggestion(r.suggestion); return; }
+    const tried = game.tried.includes(typed) ? game.tried : [...game.tried, typed];
+    if (late) return finishRound({ answer: null, tier: null }, tried);
+    update({ ...game, tried });
+    setDraft("");
+    setNote(r.reason ?? `“${typed}” is not on our list. Try another.`);
   }, [prompt, game, finishRound, update]);
 
   // The clock runs on wall time, so a refresh cannot buy extra seconds.
@@ -112,14 +102,14 @@ export default function Game({ set }: { set: string | null }) {
     if (game.phase === "preview" && now >= game.endsAt) update({ ...game, phase: "answering", endsAt: game.endsAt + ANSWER_MS });
   }, [game, now, update]);
   useEffect(() => {
-    // At zero, submit what is in the box. A pending suggestion or a lost connection waits for the player.
-    if (expired && !busy && !suggestion && !offline) void submit(draft);
-  }, [expired, busy, suggestion, offline, draft, submit]);
+    // At zero, submit what is in the box. A pending suggestion waits for the player.
+    if (expired && !suggestion) submit(draft);
+  }, [expired, suggestion, draft, submit]);
 
   useEffect(() => {
-    if (game.phase === "answering" && !busy && !suggestion) input.current?.focus();
+    if (game.phase === "answering" && !suggestion) input.current?.focus();
     if (game.phase === "feedback") next.current?.focus();
-  }, [game.phase, busy, suggestion]);
+  }, [game.phase, suggestion]);
 
   const startRound = () => { const t = Date.now(); setNow(t); update({ ...game, phase: "preview", endsAt: t + PREVIEW_MS }); };
   const advance = () => {
@@ -133,9 +123,7 @@ export default function Game({ set }: { set: string | null }) {
   };
 
   if (failed) return (
-    <main className="center"><h1>Couldn’t load the prompts</h1>
-      <p>Check your connection, or <a href="/">play today’s set</a>.</p>
-      <button className="primary" onClick={() => location.reload()}>Try again</button></main>
+    <main className="center"><h1>There is no set {set}</h1><p><Link href="/">Play today’s set</Link></p></main>
   );
   if (!puzzle) return <main className="center"><p role="status">Loading today’s prompts…</p></main>;
   const title = puzzle.practice ? `Practice set ${puzzle.set}` : `Day ${puzzle.day}`;
@@ -198,21 +186,20 @@ export default function Game({ set }: { set: string | null }) {
           {suggestion ? (
             <div className="suggest" role="alertdialog" aria-label="Spelling suggestion">
               <p>You typed “{draft}”. Did you mean <b>{suggestion}</b>?</p>
-              <button className="primary" autoFocus onClick={() => { const s = suggestion; setSuggestion(null); void submit(s); }}>Yes, submit it</button>
+              <button className="primary" autoFocus onClick={() => { const s = suggestion; setSuggestion(null); submit(s); }}>Yes, submit it</button>
               {expired
                 ? <button onClick={() => finishRound({ answer: null, tier: null }, [...game.tried, draft.trim()])}>No, take zero</button>
                 : <button onClick={() => { update({ ...game, tried: [...game.tried, draft.trim()] }); setSuggestion(null); setDraft(""); }}>No, try another</button>}
             </div>
           ) : (
-            <form onSubmit={(e: FormEvent) => { e.preventDefault(); void submit(draft); }}>
+            <form onSubmit={(e: FormEvent) => { e.preventDefault(); submit(draft); }}>
               <label htmlFor="answer" className="sr">Your answer</label>
               <input id="answer" ref={input} value={draft} onChange={(e) => setDraft(e.target.value)} maxLength={MAX_ANSWER_LENGTH}
-                readOnly={busy || expired} placeholder="Type one answer" autoComplete="off" autoCorrect="off" autoCapitalize="none" spellCheck={false} enterKeyHint="send" />
-              <button className="primary" disabled={busy || !draft.trim()}>{busy ? "Checking…" : "Submit"}</button>
+                readOnly={expired} placeholder="Type one answer" autoComplete="off" autoCorrect="off" autoCapitalize="none" spellCheck={false} enterKeyHint="send" />
+              <button className="primary" disabled={!draft.trim()}>Submit</button>
             </form>
           )}
-          <p className="note" role="status">{offline ? "Couldn’t reach the server. Submit again to retry." : note}</p>
-          {offline && expired && <button onClick={() => finishRound({ answer: null, tier: null }, game.tried)}>Take zero and continue</button>}
+          <p className="note" role="status">{note}</p>
         </section>
       )}
 
