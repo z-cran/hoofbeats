@@ -50,17 +50,19 @@ x    | Name | alias; alias | why it is wrong
 
 Tiers: `h` Horse 10, `p` Painted Horse 15, `m` Mule 30, `z` Zebra 60, `o` Okapi 85, `q` Quagga 100. Each prompt needs at least one of every tier and exactly one Quagga with a fact. `npm test` checks this and catches a spelling that belongs to two answers.
 
-To add a set, create the next `content/set-N.ts`, give each prompt a topic in `lib/topics.ts`, then run:
+To add a set, create the next `content/set-N.ts`, check it with `npm run check-set -- N`, give each prompt a topic in `lib/topics.ts`, then run:
 
 ```sh
 npm run catalog
 ```
 
-Run it after editing a prompt or a Quagga too. It rebuilds `content/index.json` and `content/gems.json`, and `npm test` fails if they are out of date. Adding a set changes which set falls on later days, so publish new ones before the current sets start to repeat.
+Run it after editing a prompt or a Quagga too. It rebuilds `content/index.json` and `content/gems.json`, and `npm test` fails if they are out of date. The full process, from choosing topics to a blind review, is in `.claude/skills/new-set/SKILL.md`. In Claude Code, `/new-set` runs it. Ideas for more sets are in `backlog.md` beside it.
+
+Adding a set changes which set falls on later days, so publish new ones before the current sets start to repeat.
 
 ## References
 
-Each prompt can show a **References** list on the results page. Writers keep notes in files named `set-1.md`, `set-2.md` and so on:
+Each prompt can show a **References** list on the results page. Writers keep notes in `content/notes/set-1.md`, `set-2.md` and so on:
 
 ```
 ## horse-colic
@@ -71,10 +73,10 @@ Each prompt can show a **References** list on the results page. Writers keep not
 Then rebuild `content/sources.ts`, which should not be edited by hand:
 
 ```sh
-npm run sources -- path/to/notes
+npm run sources -- content/notes
 ```
 
-Point it at the folder with **every** set, because it replaces the whole file. It keeps only links to pages that were opened, and leaves out bullets marked as search results, unread pages or general knowledge. It then prints pages named without a link, links it left out, links that need a title in `scripts/source-titles.json`, and prompts with no references. Read that report and skim the changes before committing.
+It replaces the whole file, so the folder must hold the notes for **every** set. It keeps only links to pages that were opened, and leaves out bullets marked as search results, unread pages or general knowledge. It then prints pages named without a link, links it left out, links that need a title in `scripts/source-titles.json`, and prompts with no references. Read that report and skim the changes before committing.
 
 ## Playtesting
 
