@@ -10,7 +10,13 @@ export const easternDate = (now = new Date()) => format.format(now);
 export const dayNumber = (date: string) => Math.max(1, Math.round((utc(date) - utc(EPOCH)) / 86_400_000) + 1);
 export const previousDate = (date: string) => new Date(utc(date) - 86_400_000).toISOString().slice(0, 10);
 
-export const isDate = (text: string) => /^\d{4}-\d{2}-\d{2}$/.test(text) && !Number.isNaN(utc(text));
+/** Rejects days that do not exist, such as February 31, which Date would roll into March. */
+export const isDate = (text: string) =>
+  /^\d{4}-\d{2}-\d{2}$/.test(text) && !Number.isNaN(utc(text)) && new Date(utc(text)).toISOString().startsWith(text);
+
+/** A game date in words, the same in every time zone. */
+export const showDate = (date: string, options: Intl.DateTimeFormatOptions = { weekday: "short", month: "short", day: "numeric" }) =>
+  new Intl.DateTimeFormat("en-US", { ...options, timeZone: "UTC" }).format(utc(date));
 
 /** Consecutive days played, ending today or yesterday. */
 export function streak(played: Record<string, number>, today: string): number {

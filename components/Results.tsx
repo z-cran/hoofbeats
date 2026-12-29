@@ -45,6 +45,7 @@ export default function Results({ puzzle, title, results, history, beat, onRepla
         <p className="lede">You got {(score * 10).toLocaleString("en-US")} meters from the herd.</p>
         <ChallengeOutcome puzzle={puzzle} score={score} beat={beat} />
         {puzzle.mode === "daily" && <p>{days}-day streak. New prompts at midnight Eastern.</p>}
+        {puzzle.mode === "past" && <p>This is a past day, so your streak stays the same.</p>}
         <div className="actions">
           <button className="primary" onClick={() => copy(share, "Result copied. It contains no answers.")}>Copy result</button>
           <button onClick={() => copy(notes, "Playtest notes copied. They include your answers.")}>Copy playtest notes</button>
