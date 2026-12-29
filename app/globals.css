@@ -167,6 +167,6 @@ em { display:block; font-style:normal; color:var(--dim); margin-top:.25rem; }
 }
 
 /* Pages outside the game */
-.page { gap:1.1rem; padding-bottom:2rem; } .page > .sky { height:13rem; --px:4px; } .page > .sky .clouds { --px:3px; }
+.page { gap:1.1rem; padding-bottom:2rem; } .page > .sky { height:16rem; --px:4px; } .page > .sky .clouds { --px:3px; }
 .page > h1 { font-size:clamp(3rem,14vw,4.5rem); text-align:center; } .page > h1 + p { text-align:center; }
 .menu { display:flex; flex-wrap:wrap; justify-content:center; gap:.4rem; padding-block:1rem; }
