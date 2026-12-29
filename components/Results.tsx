@@ -8,6 +8,7 @@ import { ChallengeOutcome, ChallengeResult } from "./Challenge";
 import type { Puzzle, Result } from "./Game";
 import Mascot, { Clouds, Confetti, Meadow, type Mood } from "./Mascot";
 import Menu from "./Menu";
+import NewUnlocks from "./NewUnlocks";
 import { Animal } from "./Pixel";
 import ReportGuess from "./ReportGuess";
 import Sources from "./Sources";
@@ -54,6 +55,7 @@ export default function Results({ puzzle, title, results, history, beat, onRepla
           {puzzle.mode !== "daily" && <Link className="button" href="/">Today’s set</Link>}
         </div>
         <p role="status" className="note">{message}</p>
+        <NewUnlocks puzzle={puzzle} />
         <ChallengeResult puzzle={puzzle} score={score} beat={beat} />
       </section>
 

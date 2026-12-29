@@ -1,23 +1,17 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { easternDate, showDate } from "@/lib/day";
-import { SET_COUNT, setForDay, setNumberOf } from "@/lib/catalog";
-import { byMonth, nextNew, pastDays, type PastDay } from "@/lib/past";
-import { load, loadLog } from "@/lib/progress";
+import { showDate } from "@/lib/day";
+import { SET_COUNT } from "@/lib/catalog";
+import { byMonth, nextNew, playerDays, type PastDay } from "@/lib/past";
 import styles from "./PastDays.module.css";
 import { Sprite } from "./Pixel";
 import { HOOFPRINT } from "./sprites";
 
 const PRINT = { f: "#a78be0" };
 const link = (d: PastDay) => ({ pathname: "/", query: { day: d.date } });
-const unfinished = (date: string) => {
-  const saved = load<{ phase?: string } | null>(`hoofbeats:day:${date}`, null);
-  return !!saved?.phase && saved.phase !== "intro" && saved.phase !== "done";
-};
-
 function noteFor(d: PastDay): string {
-  const repeat = d.spoilsToday ? "Same prompts as today. Play today’s set first."
+  const repeat = d.spoilsToday ? "Same prompts as today. Opens once you finish today’s set."
     : d.score !== null ? ""
     : d.seen ? "Repeat: you’ve played these prompts"
     : d.sameAs ? `Same prompts as Day ${d.sameAs}` : "";
@@ -30,7 +24,7 @@ export default function PastDays() {
   const [days, setDays] = useState<PastDay[] | null>(null);
   useEffect(() => {
     // The date and saved games are only known in the browser.
-    setDays(pastDays({ today: easternDate(), log: loadLog(), setForDay, setNumberOf, unfinished }));
+    setDays(playerDays());
   }, []);
 
   if (!days) return <p className={styles.center} role="status">Finding past days…</p>;
@@ -57,9 +51,12 @@ export default function PastDays() {
             <span className="num">{days.filter((d) => d.score !== null).length} of {days.length} played</span></summary>
           <ul>{days.map((d) => {
             const note = noteFor(d);
+            const about = <span><b>Day {d.day}</b> <span className={styles.date}>{showDate(d.date)}</span>{note && <small>{note}</small>}</span>;
+            // A day already started stays open, so nobody loses their place.
+            if (d.spoilsToday && !d.unfinished) return <li key={d.date}><div className={styles.locked}>{about}<b>Locked</b></div></li>;
             return (
               <li key={d.date}><Link href={link(d)}>
-                <span><b>Day {d.day}</b> <span className={styles.date}>{showDate(d.date)}</span>{note && <small>{note}</small>}</span>
+                {about}
                 {d.unfinished ? <b className={styles.go}>Continue</b>
                   : d.score !== null ? <b className={styles.score}>{d.score}<span className="sr"> points</span></b>
                   : <b className={styles.go}>{d.seen ? "Play again" : "Play"}</b>}

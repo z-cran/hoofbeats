@@ -1,12 +1,26 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { SETS, KNOWN_TERMS, findPrompt, setForDay } from "../lib/game.ts";
-import { areOpposites, checkAnswer, distance, normalize, spellings } from "../lib/match.ts";
+import { gems, index, SETS } from "../scripts/all-sets.ts";
+import { loadSet, PROMPT_IDS, SET_COUNT, setForDay, setNumberOf } from "../lib/catalog.ts";
+import { GEMS } from "../lib/gems.ts";
+import { areOpposites, checkAnswer, distance, normalize, spellings, termsIn } from "../lib/match.ts";
 import { prompt } from "../content/parse.ts";
 import { dayNumber, easternDate, streak } from "../lib/day.ts";
 import { ROUNDS, TIER_IDS } from "../lib/tiers.ts";
 
-const check = (id: string, answer: string) => checkAnswer(findPrompt(id)!, answer, KNOWN_TERMS);
+const check = (id: string, answer: string) => {
+  const set = SETS.find((prompts) => prompts.some((p) => p.id === id))!;
+  return checkAnswer(set.find((p) => p.id === id)!, answer, termsIn(set));
+};
+
+test("the catalog is up to date (run npm run catalog)", async () => {
+  assert.deepEqual(PROMPT_IDS, index.flat());
+  assert.equal(SET_COUNT, SETS.length);
+  assert.deepEqual(GEMS, gems);
+  assert.equal(setNumberOf(SETS[1][0].id), 2);
+  assert.equal(setNumberOf("gone"), undefined);
+  assert.deepEqual((await loadSet(2)).map((p) => p.id), index[1]);
+});
 
 test("every set has seven prompts with unique ids", () => {
   for (const set of SETS) assert.equal(set.length, ROUNDS);
@@ -107,7 +121,7 @@ test("days change at midnight Eastern and cycle through sets", () => {
   assert.equal(easternDate(new Date("2026-12-29T05:00:00Z")), "2026-12-29");
   assert.equal(dayNumber("2026-12-28"), 1);
   assert.equal(dayNumber("2027-01-01"), 5);
-  assert.deepEqual([1, 2, 3].map(setForDay), [1, 2, 1]);
+  assert.deepEqual([1, 2, SET_COUNT, SET_COUNT + 1].map(setForDay), [1, 2, SET_COUNT, 1]);
 });
 
 test("streaks survive until the next day is missed", () => {

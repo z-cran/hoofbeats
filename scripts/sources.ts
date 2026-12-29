@@ -230,7 +230,7 @@ async function main(folder: string | undefined) {
   if (!files.length) throw new Error(`No set-N.md files in ${folder}. content/sources.ts was not changed.`);
   const titles: Titles = JSON.parse(readFileSync(new URL("./source-titles.json", import.meta.url), "utf8"));
   const parsed = parseSources(files.map((f) => readFileSync(join(folder, f), "utf8")).join("\n\n"), titles);
-  const { SETS } = await import("../lib/game.ts");
+  const { SETS } = await import("./all-sets.ts");
   writeFileSync(new URL("../content/sources.ts", import.meta.url), render(parsed.references));
 
   const { references } = parsed, total = [...references.values()].reduce((n, l) => n + l.length, 0);

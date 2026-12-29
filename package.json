@@ -12,7 +12,8 @@
     "start": "npx --yes serve out",
     "typecheck": "tsc --noEmit",
     "test": "node --test test/*.test.ts",
-    "sources": "node scripts/sources.ts"
+    "sources": "node scripts/sources.ts",
+    "catalog": "node scripts/catalog.ts"
   },
   "dependencies": {
     "next": "^16.5.3",

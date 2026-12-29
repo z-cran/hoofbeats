@@ -1,0 +1,100 @@
+[
+ {
+  "set": 1,
+  "promptId": "dog-hypercalcemia",
+  "text": "A cause of high blood calcium in dogs",
+  "quagga": "Calcipotriene",
+  "fact": "This vitamin D analogue is found in human psoriasis cream. A chewed tube can be an emergency."
+ },
+ {
+  "set": 1,
+  "promptId": "zoonosis",
+  "text": "A zoonotic disease",
+  "quagga": "Erysipeloid",
+  "fact": "People catch it through cuts while handling fish or pigs. In pigs, the same bacterium causes diamond skin disease."
+ },
+ {
+  "set": 1,
+  "promptId": "ruminant",
+  "text": "A ruminant",
+  "quagga": "Chevrotain",
+  "fact": "This tiny ruminant has a poorly developed omasum, so its stomach has three clear chambers instead of four."
+ },
+ {
+  "set": 1,
+  "promptId": "dog-tick-borne",
+  "text": "A tick-borne disease of dogs",
+  "quagga": "Rangeliosis",
+  "fact": "Found in South America. The name nambiuvu means \"bleeding ears\", after its best-known sign."
+ },
+ {
+  "set": 1,
+  "promptId": "horse-forelimb-bone",
+  "text": "A bone in a horse's forelimb",
+  "quagga": "First carpal bone",
+  "fact": "Only some horses have this pea-sized bone. On radiographs it can be mistaken for a chip fracture."
+ },
+ {
+  "set": 1,
+  "promptId": "sedation-anesthesia-drug",
+  "text": "A drug used to sedate or anesthetize animals",
+  "quagga": "Clove oil",
+  "fact": "Its active ingredient, eugenol, has been used to anesthetize fish."
+ },
+ {
+  "set": 1,
+  "promptId": "dog-toxic-food",
+  "text": "A food or drink that can poison dogs",
+  "quagga": "Tamarind",
+  "fact": "Tamarind is rich in tartaric acid, a leading suspect in why grapes damage dogs' kidneys."
+ },
+ {
+  "set": 2,
+  "promptId": "small-animal-parasite",
+  "text": "A parasite of dogs or cats",
+  "quagga": "Giant kidney worm",
+  "fact": "Dioctophyme renale can grow to about a meter and usually destroys the right kidney."
+ },
+ {
+  "set": 2,
+  "promptId": "horse-colic",
+  "text": "A cause of colic in horses",
+  "quagga": "Lethal white foal syndrome",
+  "fact": "Affected foals inherit two copies of an EDNRB mutation and are born without working nerves in part of the gut."
+ },
+ {
+  "set": 2,
+  "promptId": "cattle-infectious",
+  "text": "An infectious disease of cattle",
+  "quagga": "Rinderpest",
+  "fact": "Declared eradicated in 2011. Smallpox is the only other disease wiped out worldwide."
+ },
+ {
+  "set": 2,
+  "promptId": "seizure-cause",
+  "text": "A cause of seizures in dogs or cats",
+  "quagga": "Feline audiogenic reflex seizures",
+  "fact": "Older cats can seize at sounds such as crinkling foil. The press named it Tom and Jerry syndrome."
+ },
+ {
+  "set": 2,
+  "promptId": "suture-pattern",
+  "text": "A suture pattern",
+  "quagga": "Buhner",
+  "fact": "A deep stitch around the vulva, placed with a long needle to hold back vaginal prolapse in cows."
+ },
+ {
+  "set": 2,
+  "promptId": "small-animal-heart",
+  "text": "A heart condition in dogs or cats",
+  "quagga": "Cor triatriatum",
+  "fact": "A membrane divides one atrium, so the heart appears to have three. In dogs it is usually the right atrium."
+ },
+ {
+  "set": 2,
+  "promptId": "surgical-instrument",
+  "text": "An instrument used in veterinary surgery",
+  "quagga": "Henderson castration tool",
+  "fact": "It fits a power drill and twists the spermatic cord until it seals and separates."
+ }
+]

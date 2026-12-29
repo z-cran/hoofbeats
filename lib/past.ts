@@ -1,5 +1,6 @@
-import { dayNumber, EPOCH, previousDate } from "./day.ts";
-import type { GameRecord } from "./progress.ts";
+import { setForDay, setNumberOf } from "./catalog.ts";
+import { dayNumber, easternDate, EPOCH, previousDate } from "./day.ts";
+import { load, loadLog, type GameRecord } from "./progress.ts";
 
 export type PastDay = {
   date: string; day: number; set: number;
@@ -48,6 +49,15 @@ export function pastDays({ today, log, setForDay, setNumberOf, unfinished }: Opt
   }
   return days;
 }
+
+/** `pastDays` for this player, right now. Browser only. */
+export const playerDays = () => pastDays({
+  today: easternDate(), log: loadLog(), setForDay, setNumberOf,
+  unfinished: (date) => {
+    const saved = load<{ phase?: string } | null>(`hoofbeats:day:${date}`, null);
+    return !!saved?.phase && saved.phase !== "intro" && saved.phase !== "done";
+  },
+});
 
 /** The newest day with prompts the player has not met, leaving today's set for today. */
 export const nextNew = (days: PastDay[]) => days.find((d) => d.score === null && !d.unfinished && !d.seen && !d.spoilsToday);

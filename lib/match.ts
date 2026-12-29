@@ -38,6 +38,10 @@ export function spellings(term: { name: string; aliases: string[] }): string[] {
   return [...out];
 }
 
+/** Every spelling in a group of prompts, for `checkAnswer`. */
+export const termsIn = (prompts: Prompt[]): ReadonlySet<string> =>
+  new Set(prompts.flatMap((p) => [...p.answers, ...p.traps].flatMap(spellings)));
+
 /** Medical opposites that are only a letter or two apart. Never suggest one for the other. */
 const OPPOSITES = [["hypo", "hyper"], ["tachy", "brady"], ["intra", "inter"], ["macro", "micro"], ["ectomy", "otomy"],
   ["primary", "secondary"], ["acute", "chronic"], ["left", "right"]];
@@ -81,8 +85,8 @@ const allowance = (length: number) => (length < 5 ? 0 : length < 9 ? 1 : 2);
 
 /**
  * Exact spellings are accepted. Near misses are only ever suggested, never scored
- * silently. `knownTerms` holds spellings from every prompt: a correctly spelled term
- * that belongs elsewhere is a wrong answer, not a typo.
+ * silently. `knownTerms` holds spellings from the whole set: a correctly spelled term
+ * that belongs to another prompt is a wrong answer, not a typo.
  */
 export function checkAnswer(prompt: Prompt, raw: string, knownTerms: ReadonlySet<string>): CheckResult {
   const typed = normalize(raw);

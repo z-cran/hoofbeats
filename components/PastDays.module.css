@@ -10,8 +10,9 @@
 .month h2 { font-size:1.75rem; flex:1; } .month summary span { color:var(--dim); font-size:.9375rem; }
 .month ul { list-style:none; padding:0; }
 .month li { border-top:2px solid var(--lilac); }
-.month li a { display:flex; align-items:center; justify-content:space-between; gap:1rem; min-height:3.5rem; padding:.45rem .25rem; color:var(--ink); text-decoration:none; line-height:1.35; }
+.month li a, .locked { display:flex; align-items:center; justify-content:space-between; gap:1rem; min-height:3.5rem; padding:.45rem .25rem; color:var(--ink); text-decoration:none; line-height:1.35; }
 .month li a:hover { background:var(--lilac); } .month li a:focus-visible { outline-offset:0; }
+.month .locked { color:var(--dim); }
 .date { margin-left:.4rem; } .month small { display:block; color:var(--dim); font-size:.9375rem; }
 .score { font:400 2rem/1 var(--display),sans-serif; }
 .go { color:var(--plum); text-decoration:underline; text-underline-offset:.2em; white-space:nowrap; }

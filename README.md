@@ -16,7 +16,7 @@ npm run typecheck
 npm run build
 ```
 
-`/` is today's set and counts toward the streak. `/?set=1` and `/?set=2` are practice and can be replayed.
+`/` is today's set and counts toward the streak. `/?day=2026-12-28` is an earlier day. `/?set=1`, `/?set=2` and so on open any set for practice, which is the easy way to review one; the game itself never links to a set that has not come up yet.
 
 ## Deploy
 
@@ -25,8 +25,12 @@ Every push to `main` runs `.github/workflows/pages.yml`, which tests, builds a s
 ## How it works
 
 - `content/set-*.ts`: the prompts and answers. Days cycle through the sets, changing at midnight US Eastern.
+- `lib/catalog.ts`: which set belongs to which day. The answer lists are large, so the game loads only the set being played.
 - `lib/match.ts`: answer checking. Exact names and aliases score. Near misses only produce a "Did you mean…?", and opposites such as hypo/hyper are never suggested for each other. Word order and plurals do not matter.
 - `components/Game.tsx`: rounds and timer. Everything runs in the browser, including answer checks; progress and streaks stay there too.
+- `lib/progress.ts`: saved games. Stats, stickers, outfits and past days all read from its log.
+- `lib/sound.ts`: sound effects, made in the browser with no audio files. Off until the player turns them on.
+- `lib/challenge.ts`: challenge links. The link carries only a score and which set was played.
 - `components/sprites.ts`: all the pixel art, drawn as text grids. `Mascot.tsx` animates the zebra and `Pixel.tsx` turns grids into inline SVG.
 
 ## Editing answers
@@ -40,7 +44,13 @@ x    | Name | alias; alias | why it is wrong
 
 Tiers: `h` Horse 10, `p` Painted Horse 15, `m` Mule 30, `z` Zebra 60, `o` Okapi 85, `q` Quagga 100. Each prompt needs at least one of every tier and exactly one Quagga with a fact. `npm test` checks this and catches a spelling that belongs to two answers.
 
-To add a day, create `content/set-3.ts` and add it to `SETS` in `lib/game.ts`.
+To add a set, create the next `content/set-N.ts`, give each prompt a topic in `lib/topics.ts`, then run:
+
+```sh
+npm run catalog
+```
+
+Run it after editing a prompt or a Quagga too. It rebuilds `content/index.json` and `content/gems.json`, and `npm test` fails if they are out of date. Adding a set changes which set falls on later days, so publish new ones before the current sets start to repeat.
 
 ## References
 

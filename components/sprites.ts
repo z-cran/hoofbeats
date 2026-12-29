@@ -2,6 +2,8 @@
  * All pixel art in the game, drawn by hand as text grids: one character is one pixel.
  * `half` grids are mirrored to make a front view. INK is the shared palette; "." is empty.
  */
+import type { OutfitId } from "../lib/outfits.ts";
+
 export type Grid = string[];
 
 export const INK: Record<string, string> = {
@@ -20,6 +22,14 @@ export const INK: Record<string, string> = {
   y: "#ffd970", // butter
   Y: "#f0b43c", // butter in shade
   s: "#8ec9f7", // sky blue
+  S: "#5fa3dc", // sky blue in shade
+  l: "#dff0ff", // glass and clear plastic
+  L: "#bcdcf5", // clear plastic in shade
+  R: "#c43c70", // berry
+  t: "#e2ab7c", // tan
+  T: "#bb7f58", // tan in shade
+  n: "#5d4b94", // plum cloth
+  N: "#7c69b8", // plum cloth in light
 };
 
 export const mirrored = (g: Grid) => g.map((r) => [...r].reverse().join(""));
@@ -258,6 +268,16 @@ export const SPARKLE = grid(`
 wwyww
 ..w..
 ..w..`);
+export const LOCK = grid(`
+..kkkk..
+.kWWWWk.
+.kWkkWk.
+kkkkkkkk
+kyyyyyyk
+kyykkyyk
+kyykkyyk
+kYYYYYYk
+kkkkkkkk`);
 export const SWEAT = grid(`
 ..k..
 .ksk.
@@ -335,7 +355,7 @@ export const COATS: Record<Animal, Coat> = {
   quagga: { c: "#f3bd6f", d: "#94583f", m: "#94583f", n: "#ffe9c9", e: "#ffc9dc", h: "#94583f", t: "#fff2dc" },
 };
 
-const HEAD = half(`
+export const HEAD = half(`
 ........
 ..kk....
 .kcck.kk
@@ -359,7 +379,7 @@ const LONG_EARS = grid(`
 .kek........kek.
 .keck.mmmm.kcek.`);
 
-const BODY = grid(`
+export const BODY = grid(`
 ................kk..kk......
 ...............kcck.kcck....
 .............kkkcek.kcek....
@@ -389,9 +409,9 @@ const MULE_EARS = grid(`
 .kkk..kkk
 .kckk.kckk
 kkcek.kcek`.replace(/^(.{9})$/gm, "$1."));
-const paint = (g: Grid, on: (x: number, y: number) => string | null) =>
+export const paint = (g: Grid, on: (x: number, y: number) => string | null) =>
   g.map((row, y) => [...row].map((ch, x) => (ch === "c" ? on(x, y) ?? ch : ch)).join(""));
-const stamp = (g: Grid, top: Grid, ox = 0, oy = 0) =>
+export const stamp = (g: Grid, top: Grid, ox = 0, oy = 0) =>
   g.map((row, y) => [...row].map((ch, x) => { const t = top[y - oy]?.[x - ox]; return t && t !== "." ? t : ch; }).join(""));
 const spot = (x: number, y: number, cx: number, cy: number, rx: number, ry: number) =>
   ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 <= 1;
@@ -431,3 +451,225 @@ export const RAIN = grid(`
 ................
 ................`);
 
+
+/* ---------- Mascot outfits ---------- */
+
+type Piece = { grid: Grid; x: number; y: number };
+/**
+ * Where each part of an outfit is drawn, back to front. x and y are mascot pixels; its middle is between x 15 and 16.
+ * Keep hats at y -4 or lower and off the face: eyes fill x 8-23, y 14-19, and eyebrows y 11-12.
+ */
+export type Costume = {
+  /** Behind the body. */ back?: Piece;
+  /** Around the neck, over the stethoscope and under the chin. */ neck?: Piece[];
+  /** Behind the ears, moving with the head. */ halo?: Piece;
+  /** Under the eyes, so expressions stay visible. */ face?: Piece;
+  /** Over the mane and under the flower. */ top?: Piece;
+  /** Mane rows tucked under `top`. */ tuck?: number;
+  mane?: Record<string, string>;
+  /** Where the small party hat goes when `top` is in the way of the full-size one. */ party?: [number, number];
+};
+
+/** A clear plastic cone, open at the top, that narrows to a strap at the neck. */
+const funnel = (w: number, h: number): Grid => {
+  const rim = 8, inside = (x: number, y: number) => {
+    const dx = Math.abs(x + 0.5 - w / 2);
+    return y >= 0 && y < h && (y < rim ? (dx / (w / 2)) ** 2 + ((rim - y - 0.5) / rim) ** 2 <= 1 : dx <= w / 2 - ((y - rim) * 10) / (h - rim));
+  };
+  return Array.from({ length: h }, (_, y) => Array.from({ length: w }, (_, x) => {
+    if (!inside(x, y)) return ".";
+    if (!inside(x - 1, y) || !inside(x + 1, y) || !inside(x, y - 1) || !inside(x, y + 1)) return "k";
+    if (y > h - 5) return "s";
+    if (y < rim + 3 && (!inside(x, y - 2) || !inside(x - 2, y) || !inside(x + 2, y) || !inside(x, y - 3))) return "w";
+    const dx = Math.abs(x + 0.5 - w / 2) / (w / 2 - (Math.max(0, y - rim) * 10) / (h - rim));
+    return dx > 0.76 && dx < 0.86 ? "w" : y > 18 ? "L" : "l";
+  }).join(""));
+};
+
+export const SMALL_HAT = grid(`
+...yy...
+..kyyk..
+..kppk..
+.kpwwpk.
+.kwpppk.
+kppppwwk
+kkkkkkkk`);
+
+export const COSTUMES: Record<OutfitId, Costume> = {
+  bandana: { neck: [
+    { x: 1, y: 24, grid: grid(`
+.kk....
+krrk...
+krrrk..
+.krrrkk
+..krRrr
+.krRrkk
+krrrk..
+.kkk...`) },
+    { x: 7, y: 29, grid: half(`
+..rrrrrrr
+.krrrrrrr
+krrwrrrrw
+.krrrrrrr
+..kkrrwrr
+....kkrrr
+......kkR
+........k`) }] },
+  glasses: { face: { x: 5, y: 12, grid: half(`
+....RRRR...
+...RwwllR..
+..RwlllllR.
+RRRllllllRR
+..RllllllR.
+..RllllllR.
+..RllllllR.
+...RllllR..
+....RRRR...`) } },
+  scrubcap: { tuck: 13, party: [12, -6], top: { x: 6, y: 0, grid: half(`
+......kkkk
+...kkkmmmm
+..kmmwmmmm
+.kmmwwwmmm
+.kmmmwmmmw
+kmmmmmmmww
+kmmwmmmmmw
+kmwwwmmmmm
+kwwwwwwwww
+kMMMMMMMMM
+kkkkkkkkkk`) } },
+  flowers: { top: { x: 3, y: 3, grid: [["s", 0, 3], ["w", 6, 0], ["y", 13, 0]].reduce<Grid>((g, [petal, x, y]) =>
+    stamp(g, BLOSSOM.map((r) => r.replace(/[py]/g, (c) => (c === "p" ? String(petal) : petal === "y" ? "r" : "y"))), Number(x), Number(y)), grid(`
+....................
+....................
+....................
+....................
+....................
+....................
+....................
+.....mMm...mMmM.....
+......m.....mM......
+....................`)) } },
+  cone: { halo: { x: -4, y: 1, grid: funnel(40, 33) } },
+  scarf: { neck: [
+    { x: 18, y: 32, grid: grid(`
+kssssk.
+kwwwwk.
+kwwwwk.
+.kssssk
+.kssssk
+.kwwwwk
+.kwwwwk
+.kSkSkS`) },
+    { x: 4, y: 26, grid: half(`
+...kkkkkkkkk
+.kksswwwssss
+kssswwwsssww
+kssswwwsssww
+kssswwwsssww
+kSSSWWWSSSWW
+.kkSWWWSSSWW
+...kkkkkkkkk`) }] },
+  cowboy: { tuck: 10, party: [12, -8], top: { x: 1, y: -3, grid: half(`
+..........kkk..
+.........ktttkk
+........kttttTT
+........kttttTt
+........kttttTt
+........ktttttt
+.......kttttttt
+.......krrrrrrr
+.kk....kRRRRRRR
+kttkkkkkTTTTTTT
+ktttttttttttttt
+.kttttttttttttt
+..kkTTTTTTTTTTT
+....kkkkkkkkkkk`) } },
+  headlamp: { top: { x: 6, y: 3, grid: half(`
+.......kkk
+......kWWW
+.....kWyyy
+.....kWyww
+..kkkkWyww
+.kssskWyyy
+kSSSSkkWWW
+kkkkkk.kkk`) } },
+  cape: {
+    back: { x: 1, y: 22, grid: half(`
+..kk...........
+..krk..........
+..krrk.........
+..krrrk........
+..krrrrk.......
+...krrrkrrrrrrr
+...krrrrrrrrrrr
+....krrrrrrrrrr
+...krrRrrrrrrrr
+...krrRrrrrrrrr
+...krrRrrrrrrrr
+..krrRrrrrrrrrr
+..krrRrrrrrrrrr
+..krrRrrrrrrrrr
+.krrrRrrrrrrrrr
+.krrRrrrrrrrrrr
+.krrRrrrrrrrrrr
+krrrRrrrrrrrrrr
+krrRrrrrrrrrrrr
+kRRRRRRRRRRRRRR
+.kkkkkkkkkkkkkk`) },
+    neck: [{ x: 9, y: 30, grid: half(`
+krrrrky
+.kkkkYy
+.....kY`) }] },
+  gradcap: { tuck: 10, party: [12, -9], top: { x: 2, y: -3, grid: stamp(half(`
+..........kkkk
+.......kkknnnn
+....kkknnnnnnn
+.kkknnnnnnnnnN
+knnnnnnnnnnNNN
+.kkknnnnnnnnnn
+....kkknnnnnnn
+......kkkknnnn
+......kNNNkkkk
+......kNNNNNNN
+......knnnnnnn
+......knnnnnnn
+.....knnnnnnnn
+.....kkkkkkkkk`), grid(`
+......yyyyyyy
+..yyyyy......
+..Y..........
+..Y..........
+.kYk.........
+kyyyk........
+kyYyk........
+kyYyk........
+kyYyk........
+.kkk.........`), 1, 3) } },
+  crown: { tuck: 8, party: [12, -6], top: { x: 8, y: -2, grid: half(`
+.......k
+......kr
+kk....kr
+krk..kyy
+kyk..kyy
+kyykkyyy
+kywyyyyy
+kwyyyyyy
+kyyssyyr
+kyyssyyr
+kYYYYYYY
+kkkkkkkk`) } },
+  horn: { party: [12, -7], mane: { v: "#ff9fc0", w: "#ffe9a3" }, top: { x: 12, y: -4, grid: grid(`
+...kk...
+..kyyk..
+..kywk..
+..kYYk..
+..kyyk..
+.kyyywk.
+.kYYyyk.
+.kyyYYk.
+kyyyyywk
+kYYYyyyk
+kyyyYYYk
+kyyyyyyk
+.kkkkkk.`) } },
+};

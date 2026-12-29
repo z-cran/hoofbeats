@@ -1,9 +1,10 @@
 "use client";
-import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { dayNumber, easternDate, EPOCH, isDate } from "@/lib/day";
-import { getSet, KNOWN_TERMS, setForDay, setNumberOf } from "@/lib/game";
-import { checkAnswer, type Prompt } from "@/lib/match";
+import { isSet, loadSet, setForDay, setNumberOf } from "@/lib/catalog";
+import { checkAnswer, termsIn, type Prompt } from "@/lib/match";
+import { playerDays } from "@/lib/past";
 import { load, loadHistory, loadLog, points, recordGame, store, type Mode } from "@/lib/progress";
 import { cue } from "@/lib/sound";
 import { ANSWER_MS, MAX_ANSWER_LENGTH, PREVIEW_MS, ROUNDS, TIERS, type Tier } from "@/lib/tiers";
@@ -29,23 +30,24 @@ const FRESH: Saved = { phase: "intro", results: [], endsAt: 0, tried: [] };
 const saveKey = (p: Puzzle) => (p.mode === "practice" ? `hoofbeats:set:${p.set}` : `hoofbeats:day:${p.date}`);
 
 /** `/` is today, `?day=2026-12-28` an earlier day and `?set=2` a set on its own. */
-function loadPuzzle(set: string | null, asked: string | null): { puzzle: Puzzle; saved: Saved } | null {
+async function loadPuzzle(set: string | null, asked: string | null): Promise<{ puzzle: Puzzle; saved: Saved } | "missing" | "locked"> {
   const today = easternDate();
   const mode: Mode = set !== null ? "practice" : asked && asked !== today ? "past" : "daily";
   const date = mode === "past" ? asked! : today;
-  if (mode === "past" && (!isDate(date) || date > today || date < EPOCH)) return null;
+  if (mode === "past" && (!isDate(date) || date > today || date < EPOCH)) return "missing";
   const day = dayNumber(date);
   const puzzle: Puzzle = { date, day, set: set !== null ? Number(set) : setForDay(day), mode, prompts: [] };
   const saved = load(saveKey(puzzle), FRESH);
   // Adding sets can change which one falls on a day. A game already started keeps its own.
   if (saved.results.length) puzzle.set = setNumberOf(saved.results[0].promptId) ?? puzzle.set;
-  const prompts = getSet(puzzle.set);
-  return prompts ? { puzzle: { ...puzzle, prompts }, saved } : null;
+  if (!isSet(puzzle.set)) return "missing";
+  if (mode === "past" && !saved.results.length && saved.phase === "intro" && playerDays().find((d) => d.date === date)?.spoilsToday) return "locked";
+  return { puzzle: { ...puzzle, prompts: await loadSet(puzzle.set) }, saved };
 }
 
 export default function Game({ set, day = null, beat = null }: { set: string | null; day?: string | null; beat?: number | null }) {
   const [puzzle, setPuzzle] = useState<Puzzle | null>(null);
-  const [failed, setFailed] = useState(false);
+  const [failed, setFailed] = useState<"missing" | "locked" | "offline" | null>(null);
   const [game, setGame] = useState<Saved>(FRESH);
   const [history, setHistory] = useState<Record<string, number>>({});
   const [now, setNow] = useState(0);
@@ -62,15 +64,22 @@ export default function Game({ set, day = null, beat = null }: { set: string | n
 
   useEffect(() => {
     // Runs in the browser only: the date and saved progress are not known at build time.
-    const found = loadPuzzle(set, day);
-    if (!found) return setFailed(true);
+    let current = true;
+    setPuzzle(null);
+    setFailed(null);
     loadLog(); // Collects games from before the log existed, before a replay can overwrite one.
-    setGame(found.saved);
-    setHistory(loadHistory());
-    setNow(Date.now());
-    setPuzzle(found.puzzle);
+    loadPuzzle(set, day).then((found) => {
+      if (!current) return;
+      if (typeof found === "string") return setFailed(found);
+      setGame(found.saved);
+      setHistory(loadHistory());
+      setNow(Date.now());
+      setPuzzle(found.puzzle);
+    }, () => current && setFailed("offline"));
+    return () => { current = false; };
   }, [set, day]);
 
+  const terms = useMemo(() => termsIn(puzzle?.prompts ?? []), [puzzle]);
   const round = game.phase === "feedback" ? game.results.length - 1 : game.results.length;
   const prompt = puzzle?.prompts[round];
   const left = Math.max(0, game.endsAt - now);
@@ -88,7 +97,7 @@ export default function Game({ set, day = null, beat = null }: { set: string | n
     const typed = text.trim();
     const late = Date.now() >= game.endsAt;
     if (!typed) { if (late) finishRound({ answer: null, tier: null }, game.tried); return; }
-    const r = checkAnswer(prompt, typed, KNOWN_TERMS);
+    const r = checkAnswer(prompt, typed, terms);
     if (r.status === "accepted") return finishRound({ answer: r.name, tier: r.tier, fact: r.fact }, game.tried);
     if (r.status === "suggest") { cue("suggest"); setDraft(typed); setSuggestion(r.suggestion); return; }
     const tried = game.tried.includes(typed) ? game.tried : [...game.tried, typed];
@@ -97,7 +106,7 @@ export default function Game({ set, day = null, beat = null }: { set: string | n
     update({ ...game, tried });
     setDraft("");
     setNote(r.reason ?? `“${typed}” is not on our list. Try another.`);
-  }, [prompt, game, finishRound, update]);
+  }, [prompt, game, terms, finishRound, update]);
 
   // The clock runs on wall time, so a refresh cannot buy extra seconds.
   const running = game.phase === "preview" || game.phase === "answering";
@@ -132,6 +141,12 @@ export default function Game({ set, day = null, beat = null }: { set: string | n
     update({ ...game, phase: "done" });
   };
 
+  if (failed === "offline") return (
+    <main className="center"><Clouds /><Mascot mood="curious" /><h1>The prompts didn’t load</h1><p>Check your connection, then try again. Your progress is saved.</p><p><button className="primary" onClick={() => location.reload()}>Try again</button></p></main>
+  );
+  if (failed === "locked") return (
+    <main className="center"><Clouds /><Mascot mood="curious" /><h1>Play today’s set first</h1><p>That day has the same prompts as today, so it opens once you finish.</p><p><Link className="button primary" href="/">Play today’s set</Link></p></main>
+  );
   if (failed) return (
     <main className="center"><Clouds /><Mascot mood="curious" /><h1>{set !== null ? `There is no set ${set}` : "That day isn’t available"}</h1><p><Link className="button primary" href="/">Play today’s set</Link></p></main>
   );

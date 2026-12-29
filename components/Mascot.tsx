@@ -1,9 +1,12 @@
-import type { CSSProperties } from "react";
+"use client";
+import { useEffect, useSyncExternalStore, type CSSProperties } from "react";
+import { onOutfitChange, wornOutfit, type OutfitId } from "@/lib/outfits";
 import { TIER_IDS, type Tier } from "@/lib/tiers";
+import styles from "./Mascot.module.css";
 import { Px, Sprite } from "./Pixel";
 import {
-  ARM, BLOSSOM, BLUSH, BROW, CLOUD, EAR, EYES, FLOWER, HAT, HEAD_FRONT, HEART, LEG, MANE, MASCOT_H, MASCOT_W, mirrored, MOUTH,
-  NOSTRILS, QUESTION, SPARKLE, STAR, STETHOSCOPE, SWEAT, TORSO, TULIP,
+  ARM, BLOSSOM, BLUSH, BROW, CLOUD, COSTUMES, EAR, EYES, FLOWER, HAT, HEAD_FRONT, HEART, LEG, MANE, MASCOT_H, MASCOT_W, mirrored, MOUTH,
+  NOSTRILS, QUESTION, SMALL_HAT, SPARKLE, STAR, STETHOSCOPE, SWEAT, TORSO, TULIP, type Costume,
 } from "./sprites";
 
 export type Mood = "idle" | "alert" | "curious" | "worried" | "happy" | "cheer" | "wow" | "console";
@@ -25,25 +28,44 @@ const EAR_R = mirrored(EAR), ARM_R = mirrored(ARM), BROW_R = mirrored(BROW);
 export const moodFor = (tier: Tier | null): Mood =>
   tier === null ? "console" : tier === "quagga" ? "wow" : tier === "zebra" || tier === "okapi" ? "cheer" : "happy";
 
-/** The Hoofbeats zebra: lilac stripes, a pink flower and a stethoscope set it apart from the Zebra tier. */
-export default function Mascot({ mood, hat = false }: { mood: Mood; hat?: boolean }) {
+const nothing = () => null;
+function useWorn() {
+  const worn = useSyncExternalStore(onOutfitChange, wornOutfit, nothing);
+  // The script in app/layout.tsx hides a prerendered mascot until it is wearing the right thing.
+  useEffect(() => { if (worn === wornOutfit()) delete document.documentElement.dataset.dressing; }, [worn]);
+  return worn;
+}
+const TUCKED = [8, 10, 13].map((n) => [n, MANE.slice(n)] as const);
+const Wear = ({ piece }: { piece?: { grid: string[]; x: number; y: number } }) => piece && <Px {...piece} />;
+
+/** The Hoofbeats zebra: lilac stripes, a pink flower and a stethoscope set it apart from the Zebra tier. Wears the player's outfit unless given one. `hat` adds a party hat. */
+export default function Mascot({ mood, hat = false, outfit }: { mood: Mood; hat?: boolean; outfit?: OutfitId | null }) {
+  const worn = useWorn(), id = outfit === undefined ? worn : outfit;
+  const costume: Costume = id ? COSTUMES[id] : {}, tuck = costume.tuck ?? 0;
+  const mane = tuck ? TUCKED.find(([n]) => n === tuck)![1] : MANE;
   const look = LOOKS[mood], eyes = EYES[look.eyes], wide = eyes[0].length === 5;
   const gaze = mood === "alert" ? 15 : 14;
   const blinks = look.eyes !== "happy" && look.eyes !== "star";
   return (
-    <svg className={`px mascot is-${mood}`} viewBox={`0 0 ${MASCOT_W} ${MASCOT_H}`} aria-hidden="true"
+    <svg className={`px mascot is-${mood} ${styles.mascot}`} viewBox={`0 0 ${MASCOT_W} ${MASCOT_H}`} aria-hidden="true"
       style={{ "--w": MASCOT_W, "--h": MASCOT_H } as CSSProperties}>
+      <Wear piece={costume.back} />
       <Px grid={TORSO} y={30} />
       <Px grid={LEG} x={8} y={39} className="leg-l" />
       <Px grid={LEG} x={17} y={39} className="leg-r" />
       <Px grid={STETHOSCOPE} x={9} y={30} />
+      {costume.neck?.map((piece, i) => <Wear key={i} piece={piece} />)}
       <g className="head">
+        <Wear piece={costume.halo} />
         <Px grid={EAR} x={1} y={1} className="ear-l" />
         <Px grid={EAR_R} x={23} y={1} className="ear-r" />
         <Px grid={HEAD_FRONT} y={8} />
-        <Px grid={MANE} x={10} className="mane" />
-        {hat && <Px grid={HAT} x={10} y={-7} />}
+        {mane.length > 0 && <Px grid={mane} x={10} y={tuck} colors={costume.mane} className="mane" />}
+        {hat && !costume.party && <Px grid={HAT} x={10} y={-7} />}
+        <Wear piece={costume.top} />
+        {hat && costume.party && <Px grid={SMALL_HAT} x={costume.party[0]} y={costume.party[1]} />}
         <Px grid={BLUSH} x={7} y={19} /><Px grid={BLUSH} x={22} y={19} />
+        <Wear piece={costume.face} />
         <g className={blinks ? "eyes" : undefined}>
           <Px grid={eyes} x={wide ? 8 : 9} y={gaze} /><Px grid={eyes} x={19} y={gaze} />
         </g>
