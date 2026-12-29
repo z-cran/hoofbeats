@@ -3,368 +3,770 @@ import { prompt } from "./parse.ts";
 
 export const set2 = [
   prompt("small-animal-parasite", "A parasite of dogs or cats", "Internal or external. Common or scientific names count.", `
-h | Flea | fleas; ctenocephalides; ctenocephalides felis; cat flea
-h | Tick | ticks; ixodes; dermacentor; rhipicephalus; amblyomma
-h | Heartworm | heartworms; dirofilaria; dirofilaria immitis
-h | Roundworm | roundworms; toxocara; toxocara canis; toxocara cati; ascarid; ascarids
-p | Toxoplasma | toxoplasma gondii; toxo; toxoplasmosis
-m | Hookworm | hookworms; ancylostoma; ancylostoma caninum; uncinaria
-m | Whipworm | whipworms; trichuris; trichuris vulpis
-m | Tapeworm | tapeworms; dipylidium; dipylidium caninum; taenia
-m | Giardia | giardiasis; giardia duodenalis
-m | Ear mite | ear mites; otodectes; otodectes cynotis
-m | Demodex | demodex canis; demodectic mange; demodicosis
-m | Sarcoptes | scabies; sarcoptic mange; sarcoptes scabiei
-m | Coccidia | isospora; cystoisospora; coccidiosis
-z | Lice | louse; trichodectes; linognathus; felicola
-z | Cheyletiella | walking dandruff; cheyletiellosis
-z | Notoedres | notoedres cati; feline scabies
-z | Cuterebra | bot fly; botfly; botfly larva
-z | Tritrichomonas | tritrichomonas foetus; tritrichomonas blagburni; trichomonas
-z | Babesia | babesiosis
-z | Leishmania | leishmaniasis; leishmaniosis
-z | Cryptosporidium | crypto
-z | Feline lungworm | aelurostrongylus; aelurostrongylus abstrusus; lungworm
-z | Strongyloides | threadworm; strongyloides stercoralis
-z | Echinococcus | echinococcus granulosus; echinococcus multilocularis
-z | Neospora | neospora caninum
-z | Harvest mite | chigger; chiggers; harvest mites; trombicula; neotrombicula
-o | Physaloptera | stomach worm; stomach worms
-o | Spirocerca lupi | spirocerca; esophageal worm
-o | Cytauxzoon | cytauxzoon felis
-o | Hepatozoon | hepatozoon canis; hepatozoon americanum
-o | Paragonimus | lung fluke; paragonimus kellicotti
-o | Eucoleus | capillaria; eucoleus aerophilus; eucoleus boehmi
-o | Angiostrongylus vasorum | angiostrongylus; french heartworm
-o | Tongue worm | linguatula; linguatula serrata
-o | Eyeworm | thelazia; eye worm; thelazia callipaeda; onchocerca lupi
-o | Alaria | alaria canis
-o | Nanophyetus | nanophyetus salmincola; salmon poisoning fluke
-o | Heterobilharzia | heterobilharzia americana; schistosome
-o | Platynosomum | platynosomum fastosum; cat liver fluke; lizard poisoning
-o | Baylisascaris | baylisascaris procyonis; raccoon roundworm
-o | Trypanosoma cruzi | trypanosoma; chagas disease
-o | Nasal mite | nasal mites; pneumonyssoides; pneumonyssoides caninum
-o | Lynxacarus | lynxacarus radovskyi; cat fur mite
-o | Mesocestoides |
-o | Spirometra | zipper worm; sparganum
-q | Giant kidney worm | dioctophyme; dioctophyme renale; dioctophyma renale; kidney worm | Dioctophyme renale can grow to around a metre and usually destroys the right kidney.
-x | Ringworm | dermatophyte; microsporum; dermatophytosis | Ringworm is a fungus, not a worm.
+h | Flea | fleas; ctenocephalides; ctenocephalides felis; cat flea; ctenocephalides canis; dog flea; pulex irritans; flea infestation; pulex; echidnophaga gallinacea; sticktight flea; siphonaptera; human flea | The pest every owner has fought at least once.
+h | Tick | ticks; ixodes; dermacentor; rhipicephalus; amblyomma; deer tick; dog tick; american dog tick; brown dog tick; lone star tick; haemaphysalis; longhorned tick; ixodes scapularis; rhipicephalus sanguineus; dermacentor variabilis; amblyomma americanum; black-legged tick; hard tick; soft tick; ornithodoros; seed tick; ixodes ricinus; haemaphysalis longicornis; dermacentor reticulatus; ixodes pacificus; asian longhorned tick; wood tick; gulf coast tick; amblyomma maculatum; ixodes holocyclus; tick infestation | An outside pest that owners find by touch, so it comes out fast.
+h | Heartworm | heartworms; dirofilaria; dirofilaria immitis; heartworm disease; dirofilariasis; HWD; microfilaria; microfilariae; d immitis | Monthly prevention keeps it on every owner's mind.
+h | Roundworm | roundworms; toxocara; toxocara canis; toxocara cati; ascarid; ascarids; toxascaris; toxascaris leonina; toxocariasis; ascaris; toxocara malaysiensis; t canis; t cati; nematode; nematodes; ascariasis; ascaridiosis | The classic spaghetti-like puppy worm.
+h | Worms | worm; intestinal parasite; intestinal worms; helminth; helminths; intestinal parasites; intestinal worm; gastrointestinal parasites; GI parasites | The general answer owners give before naming a species.
+h | Mites | mite; mange; mange mite; mange mites; acariasis | The general word for a group that includes mange and ear mites.
+p | Toxoplasma | toxoplasma gondii; toxo; toxoplasmosis; t gondii | The famous one from cat litter that every pregnant owner hears about.
+m | Hookworm | hookworms; ancylostoma; ancylostoma caninum; uncinaria; uncinaria stenocephala; ancylostoma tubaeforme; ancylostoma braziliense; a caninum; ancylostomiasis; ancylostoma ceylanicum | A blood feeder that can badly weaken a puppy, usually named after roundworm.
+m | Whipworm | whipworms; trichuris; trichuris vulpis; trichuriasis; trichuris felis; trichuris serrata; trichuris campanula; t vulpis | A large bowel worm of dogs that is hard to find on fecal tests.
+m | Tapeworm | tapeworms; dipylidium; dipylidium caninum; taenia; taenia pisiformis; taenia taeniaeformis; flea tapeworm; taenia hydatigena; dipylidiasis; cestode; cestodes; cucumber seed tapeworm; hydatigera taeniaeformis; taenia ovis; taenia multiceps; taenia serialis; taeniasis; joyeuxiella; diplopylidium | Known by its rice-grain segments, but it causes little trouble.
+m | Giardia | giardiasis; giardia duodenalis; giardia intestinalis; giardia lamblia; giardia canis; giardia cati | A diarrhea protozoan that every shelter vet battles.
+m | Ear mite | ear mites; otodectes; otodectes cynotis; otodectic mange; otoacariasis | The coffee-ground ear debris of kittens gives it away.
+m | Demodex | demodex canis; demodectic mange; demodicosis; demodex mite; demodex mites; demodex cati; demodex gatoi; demodex injai; red mange; follicular mange | A normal skin resident that overgrows in young or sick dogs.
+m | Sarcoptes | scabies; sarcoptic mange; sarcoptes scabiei; sarcoptes mite; sarcoptes scabiei canis; canine scabies; scabies mite; sarcoptic mite | The itchiest mange, remembered because it also bites owners.
+m | Coccidia | isospora; cystoisospora; coccidiosis; coccidian; coccidium; cystoisospora canis; cystoisospora felis; isospora canis; isospora felis; cystoisospora ohioensis; cystoisospora rivolta; hammondia; hammondia heydorni; hammondia hammondi | A common puppy and kitten gut finding that students know from fecals.
+m | Lice | louse; trichodectes; linognathus; felicola; felicola subrostratus; trichodectes canis; linognathus setosus; heterodoxus; pediculosis; heterodoxus spiniger; chewing lice; sucking lice; chewing louse; biting louse; sucking louse; felicola subrostrata; biting lice; dog louse; cat louse | Everyone knows lice from school, but they are uncommon on well-kept pets.
+m | Protozoa | protozoan; protozoans; protozoal parasite; protozoal infection | The group name covering Giardia, coccidia and the blood parasites.
+z | Lungworm | lung worm; lungworms; crenosoma; crenosoma vulpis; oslerus; oslerus osleri; filaroides; filaroides osleri; filaroides hirthi; fox lungworm; andersonstrongylus milksi | Wheezing dogs are blamed on kennel cough long before anyone says worm.
+z | Fly larvae | maggots; maggot; myiasis; flystrike; fly strike; screwworm; screwworms; cochliomyia hominivorax; new world screwworm; blowfly; blow fly; blow flies; cochliomyia; wohlfahrtia; cordylobia anthropophaga; tumbu fly; dermatobia hominis; human botfly; blowflies; old world screwworm; chrysomya bezziana; fly maggots; screwworm fly; lucilia | A summer emergency on neglected wounds, though people forget maggots are parasites.
+z | Biting flies | mosquito; mosquitoes; fly; flies; stable fly; stable flies; stomoxys; stomoxys calcitrans; black fly; black flies; sand fly; sand flies; sandfly; horse fly; midges; culicoides; deer fly; horse flies; blackflies; biting fly; simulium; phlebotomus; sandflies; biting midges | They feed and leave, so people think of what they spread instead.
+z | Cheyletiella | walking dandruff; cheyletiellosis; cheyletiella yasguri; cheyletiella blakei; cheyletiella mite; cheyletiella mites; fur mite; cheyletiella parasitovorax; fur mites | The moving dandruff is unforgettable, but modern flea products have made it scarce.
+z | Notoedres | notoedres cati; feline scabies; notoedric mange; head mange; notoedres mite; cat scabies | A cat version of scabies that many vets never see outside a few regions.
+z | Cuterebra | bot fly; botfly; botfly larva; bot; bots; warble; warbles; cuterebriasis; cuterebra larva; wolf worm; botfly larvae; rodent botfly; cuterebrosis; bot flies | The grub under a kitten's skin that stars in online videos.
+z | Tritrichomonas | trich; tritrichomonas foetus; tritrichomonas blagburni; trichomonas; trichomoniasis; pentatrichomonas; pentatrichomonas hominis; trichomonad; trichomonads; trichomonosis; tritrichomoniasis | A cause of stubborn diarrhea in cattery kittens, often mistaken for Giardia.
+z | Babesia | babesiosis; babesia canis; babesia gibsoni; babesia vogeli; babesia rossi; babesia felis; piroplasm; piroplasmosis; babesia conradae; piroplasms; babesia microti; babesia vulpes | A red cell parasite that people tend to file under tick diseases.
+z | Leishmania | leishmaniasis; leishmaniosis; leishmania infantum; leishmania donovani; leishmania chagasi; leishmania braziliensis | A daily concern around the Mediterranean, but rare in most US clinics.
+z | Cryptosporidium | crypto; cryptosporidiosis; cryptosporidium canis; cryptosporidium felis; cryptosporidium parvum | Better known from calves and swimming pools than from pets.
+z | Feline lungworm | aelurostrongylus; aelurostrongylus abstrusus; aelurostrongylosis; cat lungworm; troglostrongylus; troglostrongylus brevior; oslerus rostratus | Looks just like feline asthma, so it is easily missed.
+z | Strongyloides | threadworm; strongyloides stercoralis; strongyloidiasis; threadworms; strongyloides tumefaciens; strongyloidosis | A tiny worm that can multiply inside its host, remembered from parasitology class.
+z | Echinococcus | echinococcus granulosus; echinococcus multilocularis; echinococcosis; hydatid tapeworm; fox tapeworm; hydatid disease; hydatid cyst; alveolar echinococcosis | Harmless to the dog, but dangerous enough to people to earn a place.
+z | Neospora | neospora caninum; neosporosis | It cripples puppies, though cattle abortions made it famous.
+z | Harvest mite | chigger; chiggers; harvest mites; trombicula; neotrombicula; neotrombicula autumnalis; trombiculosis; eutrombicula; red bugs; berry bugs; trombiculiasis; trombiculid mite; trombiculid mites | Seasonal orange dots between the toes that owners rarely identify.
+z | Fluke | flukes; trematode; trematodes; intestinal fluke | A whole group that small animal people tend to leave to farm vets.
+z | Hemotropic mycoplasma | mycoplasma haemofelis; hemoplasma; haemobartonella; mycoplasma haemocanis; haemobartonella felis; hemobartonella; feline infectious anemia; hemoplasmosis; hemobartonellosis; hemotrophic mycoplasma; mycoplasma hemofelis; haemobartonellosis | Really a bacterium, but long taught as a red blood cell parasite of cats.
+z | Poultry, rodent or fox mite | straelensia; straelensia cynotis; dermanyssus; dermanyssus gallinae; red mite; ornithonyssus; poultry mite; rabbit fur mite; tropical rat mite; northern fowl mite; chicken mite; ornithonyssus bacoti | Strays from foxes, rats and poultry that occasionally end up on pets.
+o | Physaloptera | stomach worm; stomach worms; physaloptera rara; physalopteriasis; physaloptera praeputialis; physalopterosis | A vomiting dog's stomach worm, usually found by surprise on endoscopy.
+o | Ollulanus | ollulanus tricuspis; cat stomach worm; feline stomach worm | A minute cat stomach worm passed on through vomit.
+o | Spirocerca lupi | spirocerca; esophageal worm; spirocercosis; esophageal worms; dog esophageal worm | Its esophageal nodules can turn cancerous, a favorite board exam fact.
+o | Cytauxzoon | cytauxzoon felis; cytauxzoonosis; bobcat fever | A deadly tick-borne cat disease known mainly in the south-central United States.
+o | Hepatozoon | hepatozoon canis; hepatozoon americanum; hepatozoonosis; hepatozoon felis; american canine hepatozoonosis | Dogs get it by eating a tick, a twist that few recall.
+o | Rangelia | rangelia vitalii; rangeliosis; nambiuvu | A South American blood parasite unknown to most northern vets.
+o | Paragonimus | lung fluke; paragonimus kellicotti; paragonimiasis; lung flukes; paragonimus westermani | Crayfish-eating pets get cysts in the lungs, which looks like cancer or asthma.
+o | Eucoleus | capillaria; eucoleus aerophilus; eucoleus boehmi; capillaria aerophila; capillariasis; hairworm; nasal capillarid; capillarid; eucoleus aerophila; capillaria boehmi; hairworms; eucoleosis; aonchotheca putorii; aonchotheca; capillaria putorii | A hair-thin airway worm whose eggs are easily mistaken for whipworm.
+o | Bladder worm | pearsonema; capillaria plica; pearsonema plica; pearsonema feliscati; capillaria feliscati; urinary capillaria; bladder worms; urinary capillariasis; bladderworm; pearsonema felis cati | It lives in the urinary bladder, so it shows up in urine rather than feces.
+o | Angiostrongylus vasorum | angiostrongylus; french heartworm; angiostrongylosis; a vasorum; dog lungworm | A British headline parasite of slug-eating dogs, still scarce in the United States.
+o | Tongue worm | linguatula; linguatula serrata; pentastomid; linguatulosis; pentastome; armillifer; pentastomes | It lives in the nose, and is a crustacean relative rather than a worm.
+o | Eyeworm | thelazia; eye worm; thelazia callipaeda; onchocerca lupi; thelaziasis; thelazia californiensis; onchocerca; eyeworms; eye worms; oriental eyeworm; thelaziosis; onchocercosis | Flies place these worms in the eye, a sight few vets ever see.
+o | Alaria | alaria canis; alaria americana; alaria alata; alaria marcianae; alariosis | A frog-borne gut fluke that turns up by chance on fecal tests.
+o | Nanophyetus | nanophyetus salmincola; salmon poisoning fluke; salmon fluke; salmon poisoning | The fluke itself does little harm, but it carries the salmon poisoning germ.
+o | Heterobilharzia | heterobilharzia americana; schistosome; schistosomiasis; schistosomes; schistosoma; canine schistosomiasis; blood fluke; schistosoma japonicum; blood flukes | A blood fluke from southern swamps that enters through the skin.
+o | Platynosomum | platynosomum fastosum; cat liver fluke; lizard poisoning; lizard poisoning fluke; platynosomum concinnum; platynosomiasis; platynosomosis; platynosomum illiciens | Florida and Hawaii cats get it from eating lizards.
+o | Liver fluke | opisthorchis; opisthorchis felineus; clonorchis; clonorchis sinensis; metorchis; metorchis conjunctus; amphimerus; opisthorchis viverrini; opisthorchiasis; amphimerus pseudofelineus; liver flukes; metorchis bilis; clonorchiasis | Raw freshwater fish passes it on, so clinics rarely suspect it.
+o | Pancreatic fluke | eurytrema; eurytrema procyonis; eurytrema pancreaticum | A cat fluke mostly found by accident at necropsy.
+o | Baylisascaris | baylisascaris procyonis; raccoon roundworm; baylisascariasis | Dogs can shed raccoon roundworm eggs, a fact that surprises owners.
+o | Trypanosoma cruzi | trypanosoma; chagas disease; trypanosome; trypanosomiasis; american trypanosomiasis; t cruzi; trypanosoma evansi; trypanosoma brucei; trypanosomes; trypanosoma congolense; chagas; surra; trypanosoma caninum | Texas kennel dogs get this kissing bug parasite of heart muscle.
+o | Nasal mite | nasal mites; pneumonyssoides; pneumonyssoides caninum; pneumonyssus caninum; canine nasal mite; nasal mite infestation | Reverse sneezing is the hint that most people miss.
+o | Lynxacarus | lynxacarus radovskyi; cat fur mite; hair-clasping mite; lynxacariasis | Clings to cat hair in Florida, Hawaii and other warm places.
+o | Mesocestoides | mesocestoides corti; mesocestoides vogae; mesocestoidiasis; mesocestoides lineatus; peritoneal larval cestodiasis | Its larvae can fill a dog's belly, a dramatic but uncommon find.
+o | Spirometra | zipper worm; sparganum; sparganosis; diphyllobothrium; spirometra mansonoides; broad fish tapeworm; diphyllobothrium latum; fish tapeworm; dibothriocephalus; zipper tapeworm; spirometra erinaceieuropaei; broad tapeworm; dibothriocephalus latus | Hunting cats pick up these zipper-like tapeworms from frogs and snakes.
+o | Other heartworm relative | dirofilaria repens; acanthocheilonema; acanthocheilonema reconditum; dipetalonema; dipetalonema reconditum; subcutaneous heartworm; subcutaneous dirofilariasis; brugia; dirofilaria striata; brugia pahangi; brugia malayi; cercopithifilaria; filarial worm; filaria; filarial worms; filariasis; skin worm | Their microfilariae can fool a heartworm test in dogs.
+o | Dracunculus | dracunculus insignis; guinea worm; dracunculiasis; dracunculus medinensis; dragon worm; dracunculosis; north american guinea worm | A guinea worm cousin that pokes out of the leg of a wading dog.
+o | Gnathostoma | gnathostoma spinigerum; gnathostomiasis | A tropical stomach-wall worm that is almost unknown in US clinics.
+o | Gurltia | gurltia paralysans; spinal cord worm; feline crural parasitic paraplegia | A South American worm in the spinal veins that paralyzes cats.
+o | Trichinella | trichinella spiralis; trichinosis; trichinellosis | Known from pork, but hunting dogs and cats catch it as well.
+o | Thorny-headed worm | macracanthorhynchus; macracanthorhynchus ingens; oncicola; oncicola canis; acanthocephalan; acanthocephalans; spiny-headed worm; acanthocephala; macracanthorhynchus catulinus; thorny headed worms | Armadillo and millipede eaters pick up this oddity.
+o | Sarcocystis | sarcocystosis; sarcocystis neurona; sarcocystis canis; besnoitia; besnoitiosis | Pets usually shed it without illness, so livestock vets know it better.
+o | Entamoeba | entamoeba histolytica; amebiasis; ameba; amoeba; balantidium; balantidium coli; acanthamoeba; balamuthia; balantidiasis; amebae | Mostly human and pig gut or water organisms that only sometimes reach pets.
+o | Encephalitozoon | encephalitozoon cuniculi; e cuniculi; microsporidia; enterocytozoon; encephalitozoonosis; microsporidian; microsporidiosis; enterocytozoon bieneusi | Everyone links it to rabbits, although puppies and cats get it too.
+o | Pelodera | pelodera strongyloides; rhabditic dermatitis; rhabditis; rhabditis strongyloides; pelodera dermatitis | A straw-bedding worm that causes a sudden itchy belly.
+o | Gapeworm | mammomonogamus; mammomonogamus ierei; syngamus; nasopharyngeal worm; mammomonogamus auris | A Caribbean cat worm of the throat and ears that few have heard of.
+o | Leech | leeches; nasal leech | Swimming dogs can pick one up in the nose, a rare but memorable case.
+o | Sand flea | tunga; tunga penetrans; tungiasis; jigger; jiggers; chigoe; chigoe flea | A flea that digs into the paw pads of dogs in the tropics.
+o | Bed bug | bed bugs; cimex; cimex lectularius; kissing bug; kissing bugs; triatomine; bedbugs; triatoma; bedbug; reduviid bug; assassin bug; triatomines | These night feeders will bite pets, but people think only of mattresses.
+q | Giant kidney worm | dioctophyme; dioctophyme renale; dioctophyma renale; kidney worm; dioctophyma; dioctophymosis; dioctophymiasis; dioctophymatosis | Dioctophyme renale can grow to about a meter and usually destroys the right kidney.
+x | Ringworm | dermatophyte; microsporum; dermatophytosis; fungus; microsporum canis; trichophyton; yeast; malassezia | Ringworm is a fungus, not a worm.
+x | Pinworm | pinworms; enterobius; oxyuris; enterobius vermicularis; oxyuris equi | People, horses and rabbits get pinworms, but dogs and cats do not.
+x | Lyme disease | borrelia; ehrlichia; anaplasma; bartonella; leptospira; lepto; leptospirosis; ehrlichiosis; borrelia burgdorferi; anaplasmosis; rickettsia | That is a bacterial infection, although a parasite may carry it.
+x | Horse or cattle worm | gasterophilus; strongyles; cyathostomes; haemonchus; ostertagia; dictyocaulus; barber pole worm; parascaris; strongylus vulgaris; small strongyles; large strongyles | That is a livestock or horse parasite.
 `),
   prompt("horse-colic", "A cause of colic in horses", "Any cause of abdominal pain counts.", `
-h | Gas colic | gas; spasmodic colic; tympany; gas distension
-h | Impaction | impaction colic; large colon impaction; pelvic flexure impaction; feed impaction; constipation
-p | Strangulating lipoma | lipoma; pedunculated lipoma; strangulating pedunculated lipoma
-m | Large colon volvulus | colon torsion; large colon torsion; colon volvulus; twisted gut; torsion; volvulus; twist; LCV
-m | Sand colic | sand; sand impaction; sand enteropathy
-m | Enterolith | enteroliths; enterolithiasis; intestinal stone
-m | Gastric ulcers | gastric ulcer; ulcers; EGUS; equine gastric ulcer syndrome
-m | Parasites | worms; parasitism; parasite burden
-m | Colitis | enterocolitis; diarrhea
-m | Dehydration | not drinking; lack of water
-m | Diet change | feed change; sudden feed change; change in feed
-z | Nephrosplenic entrapment | left dorsal displacement; LDD; NSE; renosplenic entrapment; left dorsal displacement of the large colon
-z | Right dorsal displacement | RDD; right dorsal displacement of the large colon
-z | Epiploic foramen entrapment | EFE; epiploic foramen
-z | Intussusception |
-z | Small strongyles | cyathostomes; cyathostominosis; cyathostomins; larval cyathostominosis
-z | Large strongyles | strongylus vulgaris; verminous arteritis; bloodworms; strongyles
-z | Tapeworms | tapeworm; anoplocephala; anoplocephala perfoliata
-z | Ascarid impaction | parascaris; ascarids; roundworms; parascaris equorum
-z | Meconium impaction | meconium; retained meconium
-z | Grain overload | carbohydrate overload
-z | Cecal impaction | cecal rupture
-z | Ileal impaction | coastal bermuda hay
-z | Gastric impaction |
-z | Proximal enteritis | DPJ; duodenitis proximal jejunitis; anterior enteritis
-z | Inguinal hernia | scrotal hernia
-z | Umbilical hernia |
-z | Mesenteric rent | mesenteric tear
-z | Peritonitis |
-z | Uterine torsion |
-z | Right dorsal colitis | NSAID toxicity; bute toxicity; phenylbutazone; NSAIDs
-z | Potomac horse fever | PHF; neorickettsia risticii
-z | Salmonellosis | salmonella
-z | Blister beetle toxicosis | blister beetle; blister beetles; cantharidin
-z | Cribbing | crib biting; windsucking
-o | Diaphragmatic hernia |
-o | Fecalith | bezoar; trichobezoar
-o | Gallstones | cholelithiasis; choledocholithiasis; biliary stones
-o | Urinary stones | urolithiasis; bladder stone; bladder stones; kidney stones
-o | Equine grass sickness | grass sickness; equine dysautonomia
-o | Intestinal lymphoma | lymphoma
-o | Mesodiverticular band | meckels diverticulum
-o | Gastrosplenic ligament entrapment | gastrosplenic entrapment
-o | Ovulation | mid cycle pain
-q | Lethal white foal syndrome | lethal white; lethal white overo syndrome; overo lethal white syndrome; aganglionosis; ileocolonic aganglionosis | Affected foals inherit two copies of an EDNRB mutation and are born without working nerves in part of the gut.
-x | Tying up | rhabdomyolysis; exertional rhabdomyolysis; laminitis; pleuropneumonia; choke | It can look like colic, but the pain is not abdominal.
+h | Gas colic | gas; spasmodic colic; tympany; gas distension; gas distention; intestinal gas; tympanic colic; cecal tympany; colonic tympany; bloat; intestinal spasm; spasm; excess gas; spasms; flatulent colic; gas buildup; large colon tympany; primary tympany; tympanites | The everyday call that settles with simple treatment.
+h | Impaction | impaction colic; large colon impaction; pelvic flexure impaction; feed impaction; constipation; colon impaction; impacted feed; intestinal impaction; impactions; right dorsal colon impaction; feed material impaction; large bowel impaction; blockage; intestinal blockage; obstruction; simple obstruction; intestinal obstruction; bowel obstruction; impacted colon; obstipation | Dry feed stuck at a tight bend is what every student learns first.
+h | Twisted gut | torsion; volvulus; twist; intestinal torsion; twisted intestine; twisted bowel; gut twist; intestinal volvulus; strangulation; strangulating obstruction; strangulated intestine; strangulating lesion | The phrase horse owners dread and usually say first.
+p | Strangulating lipoma | lipoma; pedunculated lipoma; strangulating pedunculated lipoma; mesenteric lipoma; lipomas; pedunculated lipomas; fatty tumor; strangulated lipoma | The favorite answer for an old horse, where a fatty tumor on a stalk wraps the gut.
+m | Large colon volvulus | colon torsion; large colon torsion; colon volvulus; LCV; colonic volvulus; colonic torsion; large colon twist; LCT; twisted colon; volvulus of the large colon; torsion of the large colon | Fast and deadly, especially in mares around foaling time.
+m | Sand colic | sand; sand impaction; sand enteropathy; sand ingestion; sand accumulation; gravel; sand enteritis; eating sand; dirt; sand colitis; sediment | Obvious to vets on sandy ground and forgotten elsewhere.
+m | Enterolith | enteroliths; enterolithiasis; intestinal stone; intestinal stones; stones; stone; intestinal calculus | Rock-hard stones best known in California and in Arabians.
+m | Gastric ulcers | gastric ulcer; ulcers; EGUS; equine gastric ulcer syndrome; stomach ulcers; gastric ulceration; stomach ulcer; ulcer; gastroduodenal ulcers; ESGD; EGGD; duodenal ulcer; duodenal ulcers; gastroduodenal ulceration; squamous ulcers; glandular ulcers; gastritis; gastroduodenal ulcer disease; pyloric stenosis; duodenal stricture; duodenitis; pyloric ulcers; equine squamous gastric disease; equine glandular gastric disease | Very common in racehorses, but the colic it causes is usually mild.
+m | Parasites | worms; parasitism; parasite burden; intestinal parasites; helminths; endoparasites; worm burden; nematodes; intestinal worms; internal parasites; heavy worm burden; gastrointestinal parasites; poor deworming | The general answer behind roundworms, strongyles and tapeworms.
+m | Colitis | enterocolitis; diarrhea; acute colitis; typhlocolitis; colon inflammation; antibiotic associated colitis; typhlitis; antimicrobial associated diarrhea; colitis X; antibiotics; infectious colitis | People think of the diarrhea first, though belly pain often comes before it.
+m | Enteritis | intestinal inflammation; gastroenteritis; inflamed intestine; small intestinal enteritis; inflammation | The general word for an inflamed small intestine.
+m | Displacement | colon displacement; displaced colon; large colon displacement; colonic displacement; intestinal displacement; displacements; colon displacements; displacement colic; gut displacement | A broad answer covering both left and right shifts of the colon.
+m | Dehydration | not drinking; lack of water; water deprivation; not enough water; frozen water; decreased water intake; low water intake; reduced water intake; inadequate water intake; cold water; insufficient water; no water | The winter cause, when horses drink less and the gut dries out.
+m | Diet change | feed change; sudden feed change; change in feed; diet; sudden diet change; feeding change; change in diet; new hay; lush pasture; spring grass; hay change; overfeeding; change in hay; dietary change; dietary indiscretion; feeding management; poor quality hay; poor quality feed; coarse roughage; management change; rich grass; poor hay; new feed; coarse hay; high grain diet; high starch diet; irregular feeding; grass; bad feed; moldy hay; moldy feed; spoiled feed; feed | Well-supported advice from every barn, but not itself a diagnosis.
+m | Dental disease | poor teeth; dental problems; bad teeth; poor dentition; poor chewing; tooth problems; dental disorders; teeth; sharp teeth; missing teeth; not chewing | Badly chewed hay leads to impaction, a cause one step removed from the gut.
+m | Hernia | herniation; internal hernia; hernias; incarcerated hernia; strangulated hernia; intestinal incarceration; intestinal entrapment; entrapment; internal hernias; incarceration; internal incarceration | The general answer for bowel slipping through an opening.
+m | Stress or stall rest | stress; stall rest; travel; transport; lack of exercise; exercise; confinement; inactivity; stabling; hauling; weather change; weather; hospitalization; trailering; box rest; change in exercise; decreased exercise; change in routine; reduced exercise; change in weather; stall confinement; exercise change; stalling; lack of turnout; inactivity from stall rest | A risk factor every owner blames, though it acts through gut movement and water intake.
+m | Idiopathic colic | unknown; idiopathic; unexplained colic; no cause found; unknown cause; medical colic | A fair answer, since many mild cases pass before anyone finds the cause.
+z | Nephrosplenic entrapment | left dorsal displacement; LDD; NSE; renosplenic entrapment; left dorsal displacement of the large colon; left dorsal displacement of the colon; nephrosplenic ligament entrapment; renosplenic ligament entrapment; LDDLC; left displacement; nephrosplenic space entrapment | A vet's answer, with the colon hung over the ligament between spleen and kidney.
+z | Right dorsal displacement | RDD; right dorsal displacement of the large colon; right dorsal displacement of the colon; right displacement; RDDLC | The less famous direction for a wandering colon.
+z | Pelvic flexure retroflexion | retroflexion; nonstrangulating volvulus; colon retroflexion; cranial displacement; nonstrangulating colon displacement; cranial displacement of the pelvic flexure | A lesser-known colon shift that surgeons describe more than field vets do.
+z | Epiploic foramen entrapment | EFE; epiploic foramen; entrapment in the epiploic foramen; foramen of winslow; omental foramen entrapment; omental foramen; incarceration in the epiploic foramen; epiploic entrapment | Linked to cribbing horses, a fact that sticks once heard.
+z | Intussusception | ileocecal intussusception; intussusceptions; cecocolic intussusception; jejunal intussusception; telescoping intestine; ileocolic intussusception; cecocecal intussusception; telescoped intestine; intestinal intussusception; ileoileal intussusception | Telescoping bowel seen mostly in young horses with worms or diarrhea.
+z | Small intestinal volvulus | jejunal volvulus; mesenteric root volvulus; volvulus nodosus; mesenteric volvulus; root of the mesentery volvulus; small intestinal torsion; small bowel volvulus; mesenteric torsion; twisted small intestine; small intestinal strangulation | People say twisted gut and picture the colon, not the small bowel.
+z | Small strongyles | cyathostomes; cyathostominosis; cyathostomins; larval cyathostominosis; small redworm; small redworms; cyathostome; cyathostomiasis; encysted small strongyles; redworm; larval cyathostomiasis; encysted cyathostomes; small strongyle; redworms | Today's main horse worm, but owners usually just say worms.
+z | Large strongyles | strongylus vulgaris; verminous arteritis; bloodworms; strongyles; bloodworm; strongylus; large strongyle; strongylosis; verminous arteritis colic; thromboembolic colic; verminous mesenteric arteritis; strongyle; strongylus edentatus; strongylus equinus; cranial mesenteric arteritis; large redworm | Once the leading suspect, now rare thanks to modern dewormers.
+z | Thromboembolic infarction | infarction; intestinal infarction; nonstrangulating infarction; intestinal ischemia; mesenteric thrombosis; bowel infarction; non-strangulating intestinal infarction; ischemia; thromboembolism; nonstrangulating intestinal infarction; blood clot; NSII; thrombosis; aneurysm; mesenteric infarction; loss of blood supply; mesenteric artery thrombosis | Lost blood flow without any twist, mostly a legacy of bloodworms.
+z | Tapeworms | tapeworm; anoplocephala; anoplocephala perfoliata; tapeworm infection; anoplocephala magna; tapeworm infestation; cestodes | They crowd the ileocecal junction, a detail that worm-savvy vets recall.
+z | Ascarid impaction | parascaris; ascarids; roundworms; parascaris equorum; roundworm impaction; ascarid; roundworm; parascaris univalens; parascaris impaction; ascariasis; large roundworm; ascarid | A foal problem, often right after deworming.
+z | Bots | gasterophilus; bot fly larvae; bot flies; stomach bots; botfly larvae; bot larvae; bot fly; bot; gasterophilus intestinalis | Often seen in the stomach but seldom the true cause of pain.
+z | Meconium impaction | meconium; retained meconium; meconium retention; meconium colic; meconium obstruction | The classic newborn foal cause, forgotten by people picturing adult horses.
+z | Grain overload | carbohydrate overload; grain engorgement; excess grain; too much grain; starch overload; grain; feed room raid; high starch; grain colic; overeating; overeating grain; carb overload; high grain; engorgement; corn overload | A feed room break-in, better remembered for the laminitis that follows.
+z | Gastric dilatation | gastric rupture; stomach rupture; gastric distension; gastric dilation; gas distension of the stomach; dilated stomach; stomach distension; gastric tympany; ruptured stomach; distended stomach | Horses cannot vomit, so an overfull stomach hurts and can burst.
+z | Cecal impaction | cecal rupture; cecal perforation; cecal dysfunction; cecal disease; impacted cecum; cecum impaction; cecal emptying defect | Creeps up quietly in hospitalized horses and can rupture without warning.
+z | Ileal impaction | coastal bermuda hay; bermuda hay; coastal hay; ileum impaction; bermudagrass hay; coastal bermudagrass; ileal hypertrophy; muscular hypertrophy of the ileum; coastal bermuda grass hay; coastal bermudagrass hay; small intestinal impaction; ileal muscular hypertrophy | A southeastern US problem linked to fine coastal hay.
+z | Small colon impaction | descending colon impaction; small colon obstruction; descending colon obstruction; impaction of the small colon; small colon disease; impaction of the descending colon | A favorite of ponies, miniatures and winter, but overshadowed by the large colon.
+z | Gastric impaction | stomach impaction; beet pulp; impacted stomach; persimmon seeds; persimmons; persimmon | Friesians are prone to it, though few people think of the stomach blocking.
+z | Proximal enteritis | DPJ; duodenitis proximal jejunitis; anterior enteritis; proximal duodenitis jejunitis; duodenitis-proximal jejunitis; proximal enteritis jejunitis; PE; proximal jejunitis; PDJ; proximal duodenitis | Mimics a surgical blockage with gallons of reflux, so exam-takers know it best.
+z | Ileus | postoperative ileus; paralytic ileus; decreased motility; POI; hypomotility; poor motility; adynamic ileus; intestinal stasis; post operative ileus; motility disorder; reduced gut motility; gut stasis | The gut simply stops moving, most often after surgery.
+z | Inguinal hernia | scrotal hernia; inguinoscrotal hernia; inguinal herniation; inguinal ring; acquired inguinal hernia; strangulated inguinal hernia; indirect inguinal hernia | A stallion's problem, which is why the scrotum is checked in colic.
+z | Umbilical hernia | belly button hernia; ventral hernia; incisional hernia; abdominal wall hernia; umbilical herniation; body wall hernia; richters hernia | Usually a harmless foal bump, until bowel gets trapped in it.
+z | Mesenteric rent | mesenteric tear; mesenteric rents; hole in the mesentery; mesenteric hernia; mesocolon tear; mesocolic tear; mesenteric defect; mesocolon rupture; mesenteric trauma; omental tear; mesenteric rupture | A tear that lets bowel slip through, sometimes after foaling.
+z | Peritonitis | septic peritonitis; abdominal infection; actinobacillus equuli; perforated bowel; intestinal perforation; bowel perforation; inflamed peritoneum; abdominal inflammation | An inflamed belly lining that is usually considered after the gut itself.
+z | Abdominal abscess | abdominal abscesses; internal abscess; bastard strangles; mesenteric abscess; mesenteric abscesses; liver abscess; splenic abscess; strangles; metastatic strangles; internal abscesses; rhodococcus equi; streptococcus equi; perirectal abscess; pigeon fever; rhodococcus; corynebacterium pseudotuberculosis; umbilical abscess | Strangles or Rhodococcus hiding inside, with weight loss as a clue.
+z | Adhesions | intestinal adhesions; previous surgery; prior abdominal surgery; abdominal adhesions; previous colic surgery; postoperative adhesions; small intestinal adhesions; prior colic surgery; scar tissue; fibrous adhesions; omental adhesions | Scar bands from an earlier colic surgery that cause the next colic.
+z | Uterine torsion | uterus torsion; twisted uterus; twisted womb; torsion of the uterus | A late-pregnancy emergency that proves not all colic comes from the gut.
+z | Foaling | labor; parturition; foaling complications; uterine contractions; postpartum pain; dystocia; uterine cramps; uterine cramping; giving birth; uterine tear; uterine rupture; afterpains; retained placenta; uterine involution; contractions; pregnancy; premature labor; abortion; impending foaling; childbirth; birth | A mare in labor looks colicky, which catches many people out.
+z | Uterine artery rupture | uterine artery hemorrhage; broad ligament hematoma; hemoabdomen; periparturient hemorrhage; hemoperitoneum; abdominal bleeding; broad ligament hemorrhage; middle uterine artery rupture; internal bleeding; ruptured uterine artery; intra-abdominal hemorrhage; postpartum hemorrhage; intraabdominal hemorrhage | A bleed after foaling whose first sign is often belly pain.
+z | Right dorsal colitis | NSAID toxicity; bute toxicity; phenylbutazone; NSAIDs; RDC; NSAID toxicosis; bute; NSAID; phenylbutazone toxicity; phenylbutazone toxicosis; flunixin; banamine; NSAID induced colitis; NSAID overuse; bute overdose | Ironically set off by the drugs used to treat pain.
+z | Potomac horse fever | PHF; neorickettsia risticii; equine monocytic ehrlichiosis; neorickettsia; equine neorickettsiosis; mayfly; mayflies; shasta river crud; neorickettsia findlayensis | A summer riverside disease, usually listed for diarrhea and laminitis.
+z | Salmonellosis | salmonella; salmonella enteritis; salmonella enterica; salmonella typhimurium; salmonella colitis | Known for hospital outbreaks and diarrhea, with colic as an early sign.
+z | Clostridial enterocolitis | clostridium difficile; clostridial colitis; clostridium perfringens; C diff; clostridium; clostridioides difficile; clostridial enteritis; clostridiosis; clostridial diarrhea | A sudden, severe gut infection best known in newborn foals and after antibiotics.
+z | Blister beetle toxicosis | blister beetle; blister beetles; cantharidin; cantharidin toxicosis; epicauta; alfalfa hay; cantharidiasis; alfalfa | Insects baled into alfalfa, a story told more often than it is seen.
+z | Cribbing | crib biting; windsucking; wind sucking; crib-biting; aerophagia; cribber; stereotypic behavior; stable vices; stereotypies; stereotypy | A habit rather than a disease, linked to gas and to entrapment colic.
+z | Amitraz or other gut-slowing drug | amitraz; atropine; atropine toxicosis; opioids; morphine; sedation; anticholinergics; xylazine; medication; drugs; anesthesia; opiates; general anesthesia; buscopan; medications; anticholinergic | Drugs that stop gut movement can set up an impaction.
+z | Endotoxemia | sepsis; endotoxin; septicemia; endotoxic shock; systemic inflammatory response syndrome; bacterial infection; infection; septic foal; neonatal sepsis | Usually the result of a bad colic, but toxins also stall and hurt the gut.
+z | Toxic plants | poisonous plants; plant toxicosis; plant poisoning; oak; acorns; acorn; oleander; black locust; tannins; toxic plant; acorn poisoning; oleander toxicosis; buttercup; horse chestnut; poisoning; toxin; toxicosis; oak toxicosis; ragwort; yew; castor bean; ricin; toxins; poison; red maple; toxicity; plants; nightshade; jimsonweed; datura; milkweed; avocado; castor beans; black walnut | Acorns, oleander and others irritate or poison the gut, but feed gets blamed first.
+o | Chemical toxicosis | organophosphate toxicosis; organophosphates; organophosphate; lead toxicosis; lead; arsenic; mercury; propylene glycol; monensin; ionophore toxicosis; ionophores; nitrate toxicosis; nitrates; carbamate; salt toxicosis; heavy metals; carbamates; selenium toxicosis; slaframine; ionophore; insecticide; insecticides | Farm chemicals and feed mix-ups are rare but severe causes.
+o | Diaphragmatic hernia | diaphragmatic tear; diaphragmatic rupture; diaphragm hernia; ruptured diaphragm; diaphragmatic defect; torn diaphragm | Bowel slides into the chest, so breathing trouble steals the attention.
+o | Fecalith | bezoar; trichobezoar; fecaliths; phytobezoar; hairball; bezoars; fecolith; concretion; fecal ball; phytobezoars; phytotrichobezoar; trichophytobezoar; hairballs | A hard fecal ball, seen mostly in miniature horses and foals.
+o | Foreign body | foreign object; foreign material; foreign body obstruction; baling twine; swallowed object; rubber fencing; hay net; rope; string; plastic; foreign bodies; intestinal foreign body; plastic bag; twine; linear foreign body; wire; nylon | Youngsters chew twine and rubber, though most horses eat carefully.
+o | Gallstones | cholelithiasis; choledocholithiasis; biliary stones; bile duct stone; gallstone; choleliths; bile stone; bile duct obstruction; cholelith; biliary obstruction; hepatolithiasis; bile stones; bile duct stones | Surprising, because horses have no gallbladder but still form bile stones.
+o | Liver disease | hepatitis; theilers disease; cholangiohepatitis; hepatopathy; liver failure; serum hepatitis; cholangitis; hepatic disease; hepatic lipidosis; hyperlipemia; acute hepatitis; pyrrolizidine alkaloid toxicosis; pyrrolizidine alkaloids; hepatic encephalopathy; tyzzers disease; equine serum hepatitis; hyperammonemia | A swollen liver aches, but jaundice usually gives it away first.
+o | Urinary stones | urolithiasis; bladder stone; bladder stones; kidney stones; urolith; uroliths; cystolith; cystic calculi; urethral stone; urethral stones; kidney stone; nephrolithiasis; renal calculi; urinary obstruction; urethral obstruction; ureteral stones; blocked urethra; urinary calculi; ureterolith; ureteral stone; nephrolith; nephroliths; urinary tract obstruction; cystic calculus; renal colic | A urinary source of belly pain that shows up mostly in geldings.
+o | Ruptured bladder | uroabdomen; uroperitoneum; bladder rupture; ruptured urinary bladder; urinary bladder rupture; urachal rupture; urachal tear; ureteral rupture | Mostly newborn colts, whose bloated belly holds urine.
+o | Urinary tract infection | cystitis; pyelonephritis; kidney disease; nephritis; UTI; renal disease; bladder infection; kidney infection; kidney failure; acute kidney injury; renal failure; kidney pain | Kidney and bladder pain can look like colic, yet it is rarely the first idea.
+o | Testicular torsion | spermatic cord torsion; twisted testicle; torsion of the spermatic cord; orchitis; testicular disease; castration complication; evisceration; testicular pain; castration; torsion of the testicle; retained testicle; cryptorchid torsion; epididymitis; retained testicle torsion; eventration; omental evisceration; omental herniation | A stallion with belly pain gets a scrotal check for exactly this reason.
+o | Ovarian disorder | ovarian hematoma; ovarian tumor; ovarian cyst; ovarian hemorrhage; granulosa cell tumor; ovarian torsion; ovarian pain; GCT; ovarian neoplasia; ovarian pedicle torsion; ovarian bleeding; ovarian abscess; anovulatory follicle; hemorrhagic anovulatory follicle | Bleeding or tumors of the ovary are an easily overlooked mare problem.
+o | Equine grass sickness | grass sickness; equine dysautonomia; dysautonomia; EGS; mal seco; acute grass sickness | A mostly British nerve disease of the gut that others know only from books.
+o | Intestinal lymphoma | lymphoma; intestinal tumor; cancer; neoplasia; tumor; abdominal tumor; gastric squamous cell carcinoma; adenocarcinoma; intestinal neoplasia; squamous cell carcinoma; tumors; gastric carcinoma; abdominal neoplasia; intestinal cancer; alimentary lymphoma; leiomyoma; intestinal adenocarcinoma; melanoma; pheochromocytoma; lymphosarcoma; mesothelioma; gastrointestinal neoplasia; stomach cancer; hemangiosarcoma; gastric cancer; stomach tumor; gastrointestinal stromal tumor; GIST; intestinal lipomatosis; teratoma | Cancer causes slow, recurring colic with weight loss in older horses.
+o | Inflammatory bowel disease | IBD; eosinophilic enteritis; idiopathic focal eosinophilic enteritis; granulomatous enteritis; lymphocytic plasmacytic enteritis; chronic inflammatory bowel disease; infiltrative bowel disease; MEED; IFEE; multisystemic eosinophilic epitheliotropic disease; eosinophilic colitis; idiopathic eosinophilic enteritis; eosinophilic enterocolitis; food allergy; food intolerance; malabsorption | Better known for weight loss, with colic as a recurring extra.
+o | Lawsonia | lawsonia intracellularis; equine proliferative enteropathy; EPE; proliferative enteropathy | A weanling disease remembered for low protein rather than for pain.
+o | Viral enteritis | rotavirus; equine coronavirus; coronavirus; ECoV; foal heat diarrhea; viral diarrhea; foal rotavirus; equine rotavirus; adenovirus | Coronavirus in adults and rotavirus in foals start with a dull, sore belly.
+o | Cryptosporidiosis | cryptosporidium; giardia; coccidia; eimeria; crypto | A foal diarrhea parasite that rarely gets blamed for colic.
+o | Pancreatitis | pancreatic disease; pancreatic necrosis; pancreatic inflammation | Common in dogs and rare in horses, where it is mostly found at surgery or necropsy.
+o | Splenic disease | splenomegaly; splenic rupture; splenic hematoma; spleen; splenic infarction; ruptured spleen; enlarged spleen; splenitis; splenic torsion; splenic tumor; splenic neoplasia; splenic hemorrhage | The spleen matters in colic mostly as a landmark, not as the culprit.
+o | Rectal tear | rectal prolapse; rectal injury; rectal perforation; rectal trauma; rectal impaction; proctitis; ruptured rectum | Usually an accident during the colic exam itself.
+o | Abdominal trauma | trauma; kick; kicked; blunt trauma; abdominal wound; injury; rib fracture; fractured ribs; prepubic tendon rupture; body wall tear; penetrating wound; ruptured prepubic tendon; prepubic tendon tear; abdominal wall rupture; kick to the belly | A kick can bruise or rupture organs, but the history usually tells the story.
+o | Congenital gut defect | atresia coli; intestinal atresia; atresia ani; congenital defect; atresia recti; atresia; vitelline anomaly; congenital abnormality; birth defect; intestinal agenesis; imperforate anus; anal atresia; congenital anomaly; congenital defects | A newborn with a missing piece of bowel, seen by foal specialists.
+o | Mesodiverticular band | meckels diverticulum; meckel diverticulum; vitelloumbilical band; vitelloumbilical bands; mesodiverticular bands; vitelline duct remnant | An embryo leftover that traps bowel, known mostly to surgeons.
+o | Gastrosplenic ligament entrapment | gastrosplenic entrapment; gastrosplenic ligament; gastrosplenic ligament hernia; gastrosplenic ligament incarceration; lateral ligament of the bladder; gastrosplenic; gastrocolic ligament | Another gap for bowel to slip through, usually named only by surgeons.
+o | Intestinal stricture | stricture; small colon stricture; intestinal stenosis; intramural hematoma; intestinal hematoma; submucosal hematoma; small colon hematoma; bowel stricture; colon stricture; jejunal hematoma; stenosis; rectal stricture | A narrowed or bruised bowel wall, easy to miss until surgery.
+o | Anthrax | bacillus anthracis | Colic can be the first sign in horses, but nobody expects it in a barn call.
+o | Purpura hemorrhagica | henoch schonlein purpura; vasculitis; HSP; equine purpura hemorrhagica; intestinal vasculitis | Blood vessel inflammation after strangles can damage a stretch of gut.
+o | Electrolyte disturbance | hypocalcemia; low calcium; low potassium; hypokalemia; electrolyte imbalance; electrolyte abnormality; electrolytes; hypomagnesemia; electrolyte abnormalities; electrolyte derangement; electrolyte disturbance; electrolyte disorder | Low calcium or potassium slows the gut after hard exercise.
+o | Exhaustion | exhausted horse syndrome; heat exhaustion; heat stress; overexertion; endurance riding; strenuous exercise; exertional ileus; heat stroke; exercise exhaustion | Endurance horses can stop gut movement when overheated and dry.
+o | Mesenteric fat problem | mesenteric fat necrosis; steatitis; pansteatitis; yellow fat disease; omental strangulation; fat necrosis | Diseased belly fat is a rare find, mostly in ponies and foals.
+o | Ovulation | mid cycle pain; painful ovulation; mittelschmerz; ovulatory pain; estrus; heat; heat cycle; estrus cycle; follicle; mare in heat; heat pain; estrous cycle; heat cycles | Some mares are briefly sore when they ovulate, which owners notice before vets do.
+q | Lethal white foal syndrome | lethal white; lethal white overo syndrome; overo lethal white syndrome; aganglionosis; ileocolonic aganglionosis; OLWS; lethal white syndrome; lethal white foal; overo lethal white; LWFS; LWO; EDNRB mutation; intestinal aganglionosis; myenteric aganglionosis; overo lethal white foal syndrome; hirschsprung disease; hirschsprungs disease; congenital aganglionosis; lethal white overo | Affected foals inherit two copies of an EDNRB mutation and are born without working nerves in part of the gut.
+x | Tying up | rhabdomyolysis; exertional rhabdomyolysis; laminitis; pleuropneumonia; choke; ER; pleuritis; founder; azoturia; monday morning disease; tetanus; esophageal obstruction; pneumonia; pleurisy; myositis; PSSM; back pain; HYPP | It can look like colic, but the pain is not abdominal.
+x | Displaced abomasum | LDA; vomiting; abomasal displacement; rumen bloat; gallbladder disease; gallbladder mucocele; cholecystitis; appendicitis | Horses do not get this. They cannot vomit, have no gallbladder or appendix, and have a simple stomach.
 `),
   prompt("cattle-infectious", "An infectious disease of cattle", "Bacterial, viral, parasitic, fungal or prion.", `
-h | Mastitis |
-h | Bovine viral diarrhea | BVD; BVDV; bovine viral diarrhea virus
-h | Bovine respiratory disease | BRD; shipping fever; pneumonia; bovine respiratory disease complex
-h | Foot and mouth disease | FMD; hoof and mouth disease; foot and mouth
-p | Bovine spongiform encephalopathy | BSE; mad cow disease; mad cow
-m | Johne's disease | johnes; paratuberculosis; mycobacterium paratuberculosis
-m | Blackleg | clostridium chauvoei
-m | Anthrax | bacillus anthracis
-m | Brucellosis | bangs disease; brucella; brucella abortus
-m | Bovine tuberculosis | tuberculosis; TB; bovine TB; mycobacterium bovis
-m | Infectious bovine rhinotracheitis | IBR; red nose; bovine herpesvirus 1; BHV1
-m | Pinkeye | pink eye; infectious bovine keratoconjunctivitis; IBK; moraxella bovis
-m | Foot rot | footrot; interdigital necrobacillosis
-m | Leptospirosis | lepto; leptospira
-m | Salmonellosis | salmonella
-m | Rabies |
-m | Ringworm | dermatophytosis; trichophyton
-m | Bovine leukosis | BLV; enzootic bovine leukosis; bovine leukemia virus
-m | Digital dermatitis | hairy heel warts; heel warts; mortellaro; hairy heel wart
-m | Calf scours | scours; neonatal calf diarrhea; rotavirus
-z | Anaplasmosis | anaplasma; anaplasma marginale
-z | Babesiosis | texas fever; cattle tick fever; babesia
-z | Trichomoniasis | trich; tritrichomonas foetus; trichomonosis
-z | Vibriosis | campylobacteriosis; vibrio; campylobacter
-z | Neosporosis | neospora; neospora caninum
-z | Lumpy jaw | actinomycosis; actinomyces bovis
-z | Wooden tongue | actinobacillosis
-z | Listeriosis | listeria; circling disease
-z | Tetanus | lockjaw; clostridium tetani
-z | Botulism | clostridium botulinum
-z | Winter dysentery | bovine coronavirus; coronavirus
-z | Coccidiosis | coccidia; eimeria
-z | Cryptosporidiosis | crypto; cryptosporidium
-z | Bovine respiratory syncytial virus | BRSV
-z | Parainfluenza 3 | PI3; parainfluenza
-z | Papillomatosis | warts; bovine papillomavirus
-z | Bluetongue | blue tongue
-z | Mycoplasma bovis | mycoplasma
-z | Lumpy skin disease | LSD
-z | Vesicular stomatitis | VSV
-z | Histophilosis | histophilus; histophilus somni; TEME
-z | Enterotoxemia | clostridium perfringens; overeating disease
-z | Q fever | coxiella; coxiella burnetii
-z | Epizootic hemorrhagic disease | EHD
-o | Malignant catarrhal fever | MCF
-o | Contagious bovine pleuropneumonia | CBPP
-o | Theileriosis | east coast fever; theileria
-o | Heartwater | cowdriosis; ehrlichia ruminantium
-o | Rift Valley fever | RVF
-o | Hemorrhagic septicemia | pasteurella multocida
-o | Nagana | trypanosomiasis; african trypanosomiasis
-o | Malignant edema | clostridium septicum
-o | Bacillary hemoglobinuria | clostridium haemolyticum
-o | Black disease | infectious necrotic hepatitis; clostridium novyi
-o | Akabane disease | akabane virus
-o | Schmallenberg virus | schmallenberg
-o | Dermatophilosis | rain rot; rain scald
-o | Besnoitiosis | besnoitia
-o | Pseudorabies | mad itch; aujeszkys disease
-o | Bovine ephemeral fever | three day sickness; ephemeral fever
-q | Rinderpest | cattle plague | Declared eradicated in 2011. Smallpox is the only other disease wiped out worldwide.
-x | Milk fever | hypocalcemia; ketosis; grass tetany; hypomagnesemia; acidosis | That is metabolic, not infectious.
-x | Hardware disease | traumatic reticuloperitonitis; bloat; displaced abomasum; LDA | That starts with a mechanical or digestive problem, not an infection.
+h | Mastitis | udder infection; staph mastitis; streptococcus agalactiae; staphylococcus aureus; staph aureus; coliform mastitis; e coli mastitis; environmental mastitis; contagious mastitis; mycoplasma mastitis; summer mastitis; klebsiella; toxic mastitis; subclinical mastitis; streptococcus uberis; strep ag; gangrenous mastitis; streptococcus dysgalactiae; trueperella pyogenes; klebsiella mastitis; prototheca; clinical mastitis; strep uberis | The daily battle on every dairy, so it is said first.
+h | Bovine viral diarrhea | BVD; BVDV; bovine viral diarrhea virus; mucosal disease; BVD virus; persistent infection; pestivirus; bovine pestivirus; BVD mucosal disease; persistently infected calf; HoBi-like virus | On every vaccine label and famous for its persistently infected calves.
+h | Bovine respiratory disease | BRD; shipping fever; pneumonia; bovine respiratory disease complex; BRDC; enzootic pneumonia; enzootic calf pneumonia; calf pneumonia; bacterial pneumonia; pneumonic pasteurellosis; bovine respiratory complex; bronchopneumonia; respiratory disease; shipping fever pneumonia; enzootic pneumonia of calves | The costliest feedlot disease, and a name cattle people use every day.
+h | Foot and mouth disease | FMD; hoof and mouth disease; foot and mouth; FMDV; hoof and mouth; aftosa; foot and mouth disease virus; aphthous fever | The outbreak that governments fear most, known far beyond farming.
+p | Bovine spongiform encephalopathy | BSE; mad cow disease; mad cow; prion disease; mad cows disease; bovine prion disease; prion | The one everyone has heard of, although it is now extremely rare.
+m | Johne's disease | johnes; paratuberculosis; mycobacterium paratuberculosis; mycobacterium avium paratuberculosis; mycobacterium avium subspecies paratuberculosis; johne disease; MAP; mycobacterium avium subsp paratuberculosis | Wasting and diarrhea in adult cows that every vet student memorizes.
+m | Blackleg | clostridium chauvoei; black quarter; quarter evil; black leg; clostridial myositis; clostridial myonecrosis; quarter ill | The reason calves get a clostridial vaccine, and a sudden killer.
+m | Clostridial disease | clostridium; clostridial infection; clostridia; clostridiosis; clostridium sordellii; clostridial | The general heading for blackleg, tetanus and their relatives.
+m | Anthrax | bacillus anthracis; splenic fever; woolsorters disease | Famous for sudden death with bloody discharge, though seldom seen on most farms.
+m | Brucellosis | bangs disease; brucella; brucella abortus; bangs; contagious abortion; undulant fever; brucella melitensis | Older vets remember the national program and the metal ear tags.
+m | Bovine tuberculosis | tuberculosis; TB; bovine TB; mycobacterium bovis; BTB; mycobacterium | A major issue in Britain, where badgers are part of the debate.
+m | Infectious bovine rhinotracheitis | IBR; red nose; bovine herpesvirus 1; BHV1; bovine herpesvirus; BoHV-1; infectious pustular vulvovaginitis; IPV; BHV-1; rednose; herpesvirus; infectious pustular balanoposthitis; bovine alphaherpesvirus 1; BoHV1 | On the same vaccine label as BVD, so the two are learned together.
+m | Pinkeye | pink eye; infectious bovine keratoconjunctivitis; IBK; moraxella bovis; infectious keratoconjunctivitis; moraxella; moraxella bovoculi; new forest eye; bovine pinkeye; keratoconjunctivitis | A summer eye problem that beef producers name quickly.
+m | Foot rot | footrot; interdigital necrobacillosis; interdigital phlegmon; foul in the foot; fusobacterium necrophorum; foul; super foul; interdigital dermatitis; infectious pododermatitis; hoof rot; stable foot rot; infectious lameness; foul of the foot | A sudden lameness with a strong smell, familiar to anyone around cattle.
+m | Leptospirosis | lepto; leptospira; leptospira hardjo; leptospira borgpetersenii; leptospira pomona; milk drop syndrome | Part of routine reproductive vaccines, although it often works silently.
+m | Salmonellosis | salmonella; salmonella dublin; salmonella typhimurium; salmonella enterica; paratyphoid; S dublin; salmonella newport | A herd diarrhea that worries farmers because people catch it too.
+m | Rabies | rabies virus; paralytic rabies; derriengue; lyssavirus; bovine paralytic rabies | Known to all, but a cow that seems to choke is not where people picture it.
+m | Ringworm | dermatophytosis; trichophyton; trichophyton verrucosum; dermatophyte; fungal infection; tinea; fungal skin infection; fungus | Gray crusts on show calves make it familiar to 4-H families.
+m | Bovine leukosis | BLV; enzootic bovine leukosis; bovine leukemia virus; EBL; leukosis; lymphosarcoma; bovine leukemia; bovine lymphosarcoma; leukemia | A very common dairy virus that only occasionally turns into cancer.
+m | Digital dermatitis | hairy heel warts; heel warts; mortellaro; hairy heel wart; papillomatous digital dermatitis; mortellaros disease; treponema; strawberry foot; DD; heel wart; hairy warts; PDD; strawberry foot rot; raspberry heel; bovine digital dermatitis; footwarts; foot warts; mortellaro disease; italian foot rot | The main infectious lameness of dairy barns, with many nicknames.
+m | Calf scours | scours; neonatal calf diarrhea; rotavirus; NCD; calf diarrhea; bovine rotavirus; white scours; neonatal diarrhea; enteritis; diarrhea; infectious diarrhea; scour; viral diarrhea; neonatal calf scours; bovine torovirus; torovirus; bovine norovirus; calf enteritis; astrovirus | The first thing to go wrong in a calf pen, with several germs to blame.
+m | E. coli infection | e coli; ecoli; colibacillosis; escherichia coli; coliform infection; ETEC; e coli scours; k99; e coli septicemia; colisepticemia; enterotoxigenic e coli; e coli k99; e coli O157 | A leading cause of scours in the first days of life.
+m | Worms | gastrointestinal parasites; intestinal worms; internal parasites; helminths; gastrointestinal nematodes; stomach worms; roundworms; roundworm; parasitic gastroenteritis; nematodes; parasites; parasitism; parasitic infection; helminthiasis; helminthosis; parasite; PGE; intestinal parasites; gastrointestinal parasitism; GI parasites; strongyles; stomach worm | Nearly all grazing cattle carry some, but people forget that parasites count.
+z | Anaplasmosis | anaplasma; anaplasma marginale; gall sickness; yellow bag; anaplasma centrale; rickettsial infection; yellowbag fever; bovine anaplasmosis; yellow bag fever | A tick and needle-spread anemia well known in southern beef herds.
+z | Babesiosis | texas fever; cattle tick fever; babesia; redwater fever; babesia bovis; babesia bigemina; piroplasmosis; bovine babesiosis; tick fever; babesia divergens; texas cattle fever; red water fever; cattle fever | It shaped the cattle drives, but the US eradicated it in the 1940s.
+z | Trichomoniasis | trich; tritrichomonas foetus; trichomonosis; trichomonas; bovine trichomoniasis; tritrichomoniasis; tritrichomonas; venereal disease; trichomonas foetus; bovine venereal trichomoniasis | A venereal disease that makes beef producers test their bulls.
+z | Vibriosis | campylobacteriosis; vibrio; campylobacter; campylobacter fetus; bovine genital campylobacteriosis; BGC; campylobacter fetus venerealis; bovine venereal campylobacteriosis; genital campylobacteriosis; campylobacter jejuni; vibrio fetus | Trich's venereal twin, usually named second.
+z | Neosporosis | neospora; neospora caninum | A top cause of dairy abortion, spread by farm dogs.
+z | Lumpy jaw | actinomycosis; actinomyces bovis; actinomyces; big jaw; actinomyces infection | A bony jaw swelling that is hard to forget once seen.
+z | Wooden tongue | actinobacillosis; actinobacillus lignieresii; actinobacillus; woody tongue | The soft-tissue counterpart of lumpy jaw, usually recalled right after it.
+z | Listeriosis | listeria; circling disease; listeria monocytogenes; silage disease; silage eye; listeric encephalitis | Circling cows and spoiled silage make it a textbook favorite.
+z | Tetanus | lockjaw; clostridium tetani | Horses are the usual picture, since cattle are fairly resistant.
+z | Botulism | clostridium botulinum; lamziekte; loin disease | Comes from spoiled feed or carcasses, and is often filed under toxins.
+z | Winter dysentery | bovine coronavirus; coronavirus; BCoV; BCV; winter scours | A cold-weather outbreak in dairy barns that ends as fast as it began.
+z | Coccidiosis | coccidia; eimeria; eimeria bovis; eimeria zuernii; nervous coccidiosis; bloody scours; winter coccidiosis | Bloody diarrhea in weaned calves, less famous here than in poultry.
+z | Cryptosporidiosis | crypto; cryptosporidium; cryptosporidium parvum | The calf scour germ that vet students bring home with them.
+z | Giardiasis | giardia; giardia duodenalis | Found in many calves, but seldom blamed for much.
+z | Bovine respiratory syncytial virus | BRSV; respiratory syncytial virus; RSV; bovine RSV | One letter in the five-way vaccine that few people can spell out.
+z | Parainfluenza 3 | PI3; parainfluenza; PI3V; bovine parainfluenza 3; bovine parainfluenza virus 3; parainfluenza virus; BPIV3; PI-3; parainfluenza virus 3; parainfluenza 3 virus | The mildest virus on the respiratory vaccine label.
+z | Mannheimiosis | mannheimia; mannheimia haemolytica; pasteurella haemolytica; pasteurellosis; pasteurella; bovine pasteurellosis; bibersteinia trehalosi | The bacterium that does most of the damage in shipping fever.
+z | Papillomatosis | warts; bovine papillomavirus; BPV; papillomavirus; papillomas; wart; papilloma; fibropapillomatosis; teat warts; fibropapilloma; bovine papillomatosis; cutaneous papillomatosis; fibropapillomas; wart virus | Everyone sees warty yearlings, but few think of them as infectious.
+z | Bluetongue | blue tongue; bluetongue virus; BTV; BT | A sheep disease in most minds, with cattle as quiet carriers.
+z | Epizootic hemorrhagic disease | EHD; EHDV; epizootic hemorrhagic disease virus; ibaraki disease | A deer disease that hunters know, and which now strikes cattle too.
+z | Mycoplasma bovis | mycoplasma; mycoplasma infection; m bovis; mycoplasmosis; mycoplasma pneumonia; mycoplasma arthritis; mycoplasmopsis bovis; mycoplasma polyarthritis | Droopy ears and swollen joints in calves that did not get better.
+z | Liver abscess | liver abscesses; fusobacterium; abscess; hepatic abscess; abscesses; hepatic necrobacillosis; rumenitis liver abscess complex; hepatic abscesses | A feedlot finding at slaughter, linked to grain and Fusobacterium.
+z | Lumpy skin disease | LSD; lumpy skin disease virus; LSDV; capripoxvirus; neethling virus; lumpy skin | An African poxvirus that has recently spread into Asia and Europe.
+z | Vesicular stomatitis | VSV; vesicular stomatitis virus; VS; sore mouth of cattle | It looks just like foot and mouth, which makes every case a scare.
+z | Histophilosis | histophilus; histophilus somni; TEME; haemophilus somnus; thromboembolic meningoencephalitis; thrombotic meningoencephalitis; haemophilus; infectious thromboembolic meningoencephalitis; sleeper syndrome; h somni; thromboembolic meningoencephalomyelitis; sleeper calves; ITEME; TME; histophilus somni disease complex | It goes by several older names, which trips people up.
+z | Enterotoxemia | clostridium perfringens; overeating disease; clostridial enteritis; clostridium perfringens type C; hemorrhagic enteritis; pulpy kidney; necrotic enteritis; clostridium perfringens type A; clostridium perfringens type D; abomasitis; clostridial abomasitis; purple gut | Better known in lambs, though it kills fast-growing calves too.
+z | Hemorrhagic bowel syndrome | jejunal hemorrhage syndrome; HBS; JHS; bloody gut | A dairy cow killer linked to Clostridium and mold, with its exact cause still debated.
+z | Q fever | coxiella; coxiella burnetii; coxiellosis; query fever | Cattle carry it quietly, so people remember goats and farm workers instead.
+z | Calf diphtheria | necrotic laryngitis; necrotic stomatitis; necrobacillosis; laryngeal necrobacillosis; oral necrobacillosis; diphtheria | A noisy-breathing calf disease with a misleading human name.
+z | Lungworm | dictyocaulus; dictyocaulus viviparus; husk; hoose; verminous pneumonia; verminous bronchitis; lung worm; parasitic bronchitis; lungworms; dictyocaulosis; parasitic pneumonia | British farmers call it husk and vaccinate, while others seldom think of it.
+z | Mange | scabies; sarcoptic mange; psoroptic mange; chorioptic mange; mites; psoroptes; chorioptes; sarcoptes; demodectic mange; mite infestation; demodicosis; demodex; acariasis; cattle scab; psoroptes ovis; scab; psoroptes bovis; chorioptes bovis; tail mange; mite; barn itch | Tail-head itching in winter that is usually blamed on lice.
+z | Lice | louse; pediculosis; lice infestation; linognathus vituli; bovicola bovis; sucking lice; chewing lice; haematopinus; haematopinus eurysternus; biting lice; cattle lice; solenopotes; bovicola | Winter hair loss on fences is the clue, although some hesitate to call it a disease.
+z | Fly strike | myiasis; screwworm; new world screwworm; cochliomyia hominivorax; maggots; screwworms; flystrike; old world screwworm; chrysomya bezziana; blowfly strike | Screwworm's push north through Central America put it back in the news.
+z | Cattle grubs | warbles; warble fly; hypoderma; hypoderma bovis; hypoderma lineatum; hypodermosis; heel fly; cattle grub; warble; warble flies; ox warble; dermatobia hominis; heel flies; hypodermiasis; grubs | Grubs that surface along the back, now rare thanks to pour-on dewormers.
+z | Toxoplasmosis | toxoplasma; toxoplasma gondii | Cattle resist it so well that sheep and goats own this answer.
+z | Theileriosis | east coast fever; theileria; theileria parva; theileria annulata; theileria orientalis; tropical theileriosis; ikeda; ECF; mediterranean coast fever; corridor disease; theileria orientalis ikeda; january disease; theileria orientalis genotype ikeda | East Africa's great cattle killer, with a milder type now in the eastern United States.
+z | Ostertagiosis | ostertagia; ostertagia ostertagi; brown stomach worm; type II ostertagiosis; type 2 ostertagiosis | The most damaging stomach worm of cattle, whose larvae sleep in the stomach wall.
+z | Haemonchosis | haemonchus; barber pole worm; haemonchus placei; haemonchus contortus; barbers pole worm | The bloodsucking worm that most vets picture in sheep and goats.
+z | Cooperiosis | cooperia; cooperia oncophora; cooperia punctata; cooperia pectinata | The gut worm of young calves that has become resistant to many dewormers.
+z | Metritis | endometritis; uterine infection; puerperal metritis; septic metritis; postpartum metritis; toxic metritis; pyometra | A fresh cow problem so routine that people forget it is an infection.
+z | Infectious abortion | abortion storm; infectious infertility; bacterial abortion; placentitis | A herd problem with many causes, so vets name the germ instead.
+z | Avian influenza | bird flu; H5N1; avian flu; highly pathogenic avian influenza; HPAI; bovine H5N1; influenza; influenza A; flu; dairy cow flu; bovine influenza | Dairy cattle joined the bird flu story in 2024, to nearly everyone's surprise.
+z | Joint ill | navel ill; septic arthritis; omphalitis; omphalophlebitis; polyarthritis; navel infection; joint infection; umbilical infection; umbilical abscess | Germs enter through a wet navel and settle in a calf's joints.
+z | Septicemia | neonatal septicemia; calf septicemia; sepsis; bacteremia | Calves that miss their colostrum get it, but it is rarely named as a disease.
+z | Ear infection | otitis media; otitis; middle ear infection; otitis interna | The droopy ear in a dairy calf, more often credited to the germ behind it.
+z | Liver fluke | fascioliasis; fasciola hepatica; fasciola; fluke; flukes; liver flukes; fasciolosis; fasciola gigantica; trematodes; liver rot; fluke infection | A wet-pasture parasite that owners often discover only at slaughter.
+z | Tapeworm | moniezia; tapeworms; moniezia benedeni; moniezia expansa; cestodes | Owners notice the segments, but it seldom harms the calf.
+z | Bovine cysticercosis | cysticercosis; taenia saginata; beef measles; cysticercus bovis; beef tapeworm; taenia; measly beef | Beef carries the cysts of a human tapeworm, a concern for meat inspectors.
+z | Tick infestation | ticks; tick; cattle tick; cattle fever tick; rhipicephalus microplus; boophilus; asian longhorned tick; cattle fever ticks; boophilus microplus; rhipicephalus annulatus; cattle ticks; external parasites; ectoparasites | Pests in their own right, but people name what ticks carry instead.
+z | Endocarditis | bacterial endocarditis; vegetative endocarditis; valvular endocarditis | Bacteria from an old abscess settle on a heart valve, usually the tricuspid.
+o | Malignant catarrhal fever | MCF; ovine herpesvirus 2; malignant catarrh; snotsiekte; bovine malignant catarrhal fever; OvHV-2; alcelaphine herpesvirus 1; bovine malignant catarrh; wildebeest-associated malignant catarrhal fever; sheep-associated malignant catarrhal fever; AlHV-1 | Healthy sheep or wildebeest carry it, and cattle or bison die.
+o | Contagious bovine pleuropneumonia | CBPP; mycoplasma mycoides; lung plague; lung sickness; mycoplasma mycoides mycoides; pleuropneumonia; bovine pleuropneumonia | The first disease the US eradicated, so few Americans remember it.
+o | Heartwater | cowdriosis; ehrlichia ruminantium; cowdria; cowdria ruminantium | A tick-borne African killer named for fluid around the heart.
+o | Tick-borne fever | anaplasma phagocytophilum; tickborne fever; pasture fever; bovine petechial fever; ondiri disease; bovine ehrlichiosis; ehrlichia ondiri | A European milk-drop fever hidden behind the name anaplasmosis.
+o | Hemoplasma infection | mycoplasma wenyonii; eperythrozoonosis; hemotropic mycoplasma; hemoplasmosis; eperythrozoon wenyonii; eperythrozoon; haemobartonella; candidatus mycoplasma haemobos; hemoplasma | Swollen udders and legs in heifers are the clue that few people know.
+o | Rift Valley fever | RVF; rift valley fever virus; RVFV | Rain, mosquitoes and mass abortions in Africa, but unseen in the Americas.
+o | Hemorrhagic septicemia | pasteurella multocida; septicemic pasteurellosis; barbone; pasteurella multocida B2 | A monsoon killer of Asian cattle and buffalo that is rare in Western practice.
+o | Nagana | trypanosomiasis; african trypanosomiasis; trypanosomosis; trypanosoma; trypanosoma vivax; surra; trypanosoma congolense; trypanosoma evansi; trypanosoma theileri; tsetse fly disease; african animal trypanosomiasis; trypanosoma brucei; african animal trypanosomosis; animal trypanosomiasis; AAT; tsetse disease | The tsetse fly disease that still limits cattle keeping in much of Africa.
+o | Malignant edema | clostridium septicum; gas gangrene; clostridial cellulitis; wound gangrene; clostridial wound infection | A wound-related cousin of blackleg that vaccine labels keep in memory.
+o | Bacillary hemoglobinuria | clostridium haemolyticum; redwater disease; red water disease; clostridium hemolyticum; clostridium novyi type D; redwater; red water; nevada red water | Liver flukes set the stage, so it belongs to wet western pastures.
+o | Black disease | infectious necrotic hepatitis; clostridium novyi; clostridium novyi type B | Another fluke-linked Clostridium, known mostly from the vaccine label.
+o | Akabane disease | akabane virus; akabane; arthrogryposis hydranencephaly; aino virus; simbu serogroup virus; aino disease; chuzan disease; palyam virus; simbu virus | Midges cause twisted calves months later, mostly in Asia and Australia.
+o | Schmallenberg virus | schmallenberg; SBV; schmallenberg disease | Discovered in Germany in 2011, and known mainly in Europe.
+o | Dermatophilosis | rain rot; rain scald; dermatophilus; dermatophilus congolensis; cutaneous streptothricosis; streptothricosis; lumpy wool; mud fever | Horse owners know it as rain rot, but cattle get it as well.
+o | Besnoitiosis | besnoitia; besnoitia besnoiti; elephant skin disease; bovine besnoitiosis | Thickened, elephant-like skin, seen in southern Europe and Africa.
+o | Sarcocystosis | sarcocystis; sarcocystis cruzi; eosinophilic myositis; sarcosporidiosis; dalmeny disease | Nearly every cow has the muscle cysts, and hardly any get sick.
+o | Pseudorabies | mad itch; aujeszkys disease; aujeszky disease; pseudorabies virus; suid herpesvirus 1 | Cattle catch it from pigs, itch madly and die within days.
+o | Bovine ephemeral fever | three day sickness; ephemeral fever; BEF; three day stiff sickness; 3 day sickness; bovine ephemeral fever virus; bovine epizootic fever | It comes and goes in three days across Africa, Asia and Australia.
+o | Pyelonephritis | corynebacterium renale; urinary tract infection; cystitis; contagious bovine pyelonephritis; UTI; kidney infection; bovine pyelonephritis; contagious pyelonephritis; bladder infection | A cow kidney infection with its own bacterium that textbooks love.
+o | Meningitis | bacterial meningitis; brain abscess; encephalitis; meningoencephalitis; pituitary abscess; bovine astrovirus encephalitis; pituitary abscess syndrome; basilar empyema | Mostly a newborn calf problem after poor colostrum intake.
+o | Bovine herpesvirus encephalitis | bovine herpesvirus 5; BHV5; BoHV-5; bovine herpesvirus 4; BoHV-4; BHV4; bovine encephalitis herpesvirus; BHV-5; BHV-4; bovine herpesvirus 5 encephalitis | A brain-seeking cousin of IBR that is described mostly in South America.
+o | Sporadic bovine encephalomyelitis | chlamydiosis; chlamydia; chlamydia pecorum; buss disease; SBE; chlamydophila; chlamydophila pecorum; chlamydia abortus; chlamydial infection; transmissible serositis | A chlamydial brain disease whose name says how often it turns up.
+o | Lyme disease | borreliosis; borrelia; borrelia burgdorferi; borrelia theileri; relapsing fever; spirochetosis; tick spirochetosis | Reported in dairy cows with swollen joints, but it is far from anyone's first thought.
+o | Yersiniosis | yersinia; yersinia pseudotuberculosis; pseudotuberculosis; yersinia enterocolitica; enteric yersiniosis | A winter gut infection reported mostly from Australia and New Zealand.
+o | Tularemia | francisella tularensis; francisella; rabbit fever | On long lists for cattle, although rabbits, cats and sheep matter far more.
+o | Sinusitis | frontal sinusitis; dehorning infection; bacterial sinusitis; sinus infection | An infection through the open horn after dehorning, so it feels like a complication.
+o | Seminal vesiculitis | vesiculitis; vesicular adenitis; seminal vesicle infection; seminal vesicular adenitis | A young bull problem caught at breeding exams.
+o | Hookworm | bunostomum; bunostomum phlebotomum; bunostomiasis; hookworms | A blood feeder of housed calves, though the word makes people think of dogs.
+o | Whipworm | trichuris; trichuris discolor; trichuriasis; whipworms | A minor passenger that only heavy infections in calves make important.
+o | Threadworm | nematodirus; nematodirus helvetianus; thread-necked worm; thread necked worms; nematodirosis; trichostrongylus; trichostrongylosis; trichostrongylus axei | Slender gut worms of calves that hide behind Ostertagia on every list.
+o | Nodular worm | oesophagostomum; oesophagostomum radiatum; esophagostomum; pimply gut; nodule worm | It leaves firm bumps in the gut wall that inspectors call pimply gut.
+o | Toxocara vitulorum | neoascaris; toxocara; calf roundworm; neoascaris vitulorum; toxocariasis | Calves swallow this large roundworm in the cow's milk, mostly in the tropics.
+o | Eyeworm | thelazia; thelaziasis; eye worm; eye worms; eyeworms | Face flies carry this thin worm to the eye, where it mimics pinkeye.
+o | Stephanofilariasis | stephanofilaria; stephanofilaria stilesi; filarial dermatitis | Horn flies spread this skin worm, which leaves crusts along the belly midline.
+o | Epizootic bovine abortion | foothill abortion; EBA; pajaroellobacter abortibovis | A soft tick spreads this late abortion in the foothills of California.
+o | Ureaplasmosis | ureaplasma; ureaplasma diversum; granular vulvovaginitis; granular vulvitis | A tiny relative of Mycoplasma that causes vulvar bumps and infertility.
+o | Mycotic abortion | aspergillus; aspergillosis; fungal abortion; aspergillus fumigatus | Moldy hay can seed the placenta with fungus and end a pregnancy.
+o | Influenza D | influenza D virus; IDV | Cattle are the main hosts of this flu type, which was first described in 2011.
+o | Giant liver fluke | fascioloides magna; deer fluke; fascioloides; fascioloidosis; large american liver fluke | Deer are its natural host, and in cattle it reaches a dead end in the liver.
+o | Rumen fluke | paramphistomum; paramphistomes; paramphistomosis; rumen flukes; paramphistomiasis; stomach fluke; calicophoron; paramphistome | Adults do little in the rumen, but the young flukes can cause severe diarrhea.
+o | Lancet fluke | dicrocoelium; dicrocoelium dendriticum; dicrocoeliosis; lancet liver fluke; small liver fluke; dicrocoeliasis | This little fluke uses snails and then ants to get into cattle.
+o | Schistosomiasis | schistosoma; schistosoma bovis; blood fluke; blood flukes; bilharzia | A tropical blood fluke that most people know only as a human disease.
+o | Hydatid disease | echinococcus; echinococcosis; hydatid cyst; hydatidosis; echinococcus granulosus; hydatid cysts; cystic echinococcosis | Dogs pass on this tapeworm, whose fluid-filled cysts are usually thought of in sheep.
+o | Cowpox | cowpox virus; pox | It gave vaccination its name, yet cattle seldom catch it and rodents are its reservoir.
+o | Vaccinia | vaccinia virus; bovine vaccinia; buffalopox | The smallpox vaccine virus, which still causes teat sores in dairy cows in Brazil.
+o | Pseudocowpox | paravaccinia; milkers nodule; milkers nodules; pseudocowpox virus | Horseshoe-shaped teat scabs that milkers can catch on their hands.
+o | Bovine papular stomatitis | BPS; parapoxvirus; parapox; bovine papular stomatitis virus | Round muzzle and mouth sores in calves that are easy to mistake for something worse.
+o | Bovine herpes mammillitis | herpes mammillitis; bovine herpesvirus 2; pseudo-lumpy skin disease; bovine ulcerative mammillitis; allerton virus; ulcerative mammillitis; BHV2; BHV-2; BoHV-2; mammillitis | A herpesvirus of the teats that also has a lumpy skin disease lookalike.
+o | Caseous lymphadenitis | corynebacterium pseudotuberculosis; ulcerative lymphangitis | A sheep and goat abscess germ that causes skin ulcers in some dairy herds.
+o | Nocardiosis | nocardia; farcy; bovine farcy; nocardia farcinica | A soil germ behind stubborn mastitis and, in the tropics, skin nodules.
+o | Staphylococcal dermatitis | pyoderma; folliculitis; impetigo; udder impetigo; udder cleft dermatitis; bacterial skin infection | Small pimples on the udder that milkers see and few textbooks dwell on.
+o | Louping ill | louping ill virus; tick-borne encephalitis; TBE; ovine encephalomyelitis | A British tick virus known in sheep that can also strike cattle.
+o | Borna disease | borna disease virus; borna; BDV | A Central European brain virus of horses and sheep that rarely appears in cattle.
+o | Wesselsbron disease | wesselsbron; wesselsbron virus | A mosquito-borne African virus that is easily confused with Rift Valley fever.
+o | Fungal infection of the gut or lungs | mucormycosis; mycosis; zygomycosis; mycotic rumenitis; fungal rumenitis; fungal pneumonia; mycotic pneumonia; candidiasis; candida; systemic mycosis | Molds take hold after grain overload or long antibiotic use.
+o | Cryptococcosis | cryptococcus; cryptococcal mastitis; cryptococcus neoformans | A yeast from bird droppings that has caused outbreaks of mastitis.
+o | Coccidioidomycosis | valley fever; coccidioides; coccidioides immitis | Desert cattle carry small lung lesions that are found only at slaughter.
+o | Bovine parvovirus | parvovirus; bocavirus; bovine bocavirus; parvo | A minor calf diarrhea virus in the shadow of the famous dog one.
+o | Bovine adenovirus | adenovirus; adenovirus infection | One more virus in calf pneumonia and scours that vaccines leave out.
+o | Bovine enterovirus | enterovirus | It turns up in healthy herds so often that labs rarely blame it.
+o | Bovine rhinitis virus | bovine rhinovirus; bovine rhinitis A virus; rhinitis virus; bovine rhinitis B virus | A cold virus found by modern testing in cattle with respiratory disease.
+o | Bovine immunodeficiency virus | BIV; bovine lentivirus; bovine immunodeficiency | A relative of HIV that seems to do little harm to cattle.
+o | Jembrana disease | jembrana; jembrana disease virus | A lentivirus that kills Bali cattle in Indonesia within days.
+o | Melioidosis | burkholderia pseudomallei | A tropical soil infection that is found in cattle only now and then.
+o | Erysipelas | erysipelothrix; erysipelothrix rhusiopathiae | A pig germ that occasionally settles in the joints of calves.
+q | Rinderpest | cattle plague; rinder pest; rinderpest virus; steppe murrain | Declared eradicated in 2011. Smallpox is the only other disease wiped out worldwide.
+x | Milk fever | hypocalcemia; ketosis; grass tetany; hypomagnesemia; acidosis; rumen acidosis; fatty liver; polioencephalomalacia; pregnancy toxemia; downer cow; acetonemia; parturient paresis; white muscle disease; polio; bloat; laminitis; ruminal acidosis; hepatic lipidosis; frothy bloat; thiamine deficiency; grain overload; hypophosphatemia | That is metabolic or nutritional, not infectious.
+x | Hardware disease | traumatic reticuloperitonitis; displaced abomasum; LDA; traumatic pericarditis; RDA; abomasal volvulus; twisted stomach; left displaced abomasum; TRP; abomasal ulcer; brisket disease; high mountain disease; choke | That starts with a mechanical, digestive or other problem, not an infection.
+x | Ergotism | fescue toxicosis; bracken fern; lead poisoning; nitrate poisoning; nitrate toxicosis; mycotoxicosis; facial eczema; aflatoxicosis; ergot; fog fever; lead toxicosis; prussic acid poisoning; cyanide poisoning; urea poisoning; moldy sweet clover; gossypol | That is a poisoning, not an infection.
+x | Contagious caprine pleuropneumonia | CCPP; scrapie; caprine arthritis encephalitis; CAE; maedi visna; african swine fever; strangles; chronic wasting disease; CWD; OPP; ovine progressive pneumonia; classical swine fever; equine infectious anemia; PRRS; hog cholera; newcastle disease; distemper; ovine pulmonary adenocarcinoma | That belongs to other species, not cattle.
 `),
   prompt("seizure-cause", "A cause of seizures in dogs or cats", "Inside or outside the brain. Specific toxins count.", `
-h | Epilepsy | idiopathic epilepsy
-h | Brain tumor | meningioma; glioma; intracranial neoplasia; brain cancer
-h | Hypoglycemia | low blood sugar; low blood glucose
-h | Toxin ingestion | toxins; toxin; poison; poisoning
-p | Canine distemper | distemper; CDV; distemper virus
-m | Xylitol toxicosis | xylitol
-m | Chocolate toxicosis | chocolate; theobromine; caffeine
-m | Head trauma | traumatic brain injury; TBI; trauma; hit by car
-m | Hepatic encephalopathy | liver failure; liver disease; HE
-m | Portosystemic shunt | liver shunt; PSS
-m | Permethrin toxicosis | permethrin; pyrethrin; pyrethroid; pyrethrins
-m | Hydrocephalus |
-m | Encephalitis | meningoencephalitis; GME; MUE; MUO; NME; meningitis; pug dog encephalitis
-m | Hypocalcemia | eclampsia; low calcium
-m | Stroke | cerebrovascular accident; CVA
-m | Insulinoma |
-m | Ethylene glycol toxicosis | ethylene glycol; antifreeze
-m | Feline infectious peritonitis | FIP
-m | Toxoplasmosis | toxoplasma
-m | Rabies |
-z | Metaldehyde toxicosis | metaldehyde; slug bait; snail bait
-z | Strychnine toxicosis | strychnine; gopher bait
-z | Bromethalin toxicosis | bromethalin
-z | Lead toxicosis | lead
-z | Hyponatremia | low sodium
-z | Hypernatremia | high sodium; salt toxicosis
-z | Organophosphate toxicosis | organophosphate; organophosphates; carbamates
-z | Cryptococcosis | cryptococcus
-z | Neosporosis | neospora
-z | Thiamine deficiency | vitamin B1 deficiency
-z | Uremic encephalopathy | uremia; kidney failure; renal failure
-z | Polycythemia | erythrocytosis
-z | Hypertension | high blood pressure; hypertensive encephalopathy
-z | Lissencephaly |
-z | Tremorgenic mycotoxins | moldy food; penitrem a; mycotoxins
-z | Insulin overdose | insulin
-z | Hypoxia | low oxygen; cardiac arrest
-z | Heat stroke | heatstroke; hyperthermia
-z | Amphetamine toxicosis | amphetamines; amphetamine; adderall
-o | Lafora disease | myoclonic epilepsy
-o | Isoniazid toxicosis | isoniazid
-o | 5-fluorouracil toxicosis | 5-fluorouracil; fluorouracil; 5-FU; 5FU
-o | Feline ischemic encephalopathy | cuterebra; cuterebra migration
-o | L-2-hydroxyglutaric aciduria | L2HGA
-o | Neuronal ceroid lipofuscinosis | NCL; batten disease
-o | Water intoxication | water toxicity
-o | Sago palm toxicosis | sago palm; cycad
-o | GM1 gangliosidosis | gangliosidosis; GM2 gangliosidosis; lysosomal storage disease
-o | Hippocampal necrosis | feline hippocampal necrosis; LGI1 encephalitis
-q | Feline audiogenic reflex seizures | tom and jerry syndrome; audiogenic seizures; FARS; audiogenic reflex seizures | Older cats can seize at sounds such as crinkling foil. The press named it Tom and Jerry syndrome.
-x | Syncope | fainting; vestibular disease; narcolepsy | It can be mistaken for a seizure, but it is a different event.
+h | Epilepsy | idiopathic epilepsy; seizure disorder; primary epilepsy; genetic epilepsy; inherited epilepsy; hereditary epilepsy; canine epilepsy; canine idiopathic epilepsy; cryptogenic epilepsy; epilepsy of unknown cause; familial epilepsy; epileptic | The leading diagnosis in young adult dogs, and the first word anyone says.
+h | Brain tumor | meningioma; glioma; intracranial neoplasia; brain cancer; brain mass; brain neoplasia; astrocytoma; oligodendroglioma; intracranial tumor; brain tumour; choroid plexus tumor; brain lesion; primary brain tumor; intracranial mass; glioblastoma; intracranial meningioma; ependymoma; choroid plexus papilloma; choroid plexus carcinoma; neoplasia; cancer; tumor; gliomatosis cerebri; medulloblastoma; histiocytic sarcoma | The first worry when an older pet has its first seizure.
+h | Hypoglycemia | low blood sugar; low blood glucose; neonatal hypoglycemia; juvenile hypoglycemia; toy breed hypoglycemia; puppy hypoglycemia; hypoglycemic seizure; hunting dog hypoglycemia; low glucose | Checked within minutes in every seizing patient, so it comes to mind at once.
+h | Toxin ingestion | toxins; toxin; poison; poisoning; toxicity; intoxication; toxicosis; toxic; toxicities; toxin exposure; poisons; plant toxicity | A question on every seizure history form, and the general heading for many answers here.
+p | Canine distemper | distemper; CDV; distemper virus; canine distemper virus; distemper encephalitis; old dog encephalitis; distemper meningoencephalitis | The virus famous for chewing-gum fits, though vaccines have made it uncommon in many areas.
+m | Xylitol toxicosis | xylitol; sugar-free gum; sugarless gum; birch sugar | A sweetener that seizes dogs by crashing their blood sugar.
+m | Chocolate toxicosis | chocolate; theobromine; methylxanthine; methylxanthines; dark chocolate; cocoa; cocoa mulch; cacao; baking chocolate; theobromine toxicosis | Every owner knows it is toxic, but most cases stop at vomiting and a fast heart.
+m | Caffeine toxicosis | caffeine; coffee; energy drinks; caffeine pills; coffee beans; espresso beans; guarana; coffee grounds | Chocolate's stronger cousin, found in coffee grounds and diet pills.
+m | Head trauma | traumatic brain injury; TBI; trauma; hit by car; brain injury; head injury; skull fracture; HBC; post-traumatic epilepsy; brain trauma; cerebral contusion; subdural hematoma; concussion | Seizures can follow the injury at once or start months later.
+m | Hepatic encephalopathy | liver failure; liver disease; HE; hyperammonemia; hepatic failure; hepatic disease; acute liver failure; cirrhosis; hepatopathy; high ammonia; liver dysfunction; hepatic lipidosis; hepatic insufficiency | Ammonia that the liver should clear reaches the brain.
+m | Portosystemic shunt | liver shunt; PSS; congenital portosystemic shunt; shunt; portosystemic shunts; hepatic shunt; portacaval shunt; portosystemic vascular anomaly; extrahepatic shunt; intrahepatic shunt; EHPSS; IHPSS | The small young dog that acts strangely after meals.
+m | Permethrin toxicosis | permethrin; pyrethrin; pyrethroid; pyrethrins; pyrethroids; dog flea medicine on a cat; bifenthrin; pyrethrin toxicosis; pyrethroid toxicosis; spot-on toxicity | The dog flea product put on the cat, a mistake every clinic has seen.
+m | Hydrocephalus | congenital hydrocephalus; hydrocephaly; water on the brain; ventriculomegaly; internal hydrocephalus | Dome-headed toy breed puppies make this easy to picture.
+m | Encephalitis | meningoencephalitis; brain inflammation; inflammatory brain disease; brain infection; CNS infection; infectious encephalitis; meningoencephalomyelitis; viral encephalitis; encephalopathy; infection | A broad heading that covers both infections and immune disease.
+m | Meningoencephalitis of unknown origin | GME; MUE; MUO; NME; pug dog encephalitis; granulomatous meningoencephalitis; necrotizing meningoencephalitis; necrotizing encephalitis; NLE; meningoencephalitis of unknown etiology; necrotizing leukoencephalitis; autoimmune encephalitis; MUA; immune-mediated encephalitis; granulomatous meningoencephalomyelitis; meningoencephalomyelitis of unknown origin; sterile encephalitis; eosinophilic meningoencephalitis; noninfectious encephalitis; inflammatory encephalitis; chihuahua encephalitis; yorkie encephalitis | The immune-mediated brain disease of pugs and other small breeds.
+m | Hypocalcemia | eclampsia; low calcium; puerperal tetany; hypoparathyroidism; primary hypoparathyroidism; low blood calcium; milk fever; parathyroidectomy; puerperal hypocalcemia; lactation tetany; calcium deficiency | The nursing mother with tremors is the classic picture.
+m | Stroke | cerebrovascular accident; CVA; ischemic stroke; hemorrhagic stroke; brain hemorrhage; cerebral hemorrhage; intracranial hemorrhage; brain infarct; cerebrovascular disease; cerebral infarct; thromboembolism; brain bleed; vascular accident; infarction; cerebral infarction; cerebrovascular event; brain infarction | MRI showed that pets have strokes too, so older lists leave it out.
+m | Insulinoma | pancreatic beta cell tumor; beta cell tumor; insulin secreting tumor; pancreatic insulinoma; islet cell tumor | The tumor behind the middle-aged dog that collapses with low glucose.
+m | Ethylene glycol toxicosis | ethylene glycol; antifreeze; antifreeze toxicosis | Better known for kidney failure, but the drunken early stage can include seizures.
+m | Feline infectious peritonitis | FIP; dry FIP; neurologic FIP; feline coronavirus; neuro FIP; FCoV | The top infectious worry in a young cat with brain signs.
+m | Toxoplasmosis | toxoplasma; toxoplasma gondii | Everyone links it to cats and pregnancy, and fewer link it to seizures.
+m | Rabies | rabies virus; lyssavirus | Rare in vaccinated pets, but always on the list when the history is unclear.
+m | Kidney failure | uremia; uremic encephalopathy; renal failure; kidney disease; CKD; renal disease; chronic kidney disease; acute kidney injury; AKI; renal encephalopathy; azotemia; uremic toxins; end stage renal disease | Uremic toxins reach the brain only in advanced disease.
+m | Rodenticide | rat poison; rodenticides; rodenticide toxicosis; mouse poison; rat bait; mouse bait | A fair general answer, since several bait types attack the nervous system.
+m | Meningitis | bacterial meningitis; meningeal infection; bacterial encephalitis; bacterial meningoencephalitis; bacterial infection | Infection of the brain's covering is far less common in pets than people assume.
+m | Electrolyte imbalance | electrolyte abnormality; electrolyte disturbance; electrolyte disorder; electrolyte abnormalities; electrolyte derangement; electrolytes; metabolic disease; metabolic; metabolic disorder; metabolic disturbance; metabolic encephalopathy | A true but vague answer that a clinician would follow with a blood panel.
+m | Pesticide toxicosis | pesticide; pesticides; insecticide; insecticides; insecticide toxicosis; bug spray | A fair group answer, as most insect killers work on the nervous system.
+z | Cannabis toxicosis | cannabis; marijuana; THC; pot; weed; edibles; synthetic cannabinoids; hashish | It mostly causes a wobbly, dribbling dog, and seizures are the exception.
+z | Cocaine toxicosis | cocaine; crack; crack cocaine | A stimulant that police dogs can meet at work.
+z | Nicotine toxicosis | nicotine; cigarettes; tobacco; vape liquid; vaping liquid; e-cigarettes; nicotine gum; vape juice; cigarette | Vape refills made an old poison concentrated enough to worry about again.
+z | Metaldehyde toxicosis | metaldehyde; slug bait; snail bait; shake and bake; slug pellets; molluscicide; snail and slug bait | Called shake and bake for its tremors and high fever, and common only in damp regions.
+z | Strychnine toxicosis | strychnine; gopher bait; mole bait; strychnine bait | The old gopher poison whose stiff spasms are set off by noise or touch.
+z | Bromethalin toxicosis | bromethalin | A rat bait that swells the brain, often confused with anticoagulant baits.
+z | Zinc phosphide toxicosis | zinc phosphide; phosphine; phosphide; aluminum phosphide; phosphine gas; mole and gopher bait | Stomach acid turns this bait into a gas that endangers the clinic staff too.
+z | Lead toxicosis | lead; lead paint; lead encephalopathy; plumbism | Old paint in a renovated house is the clue most histories miss.
+z | Hyponatremia | low sodium; low blood sodium | Low sodium swells brain cells, but labs find it before most people think of it.
+z | Hypernatremia | high sodium; salt toxicosis; salt; salt poisoning; sodium ion toxicosis; playdough; homemade play dough; paintballs; paintball; seawater; high blood sodium; salt water; table salt; play dough; sodium toxicosis; paint balls; adipsia; saltwater | Swallowed play dough, paintballs or sea water can raise sodium fast.
+z | Organophosphate toxicosis | organophosphate; organophosphates; carbamates; carbamate; chlorpyrifos; malathion; methomyl; cholinesterase inhibitors; diazinon; aldicarb; disulfoton; anticholinesterase | Safer insecticides have pushed this old standby out of the garden shed.
+z | Hypertension | high blood pressure; hypertensive encephalopathy; systemic hypertension; hypertensive crisis | Usually a sign of kidney or thyroid disease in an old cat with sudden blindness.
+z | Hyperthyroidism | thyrotoxicosis; overactive thyroid; feline hyperthyroidism | A study of cats with reactive seizures named it, but few would guess it.
+z | Hypothyroidism | low thyroid; myxedema; thyroid disease; underactive thyroid; myxedema coma | It appears in a study of dogs with metabolic seizures, though the link is uncommon.
+z | Hypercalcemia | high calcium; high blood calcium; hyperparathyroidism; primary hyperparathyroidism | Low calcium gets the attention, yet very high calcium is on the list too.
+z | Hyperglycemia | high blood sugar; diabetes; diabetes mellitus; hyperosmolar hyperglycemic state; HHS; diabetic ketoacidosis; DKA; hyperosmolar syndrome; high blood glucose; hyperglycemic hyperosmolar syndrome; high glucose; diabetic crisis | The less famous opposite of low sugar, reported in a few dogs and cats.
+z | Hypomagnesemia | low magnesium; magnesium deficiency | Magnesium is often left off routine panels, so it goes unmentioned.
+z | Cryptococcosis | cryptococcus; crypto; cryptococcus neoformans; cryptococcal meningitis; cryptococcus gattii | The fungus that starts in a cat's nose and can reach the brain.
+z | Fungal infection | fungal meningitis; fungal encephalitis; systemic mycosis; mycotic encephalitis; fungal disease; fungal meningoencephalitis; fungal granuloma | It depends so much on region that many vets never see a brain case.
+z | Neosporosis | neospora; neospora caninum | Best known for stiff-legged puppies, so its brain form gets overlooked.
+z | Tick-borne disease | ehrlichiosis; ehrlichia; rocky mountain spotted fever; RMSF; tick-borne encephalitis; TBE; rickettsia; anaplasmosis; rickettsia rickettsii; tick-borne infection; ehrlichia canis | Fever and low platelets draw the eye before the brain does.
+z | Thiamine deficiency | vitamin B1 deficiency; low thiamine; vitamin b1; thiaminase; all-fish diet; raw fish diet; B1 deficiency; thiamine; nutritional deficiency; low b1 | Unbalanced or sulfite-treated food can cause it in cats, but diet is rarely asked about.
+z | Polycythemia | erythrocytosis; polycythemia vera; high hematocrit; high red blood cell count | Too many red cells slow the blood, and the brain scan can look normal.
+z | Hyperlipidemia | hypertriglyceridemia; high triglycerides; hyperlipoproteinemia; high blood fat; hyperlipemia; hyperlipidemia of schnauzers | Miniature schnauzers are the breed that brings very high triglycerides to mind.
+z | Lissencephaly | smooth brain | The smooth brain of the Lhasa apso, which is a favorite of quiz writers.
+z | Brain malformation | congenital malformation; congenital brain malformation; hydranencephaly; porencephaly; arachnoid cyst; intracranial arachnoid cyst; quadrigeminal cyst; quadrigeminal arachnoid cyst; cortical dysplasia; dandy-walker malformation; intracranial arachnoid diverticulum; polymicrogyria; congenital anomaly; holoprosencephaly; epidermoid cyst; meningoencephalocele; encephalocele; dermoid cyst; porencephalic cyst; structural abnormality; structural brain disease; developmental abnormality | Defects present from birth are easy to forget beyond hydrocephalus.
+z | Tremorgenic mycotoxins | moldy food; penitrem a; mycotoxins; mycotoxin; moldy cheese; roquefortine; compost; garbage; garbage toxicosis; moldy walnuts; mycotoxicosis; roquefortine C; moldy walnut; tremorgenic mycotoxicosis; mold; trash; moldy garbage | The compost heap raider that shakes all night and may then seize.
+z | Insulin overdose | insulin; insulin overdosage; glipizide; sulfonylurea; oral hypoglycemics; insulin toxicity; glyburide | A double dose at home is an awkward history that owners may not offer.
+z | Hypoxia | low oxygen; cardiac arrest; hypoxemia; lack of oxygen; anesthetic accident; brain hypoxia; anoxia; respiratory arrest; cerebral hypoxia; suffocation; near drowning; drowning; post-cardiac arrest; carbon monoxide; carbon monoxide poisoning; birth asphyxia; smoke inhalation | A brain starved of oxygen may seize hours after the heart is restarted.
+z | Heat stroke | heatstroke; hyperthermia; heat injury; overheating; malignant hyperthermia; high body temperature; high fever | Vets think of clotting and organ failure first, although the brain suffers too.
+z | Amphetamine toxicosis | amphetamines; amphetamine; adderall; methamphetamine; ADHD medication; ritalin; ecstasy; MDMA; stimulants; methylphenidate; meth; vyvanse; ephedrine; pseudoephedrine; ma huang; decongestant; decongestants; sudafed; phentermine; lisdexamfetamine | Attention deficit pills taste sweet enough for a dog to finish the bottle.
+z | Antidepressant toxicosis | antidepressants; SSRI; SSRIs; serotonin syndrome; fluoxetine; bupropion; venlafaxine; tricyclic antidepressants; amitriptyline; 5-HTP; wellbutrin; prozac; sertraline; SNRI; clomipramine; 5-hydroxytryptophan; effexor; TCA; paroxetine; griffonia; tricyclics; duloxetine; zoloft; trazodone | Human medicine left on a nightstand, usually remembered as serotonin syndrome.
+z | Pain reliever overdose | ibuprofen; NSAID; NSAIDs; NSAID toxicosis; aspirin; tramadol; ibuprofen toxicosis; naproxen; advil | People expect ulcers and kidney damage, but large overdoses can also reach the brain.
+z | Isoxazoline side effect | isoxazoline; isoxazolines; fluralaner; afoxolaner; sarolaner; lotilaner; bravecto; nexgard; simparica; credelio; isoxazoline toxicosis | The FDA posted a warning about this flea and tick drug class in 2018.
+z | Ivermectin toxicosis | ivermectin; moxidectin; MDR1 mutation; macrocyclic lactone; ABCB1 mutation; avermectin; milbemycin; doramectin; heartworm medication overdose; macrocyclic lactones; avermectins; MDR1 | Collies are the famous victims, more often comatose than seizing.
+z | Poisonous mushrooms | mushroom; mushrooms; amanita; mushroom toxicosis; amanita muscaria; wild mushrooms; magic mushrooms; psilocybin; false morel; mushroom poisoning; amanita phalloides; gyromitra | Some kinds act on the brain and others on the liver, so the species matters.
+z | Metronidazole toxicosis | metronidazole; flagyl; metronidazole overdose | High or long dosing upsets balance first, and seizures come less often.
+z | Withdrawal of seizure medication | phenobarbital withdrawal; drug withdrawal; missed medication; anticonvulsant withdrawal; stopping phenobarbital; abrupt withdrawal of anticonvulsants; medication withdrawal; barbiturate withdrawal; missed dose; noncompliance; benzodiazepine withdrawal; missed phenobarbital dose; abrupt phenobarbital withdrawal | Stopping phenobarbital suddenly can set off the very seizures it prevented.
+z | Metastatic brain tumor | brain metastasis; metastasis; metastatic cancer; metastatic neoplasia; hemangiosarcoma; brain metastases; secondary brain tumor; metastatic hemangiosarcoma; metastatic disease; metastatic carcinoma; melanoma | The cancer started elsewhere, so the brain is not where the search begins.
+z | Nasal tumor | nasal adenocarcinoma; nasal carcinoma; sinonasal tumor; nasal cancer; nasal neoplasia; olfactory neuroblastoma | It grows through the thin bone behind the nose into the front of the brain.
+z | Pituitary tumor | pituitary macroadenoma; pituitary macrotumor; macroadenoma; pituitary mass; pituitary adenoma; pituitary neoplasia; pituitary apoplexy; pituitary carcinoma | Usually found through Cushing's disease, long before it presses on the brain.
+z | Lymphoma | CNS lymphoma; lymphosarcoma; brain lymphoma; leukemia; intracranial lymphoma | Common elsewhere in the body, so its brain form is easy to miss.
+z | Brain abscess | abscess; intracranial empyema; cerebral abscess; intracranial abscess; empyema; subdural empyema; otitis interna; intracranial extension of otitis | Often traced back to a bite wound or a deep ear infection.
+z | FeLV | feline leukemia virus; feline leukemia | Better known for lymphoma and anemia than for its effects on the brain.
+z | FIV | feline immunodeficiency virus; feline AIDS; FIV encephalopathy | It can harm the brain directly, though behavior changes are more usual.
+z | Heavy metal toxicosis | heavy metals; heavy metal; mercury; arsenic; thallium; methylmercury | Lead is the metal that vets test for, and the others belong mostly to old textbooks.
+z | Hyperviscosity syndrome | hyperviscosity; hyperglobulinemia; multiple myeloma; thick blood | Blood thick with protein flows poorly through the brain, as in some myeloma cases.
+z | Opioid toxicosis | opioids; opioid; fentanyl; fentanyl patch; morphine; heroin; opiates; methadone | Sleepiness is expected, so the excited or seizing patient surprises people.
+o | Isoniazid toxicosis | isoniazid; INH | One dropped tuberculosis tablet can be enough to seize a small dog.
+o | 5-fluorouracil toxicosis | 5-fluorouracil; fluorouracil; 5-FU; 5FU; efudex; skin cancer cream; efudex cream | A human skin cream whose chewed tube can kill a dog within a day.
+o | Baclofen toxicosis | baclofen; muscle relaxant; muscle relaxants; cyclobenzaprine; muscle relaxer; carisoprodol; muscle relaxers | A muscle relaxant that can cause coma and seizures in the same patient.
+o | Local anesthetic toxicosis | lidocaine; bupivacaine; local anesthetic; local anesthetics; benzocaine; lidocaine patch; lidocaine toxicity | Cats are sensitive, so every nerve block calls for a dose check.
+o | Fluoroacetate toxicosis | 1080; sodium fluoroacetate; compound 1080; fluoroacetate; sodium monofluoroacetate; monofluoroacetate | Australia and New Zealand still use this bait, and dogs are very sensitive to it.
+o | Toad poisoning | bufo toad; toad; cane toad; bufo; bufotoxin; colorado river toad; toad venom; toad toxicosis; bufo toxicosis; toad licking; marine toad; bufo alvarius; rhinella marina | A regional emergency in Florida, Texas, Hawaii and Queensland.
+o | Tea tree oil toxicosis | tea tree oil; essential oils; melaleuca oil; essential oil; pennyroyal; pennyroyal oil; eucalyptus oil; wintergreen oil; melaleuca | A natural remedy that owners rarely think to mention.
+o | Mothball toxicosis | camphor; mothballs; naphthalene; mothball; paradichlorobenzene; moth balls | The closet smell on the breath is the clue.
+o | Blue-green algae | cyanobacteria; anatoxin-a; anatoxin; microcystin; blue green algae toxicosis; algae; toxic algae; harmful algal bloom; guanitoxin; algal bloom | Dogs that swim in a scummy lake can seize and die within the hour.
+o | Hops toxicosis | hops; home brewing hops; beer hops | Home brewers' dogs overheat dangerously, and seizures can follow.
+o | Alcohol toxicosis | ethanol; alcohol; bread dough; ethanol toxicosis; methanol; beer; raw dough; isopropyl alcohol; propylene glycol; hand sanitizer; liquor; raw bread dough; rising bread dough; yeast dough; windshield washer fluid | It usually sedates, and seizures appear only in severe cases.
+o | Antihistamine overdose | antihistamine; antihistamines; diphenhydramine; benadryl; loratadine; diphenhydramine toxicosis; cetirizine; doxylamine | A home remedy that turns from sleepy to frantic when far too much is given.
+o | Fluoroquinolone side effect | enrofloxacin; fluoroquinolones; fluoroquinolone; baytril; ciprofloxacin; quinolones; marbofloxacin; quinolone | An antibiotic label warning that few people remember.
+o | Penicillin toxicosis | penicillin; beta-lactam; cephalosporin; cefazolin; beta-lactams; cephalosporins; imipenem; penicillin G; penicillin overdose | At very high doses this safe drug blocks the brain's calming signal.
+o | Chlorinated hydrocarbon insecticide | organochlorine; lindane; DDT; organochlorines; chlorinated hydrocarbons; endosulfan; organochlorine insecticide; chlordane; dieldrin; aldrin; toxaphene; organochlorine toxicosis | Largely banned, so it survives in old sheds and old textbooks.
+o | Fipronil toxicosis | fipronil; frontline | One cat in a study of reactive seizures had this flea drug to blame.
+o | Contrast myelography | myelography; myelogram; iohexol; contrast medium; metrizamide; contrast agent; iodinated contrast; contrast dye | Dye around the spine could trigger seizures on waking, before MRI replaced it.
+o | Water hemlock | cicuta; cicutoxin; spotted water hemlock; cowbane | North America's most violent seizure plant, usually eaten by cattle.
+o | Yesterday, today and tomorrow plant | brunfelsia; brunfelsia australis; brunfelsia pauciflora; yesterday today and tomorrow; brunfelsamidine; kiss me quick plant | Its seeds cause stiff seizures that are easily mistaken for strychnine.
+o | Sago palm toxicosis | sago palm; cycad; cycas revoluta; cycads; cycasin; sago; zamia; coontie | It mainly destroys the liver, and seizures come with that failure.
+o | Snake bite | snakebite; envenomation; snake envenomation; rattlesnake; coral snake; venom; snake venom; elapid; rattlesnake bite | Venom usually bleeds or paralyzes an animal, so seizures surprise people.
+o | Lafora disease | myoclonic epilepsy; lafora; progressive myoclonic epilepsy; NHLRC1; lafora epilepsy; EPM2B | Flashing light makes affected miniature wire-haired dachshunds jerk.
+o | Juvenile epilepsy | benign familial juvenile epilepsy; juvenile myoclonic epilepsy; BFJE; LGI2; lagotto epilepsy; benign juvenile epilepsy; rhodesian ridgeback epilepsy; generalized myoclonic epilepsy; DIRAS1 | Lagotto puppies outgrow their form, while the Rhodesian ridgeback type persists.
+o | Feline ischemic encephalopathy | cuterebra; cuterebra migration; FIE; cuterebriasis; botfly; bot fly larva; cerebral cuterebriasis; cuterebra larva | A summer brain injury in outdoor cats, blamed on a wandering botfly larva.
+o | Parasite migration | baylisascaris; heartworm; heartworms; toxocara; larva migrans; aberrant heartworm; dirofilaria immitis; dirofilaria; cerebral larva migrans; aberrant parasite migration; angiostrongylus; angiostrongylus vasorum; aberrant heartworm migration; heartworm disease; french heartworm; taenia; coenurosis; cysticercosis; neural larva migrans; visceral larva migrans; aberrant larval migration; angiostrongylus cantonensis; rat lungworm; parasitic encephalitis; parasites | A worm that gets lost on its way can end up in the brain.
+o | L-2-hydroxyglutaric aciduria | L2HGA; L2 hydroxyglutaric aciduria; L-2-HGA; L 2 HGA | Staffordshire bull terriers have a gene test for this one.
+o | Other organic aciduria | organic aciduria; organic acidurias; malonic aciduria; methylmalonic aciduria; cobalamin deficiency; methylmalonic acidemia; hexanoylglycine aciduria; vitamin b12 deficiency; propionic aciduria; mitochondrial encephalopathy; alaskan husky encephalopathy; organic acidemia; inborn error of metabolism; inborn errors of metabolism; imerslund-grasbeck; mitochondrial disease; mitochondrial encephalomyopathy; inherited metabolic disease | Inborn chemistry errors that take a special urine test to find.
+o | Neuronal ceroid lipofuscinosis | NCL; batten disease; ceroid lipofuscinosis; battens disease; neuronal ceroid lipofuscinoses; CLN2 | Blindness and mental decline usually speak louder than the seizures.
+o | GM1 gangliosidosis | gangliosidosis; GM2 gangliosidosis; lysosomal storage disease; fucosidosis; storage disease; globoid cell leukodystrophy; mucopolysaccharidosis; niemann-pick disease; krabbe disease; sphingomyelinosis; alpha-mannosidosis; lysosomal storage disorder; gaucher disease; mannosidosis; glycogen storage disease; storage diseases; tay-sachs; sandhoff disease; lysosomal storage diseases; glucocerebrosidosis; niemann pick | A stored fat clogs the nerve cells of affected kittens and puppies.
+o | Degenerative brain disease | cognitive dysfunction; canine cognitive dysfunction; degenerative disease; neurodegenerative disease; spongiform encephalopathy; feline spongiform encephalopathy; neurodegeneration; canine dementia; dementia; doggy dementia; leukodystrophy; cognitive dysfunction syndrome; CCD; neuroaxonal dystrophy; polioencephalopathy; leukoencephalopathy; cerebral atrophy; brain degeneration; senility | Wear and tear in the brain is a structural cause that people skip.
+o | Hippocampal necrosis | feline hippocampal necrosis; LGI1 encephalitis; limbic encephalitis; hippocampal sclerosis; feline temporal lobe epilepsy; VGKC encephalitis; feline limbic encephalitis; hippocampal encephalitis; anti-LGI1 encephalitis; temporal lobe epilepsy; feline orofacial seizures | Cats with rapid face twitching and drooling are the pattern to know.
+o | Water intoxication | water toxicity; drinking too much water; overhydration; water overload; water poisoning | A long day of lake fetch can dilute a dog's sodium.
+o | Hypophosphatemia | low phosphorus; refeeding syndrome; low phosphate; refeeding | It shows up when a starved or diabetic patient is treated too quickly.
+o | Hypoadrenocorticism | addisons; addisons disease; addisonian crisis; hypocortisolism; adrenal insufficiency; addison disease | Low sodium or low sugar in a crisis can tip the brain into a seizure.
+o | Blastomycosis | blastomyces; blasto; blastomyces dermatitidis | The lungs and eyes usually give it away before the brain does.
+o | Coccidioidomycosis | valley fever; coccidioides; cocci; coccidioides immitis; coccidioides posadasii | In Arizona dogs, a brain granuloma from this desert fungus can mimic a tumor.
+o | Histoplasmosis | histoplasma; histoplasma capsulatum; histo | Known for weight loss and lung disease, and very seldom for the brain.
+o | Aspergillosis | aspergillus; disseminated aspergillosis; phaeohyphomycosis; cladophialophora; aspergillus terreus; cladophialophora bantiana; systemic aspergillosis; sinonasal aspergillosis; phaeohyphomycoses | German shepherds are the breed known for the spreading form.
+o | Protothecosis | prototheca; prototheca zopfii; prototheca wickerhamii | A colorless alga that usually announces itself with bloody diarrhea.
+o | Leishmaniasis | leishmania; leishmania infantum | Skin and kidney disease dominate, so its brain form is a footnote.
+o | Babesiosis | babesia; cerebral babesiosis; babesia rossi; babesia canis | A severe African form can injure the brain, which most anemia cases never do.
+o | Trypanosomiasis | trypanosoma; chagas; surra; african trypanosomiasis; trypanosoma evansi; trypanosoma brucei; sleeping sickness; nagana | A tropical infection whose late stage reaches the brain.
+o | Encephalitozoonosis | encephalitozoon; encephalitozoon cuniculi; e cuniculi; microsporidiosis | Rabbit vets know it well, but puppies can get it too.
+o | Pseudorabies | aujeszkys disease; mad itch; aujeszky disease; pseudorabies virus; suid herpesvirus 1 | Hog-hunting dogs catch it, itch wildly and die quickly.
+o | West Nile virus | WNV; west nile; arbovirus; eastern equine encephalitis; EEE; west nile encephalitis; eastern equine encephalitis virus | A horse and bird disease to most people, and a rare finding in dogs.
+o | Canine herpesvirus | herpesvirus; herpes; CHV; canine herpes; canine herpesvirus 1; CHV-1 | It kills newborn puppies so fast that seizures are only a late sign.
+o | Canine parainfluenza virus | parainfluenza; parainfluenza virus; canine parainfluenza; CPIV | A kennel cough virus that has been tied to brain disease in dogs.
+o | Infectious canine hepatitis | canine adenovirus; ICH; canine adenovirus 1; CAV-1; CAV1; adenovirus | The virus damages small vessels and the liver, and both can upset the brain.
+o | Feline panleukopenia | panleukopenia; parvovirus; parvo; feline distemper; feline parvovirus; canine parvovirus; panleuk | Kittens are known for the wobbles, but the forebrain can be hurt too.
+o | Borna disease | borna disease virus; staggering disease; borna; rustrela virus | Swedish cats made it famous as staggering disease.
+o | Tetanus | clostridium tetani; lockjaw | Stiff spasms are the rule, and real seizures appear only in severe cases.
+o | Bartonellosis | bartonella; bartonella henselae | Its role in brain disease is still being worked out.
+o | Leptospirosis | leptospira; lepto | Kidney and liver failure do the damage that finally reaches the brain.
+o | Radiation injury | radiation; radiation necrosis; radiation therapy | A late price of treating a brain tumor.
+o | Post-attenuation seizures | shunt ligation; portosystemic shunt surgery; post-ligation neurologic syndrome; post-attenuation neurologic syndrome; PANS; PLNS; shunt attenuation | Closing the shunt fixes the liver problem, yet some dogs seize days later.
+o | Electric shock | electrocution; electrical cord injury; lightning; electrical shock; chewing electric cord; lightning strike; chewing an electrical cord; electric cord bite; electrical injury | The puppy that bit a lamp cord is better known for lung and mouth injury.
+o | Spider bite or scorpion sting | spider bite; scorpion sting; black widow; scorpion; black widow spider; bee stings; envenomation by spiders | Cramping and pain are the usual story, with seizures only in severe cases.
+o | Brain surgery | craniotomy; post-operative seizures; postoperative seizures | Removing a tumor can leave a scar or swelling that sparks seizures.
+q | Feline audiogenic reflex seizures | tom and jerry syndrome; audiogenic seizures; FARS; audiogenic reflex seizures; sound-induced seizures; audiogenic epilepsy; noise induced seizures; reflex seizures; reflex epilepsy; feline audiogenic reflex seizure; noise; loud noises; sound-triggered seizures; loud noise; tom and jerry | Older cats can seize at sounds such as crinkling foil. The press named it Tom and Jerry syndrome.
+x | Syncope | fainting; narcolepsy; collapse; cataplexy; vasovagal syncope; passing out | It can be mistaken for a seizure, but it is a different event.
+x | Vestibular disease | idiopathic vestibular disease; old dog vestibular disease; vestibular syndrome; myasthenia gravis; idiopathic tremor syndrome; shaker dog; white shaker; reverse sneezing; IVDD; intervertebral disc disease; head bobbing; idiopathic head tremors; exercise-induced collapse; EIC; paroxysmal dyskinesia; scotty cramp | It can look like a seizure, but it does not cause one.
+x | Status epilepticus | cluster seizures; grand mal; focal seizure; generalized seizure; tonic-clonic seizure; seizure; seizures; convulsions; petit mal; partial seizure | That is a type of seizure, not the cause of one.
 `),
   prompt("suture-pattern", "A suture pattern", "The pattern, not the material or the knot.", `
-h | Simple interrupted | interrupted
-h | Simple continuous | continuous; running; simple running
-p | Ford interlocking | ford; interlocking; lock stitch; locking stitch; blanket stitch; continuous lock
-m | Cruciate | cross mattress; cruciate mattress; X mattress
-m | Horizontal mattress |
-m | Vertical mattress |
-m | Purse string |
-m | Subcuticular | intradermal; subcuticular continuous; buried subcuticular
-m | Cushing |
-m | Lembert |
-m | Connell |
-z | Utrecht |
-z | Halsted |
-z | Parker-Kerr |
-z | Gambee |
-z | Far-near-near-far | near far far near; far far near near
-z | Chinese finger trap | finger trap; roman sandal
-z | Walking suture | walking; walking sutures
-z | Mayo mattress | vest over pants; mayo
-z | Stent | tie over; tie over bandage; bolster
-o | Locking loop | kessler; modified kessler
-o | Three-loop pulley | 3 loop pulley
-o | Bunnell | bunnell mayer
-o | Krackow |
-o | Schmieden |
-o | Czerny |
-o | Quilled | quill
-q | Buhner | buhner stitch; buhner suture | A deep stitch around the vulva, placed with a long needle to hold back vaginal prolapse in cows.
-x | Surgeon's knot | square knot; granny knot; miller's knot; aberdeen knot | That is a knot.
-x | Vicryl | PDS; monocryl; nylon; silk; prolene; catgut; chromic gut; ethilon | That is a suture material.
+h | Simple interrupted | interrupted; interrupted suture; simple interrupted suture; simple interrupted pattern; interrupted pattern; simple; single interrupted; interrupted sutures; simple interrupted sutures | The first pattern every student ties, on a banana or a foam pad.
+h | Simple continuous | continuous; running; simple running; continuous suture; running suture; simple continuous pattern; continuous pattern; simple continuous suture; running stitch; baseball stitch; whipstitch; whip stitch; over and over suture; furriers suture; glovers suture; simple continuous sutures; baseball; baseball suture | The everyday way to close the body wall after a spay.
+h | Mattress | mattress suture; mattress sutures; mattress stitch; mattress pattern; interrupted mattress; continuous mattress; everting mattress | The group name that people say before remembering there are two main kinds.
+p | Ford interlocking | ford; interlocking; lock stitch; locking stitch; blanket stitch; continuous lock; ford interlocking suture; interlocking suture; ford interlocking pattern; reverdin; continuous interlocking; running locked; locked running; lockstitch; continuous locking; interlocking pattern; running lock; running locking; reverdin suture; locked continuous; blanket suture; continuous interlock; ford lock | The large animal skin favorite that everyone remembers for its fancy look.
+m | Cruciate | cross mattress; cruciate mattress; X mattress; cruciate suture; cruciate mattress suture; cruciates; interrupted cruciate; cross stitch; cruciate pattern; crossed mattress; X suture; figure eight; figure of eight; figure 8; simple cruciate; figure of 8; figure eight suture | A quick X on the skin that many small animal vets use every day.
+m | Horizontal mattress | horizontal mattress suture; interrupted horizontal mattress; continuous horizontal mattress; U suture; U stitch; horizontal mattress sutures; running horizontal mattress | It spreads tension well, but tight bites can starve the skin edge of blood.
+m | Vertical mattress | vertical mattress suture; far-far-near-near; interrupted vertical mattress; continuous vertical mattress; vertical mattress sutures; donati; far far near near suture; allgower-donati; vertical everting mattress | Kinder to skin blood supply than its horizontal twin, and usually named second.
+m | Purse string | purse string suture; purse-string sutures; pursestring; tobacco pouch suture; anal purse string | The drawstring around a prolapsed rectum or a feeding tube.
+m | Subcuticular | intradermal; subcuticular continuous; buried subcuticular; intradermal suture; continuous intradermal; subcuticular suture; buried intradermal; intradermal continuous; subcuticulars; subcuticular pattern; intradermal pattern; continuous subcuticular; interrupted intradermal; intracuticular; running subcuticular | The hidden skin closure for spays that needs no stitch removal.
+m | Cushing | cushing suture; cushing pattern; cushings; continuous cushing | An inverting hollow organ pattern that stops short of the lumen.
+m | Lembert | lembert suture; interrupted lembert; continuous lembert; lembert pattern; lemberts | The classic inverting pattern, with bites that run at right angles to the cut.
+m | Connell | connell suture; connell pattern | Cushing's look-alike, except that it enters the lumen.
+m | Inverting pattern | inverting; inverting suture; inverting sutures; inverted; inverting patterns | The family that includes Cushing, Connell and Lembert.
+m | Buried suture | buried; buried knot; subcutaneous closure; subcutaneous; subcutaneous suture; buried sutures; buried interrupted; subcutaneous continuous; simple interrupted buried; deep dermal; inverted interrupted; buried simple interrupted; subq; subcu | A closure under the skin that people do often but rarely call a pattern.
+z | Tension suture | tension sutures; tension relieving suture; tension relieving; retention suture; stay suture; retention sutures; relaxation suture; stay sutures; tension relieving sutures | A name for the job, shared by several patterns that take the pull off a wound.
+z | Appositional pattern | appositional; appositional suture; apposing; approximating; appositional patterns; apposing suture | The textbook class that most vets skip in favor of a real example.
+z | Everting pattern | everting; everting suture; everting sutures; everting patterns | The class that turns edges outward, as mattress sutures often do.
+z | Utrecht | utrecht suture; utrecht pattern; utrecht method | A uterine closure for cow cesareans, named for a Dutch veterinary school.
+z | Halsted | halsted suture; interrupted halsted; halsted pattern; halstead | Students know the surgeon's name from a clamp, not from this inverting pattern.
+z | Parker-Kerr | parker kerr oversew; parker kerr suture; parker-kerr pattern | A stump closure over a clamp, using Cushing covered by Lembert.
+z | Gambee | gambee suture; modified gambee; interrupted gambee; gambee pattern | An intestinal stitch that tucks the lining back in place.
+z | Crushing suture | simple interrupted crushing; crushing; interrupted crushing; crushing pattern | An intestinal stitch pulled tight enough to cut down to the tough submucosa.
+z | Far-near-near-far | far near near far suture; far-near near-far | A four-step tension stitch whose name is its own set of instructions.
+z | Near-far-far-near | near far far near suture; near and far; near-far; near-and-far suture; near far; far-near | The mirror image of the other four-step stitch, and easy to mix up with it.
+z | Chinese finger trap | finger trap; roman sandal; chinese finger trap suture; finger trap suture; chinese finger; chinese fingertrap; roman sandal suture; fingertrap; fingertrap suture; roman garter | It grips tubes and drains more tightly when they are pulled.
+z | Walking suture | walking; walking sutures; walking pattern | It moves loose skin across a big wound one buried step at a time.
+z | Mayo mattress | vest over pants; mayo; pants over vest; overlapping mattress; mayo overlap; mayo suture; overlapping suture; vest over pants suture; mayo repair | An overlapping hernia repair that sounds more like getting dressed.
+z | Stent | tie over; tie over bandage; bolster; stent suture; stented suture; tie-over suture; bolster suture; stent sutures; bolstered suture; tie over dressing; quill stent; button suture; stent bandage | Padding under the loops spreads the load on delicate skin.
+z | Caslick's | caslick suture; caslicks procedure; caslick; vulvoplasty; vulvar suture | Horse breeding vets close the upper vulva this way, but many call it a procedure.
+z | Corner stitch | half-buried horizontal mattress; half buried mattress; tip stitch; three-point suture; three point corner stitch; half-buried mattress; corner suture; Y suture; flap stitch; gillies corner stitch | It holds the point of a skin flap without choking its blood supply.
+z | Continuous cruciate | running cruciate; continuous cruciate suture | The X pattern without stopping to tie, known mainly to its fans.
+z | Double layer closure | two layer closure; double layer; two-layer; single layer; single layer closure; two layer inverting; two-layer inverting | A description of how many rows are placed, so it sounds like a strategy.
+z | Transfixation ligature | transfixing ligature; transfixation; transfixing suture; transfixation suture; suture ligature; stick tie; transfixing; transfixion; transfixion ligature; transfixion suture; halsted transfixation | A needle pass through the stump keeps a ligature from slipping, but few file it as a pattern.
+z | Cerclage suture | circumferential suture; encircling suture; encircling ligature; circumferential ligature; circumferential | It circles the tissue rather than closing an edge, so people overlook it.
+o | Locking loop | kessler; modified kessler; locking loop suture; kessler tajima; kessler suture; kirchmayr-kessler; tajima; mason-allen; kirchmayr | A tendon stitch that tightens around fiber bundles as the leg takes weight.
+o | Three-loop pulley | 3 loop pulley; pulley suture; pulley; three loop pulley suture; triple loop pulley; double loop pulley; pulley stitch | Three loops set 120 degrees apart share the pull on a cut tendon.
+o | Bunnell | bunnell mayer; bunnell suture; bunnell-mayer suture; bunnel | A crisscross tendon stitch that lost favor because it squeezes the blood supply.
+o | Krackow | krackow suture; krackow locking loop | Locked loops along both sides of a tendon, borrowed from human orthopedics.
+o | Epitendinous | epitendinous suture; epitenon suture; epitenon; silfverskiold; paratenon suture; cross-stitch epitendinous | A fine finishing row around a tendon repair that helps prevent gaps.
+o | Schmieden | schmieden suture | A continuous gut stitch that always passes from the inside out.
+o | Czerny | czerny lembert; czerny suture; czerny-lembert suture | A two-row bowel closure that is usually hyphenated with Lembert.
+o | Quilled | quill; quilled suture; quill suture; quilled mattress | An old tension stitch tied over tubes or rods on both sides of the wound.
+o | Guard | guard suture; guard rumen suture | A continuous rumen closure that cattle surgeons know and small animal vets rarely meet.
+o | Albert | albert suture | An old through-and-through bowel stitch, found mostly in surgical dictionaries.
+o | Shoelace | shoelace suture; shoelace pattern; bootlace suture; bootlace; shoe lace; adjustable horizontal mattress; pre-tensioning suture; presuture; presuturing; shoelace technique; lace suture; bootlace pattern | Laces through skin loops are tightened a little each day to close a wide wound.
+o | Imbrication | imbricating suture; imbricating; plication; lateral imbrication; imbrication suture; plicating suture; imbricating pattern | Folding tissue to tighten it, as around a loose kneecap.
+o | Pull-out suture | pull out wire; pull-out; pullout suture; pull out suture pattern | A buried stitch with one end left out so it can be slid free later.
+q | Buhner | buhner stitch; buhner suture; buhners; buhner tape; modified buhner; buhner pattern | A deep stitch around the vulva, placed with a long needle to hold back vaginal prolapse in cows.
+x | Surgeon's knot | square knot; granny knot; miller's knot; aberdeen knot; surgeons throw; strangle knot; constrictor knot; reef knot; modified miller's knot; roeder knot; knot; slip knot; half hitch; sliding knot; clove hitch; millers; aberdeen; surgeons | That is a knot.
+x | Vicryl | PDS; monocryl; nylon; silk; prolene; catgut; chromic gut; ethilon; PDS II; maxon; polydioxanone; poliglecaprone; stainless steel; polypropylene; V-Loc; barbed suture; dexon; supramid; biosyn; polyglactin 910; vetafil; absorbable; nonabsorbable; monofilament; multifilament; chromic; umbilical tape; braunamid; caprosyn; stainless steel wire; polysorb; chromic catgut; polyglactin; braided; wire; polyglycolic acid | That describes a suture material.
+x | Staples | skin staples; tissue glue; stapler; skin glue; cyanoacrylate; hemoclip; surgical staples; hemoclips; ligaclip; clips | That closes tissue without a stitch.
 `),
   prompt("small-animal-heart", "A heart condition in dogs or cats", "Congenital, acquired or a rhythm problem.", `
-h | Congestive heart failure | CHF; heart failure
-h | Mitral valve disease | MMVD; myxomatous mitral valve disease; DMVD; endocardiosis; mitral regurgitation; mitral insufficiency; degenerative mitral valve disease
-h | Heartworm disease | heartworms; HWD
-h | Hypertrophic cardiomyopathy | HCM; HOCM
-h | Dilated cardiomyopathy | DCM
-p | Tetralogy of Fallot | tetralogy; TOF
-m | Arrhythmia | dysrhythmia
-m | Cardiomyopathy |
-m | Patent ductus arteriosus | PDA
-m | Atrial fibrillation | afib; a fib; AF
-m | Pericardial effusion | cardiac tamponade; tamponade
-m | Pulmonic stenosis | pulmonary stenosis
-m | Subaortic stenosis | SAS; aortic stenosis
-m | Endocarditis | bacterial endocarditis; infective endocarditis; vegetative endocarditis
-m | Ventricular tachycardia | vtach; v tach; VT
-m | Atrioventricular block | AV block; heart block; third degree AV block; complete heart block
-m | Ventricular septal defect | VSD
-m | Hemangiosarcoma | HSA; right atrial mass; cardiac hemangiosarcoma
-z | Sick sinus syndrome | SSS
-z | Arrhythmogenic right ventricular cardiomyopathy | ARVC; boxer cardiomyopathy
-z | Atrial septal defect | ASD
-z | Restrictive cardiomyopathy | RCM
-z | Myocarditis |
-z | Tricuspid valve dysplasia | tricuspid dysplasia; TVD
-z | Mitral valve dysplasia | mitral dysplasia
-z | Heart base tumor | chemodectoma; aortic body tumor
-z | Aortic thromboembolism | ATE; saddle thrombus; FATE
-z | Pulmonary hypertension |
-z | Supraventricular tachycardia | SVT
-z | Ventricular premature complexes | VPC; VPCs; PVC; PVCs; premature ventricular contractions
-z | Atrial standstill |
-z | Peritoneopericardial diaphragmatic hernia | PPDH
-z | Persistent right aortic arch | PRAA; vascular ring anomaly
-z | Taurine deficiency | taurine deficiency cardiomyopathy
-z | Doxorubicin cardiotoxicity | doxorubicin
-z | Caval syndrome | vena cava syndrome
-z | Bundle branch block | right bundle branch block; left bundle branch block
-z | Cor pulmonale |
-z | Tricuspid regurgitation | tricuspid insufficiency
-z | Ventricular fibrillation | vfib; v fib
-o | Ebstein's anomaly | ebstein anomaly
-o | Endocardial fibroelastosis |
-o | Eisenmenger's syndrome | eisenmenger syndrome
-o | Double-chambered right ventricle | DCRV
-o | Double outlet right ventricle | DORV
-o | Constrictive pericarditis |
-o | Truncus arteriosus | persistent truncus arteriosus
-o | Transposition of the great arteries | transposition of the great vessels; TGA
-o | Aortopulmonary window |
-o | Accessory pathway | wolff parkinson white; WPW; orthodromic atrioventricular reciprocating tachycardia
-o | Left atrial rupture | left atrial tear; atrial rupture
-o | Transient myocardial thickening | TMT
-q | Cor triatriatum | cor triatriatum dexter; cor triatriatum sinister | A membrane divides one atrium, so the heart appears to have three. In dogs it is usually the right atrium.
-x | Heart murmur | murmur; gallop; cough | That is a clinical finding, not the condition behind it.
+h | Congestive heart failure | CHF; heart failure; left-sided heart failure; right-sided heart failure; left heart failure; right heart failure; left-sided congestive heart failure; right-sided congestive heart failure; biventricular heart failure; cardiac failure; LCHF; RCHF; cardiogenic pulmonary edema | The end point of most heart disease, and the phrase owners already know.
+h | Mitral valve disease | MMVD; myxomatous mitral valve disease; DMVD; endocardiosis; mitral regurgitation; mitral insufficiency; degenerative mitral valve disease; chronic valvular disease; valvular disease; valve disease; MVD; mitral valve degeneration; mitral valve regurgitation; leaky valve; chronic valve disease; mitral valve insufficiency; mitral valve prolapse; MR; myxomatous valve disease; CVD; mitral disease; myxomatous mitral valve degeneration; CVHD; chronic degenerative valve disease; degenerative valve disease; mitral endocardiosis; leaky heart valve; myxomatous valvular degeneration | The most common heart disease of dogs, seen daily in older small breeds.
+h | Heartworm disease | heartworms; HWD; heartworm; dirofilaria; dirofilaria immitis; dirofilariasis; heartworm infection; dirofilariosis; heartworm associated respiratory disease; HARD | A monthly topic in every clinic because of prevention reminders.
+h | Hypertrophic cardiomyopathy | HCM; HOCM; hypertrophic obstructive cardiomyopathy; feline hypertrophic cardiomyopathy; left ventricular hypertrophy; SAM; systolic anterior motion; ventricular hypertrophy; concentric hypertrophy; LVH; left ventricular outflow tract obstruction; LVOTO; dynamic left ventricular outflow tract obstruction | The heart disease of cats, and the first word for any cat with a murmur.
+h | Dilated cardiomyopathy | DCM; enlarged heart muscle; DCM phenotype; doberman cardiomyopathy; doberman DCM; idiopathic dilated cardiomyopathy | Dobermans and the grain-free diet news keep this one on everyone's lips.
+p | Tetralogy of Fallot | tetralogy; TOF; tet of fallot; tetrology of fallot | Everyone remembers the name, though practices seldom see a case.
+m | Arrhythmia | dysrhythmia; arrhythmias; irregular heartbeat; cardiac arrhythmia; abnormal heart rhythm; dysrhythmias; ventricular arrhythmia; bradyarrhythmia; tachyarrhythmia; supraventricular arrhythmia; conduction disturbance; ventricular arrhythmias; irregular heart rhythm | A true umbrella term, although most vets would name the rhythm itself.
+m | Cardiomyopathy | heart muscle disease; feline cardiomyopathy; unclassified cardiomyopathy; UCM; nonspecific cardiomyopathy; cardiomyopathy nonspecific phenotype; myocardial disease; secondary cardiomyopathy | The family name for a group whose members score separately.
+m | Congenital heart disease | congenital heart defect; heart defect; congenital defect; hole in the heart; congenital cardiac disease; congenital cardiac defect; CHD; birth defect of the heart | A heading that covers a dozen better answers in puppies and kittens.
+m | Patent ductus arteriosus | PDA; patent ductus; persistent ductus arteriosus; reverse PDA; right-to-left PDA; reversed PDA; right to left shunting PDA; left-to-right PDA | The washing machine murmur that students never forget.
+m | Atrial fibrillation | afib; a fib; AF; auricular fibrillation; lone atrial fibrillation; lone afib; atrial fib | Giant breeds are prone to this rhythm that sounds like sneakers in a dryer.
+m | Pericardial effusion | cardiac tamponade; tamponade; hemopericardium; idiopathic pericardial effusion; pericardial hemorrhage; fluid around the heart; pericardial disease; idiopathic pericarditis; pericardial tamponade; hemorrhagic pericardial effusion | The collapsed golden retriever with muffled heart sounds.
+m | Pulmonic stenosis | pulmonary stenosis; PS; pulmonary valve stenosis; valvular pulmonic stenosis; pulmonic valve stenosis; pulmonic valve dysplasia | A narrow valve that puts bulldogs in the cardiologist's waiting room.
+m | Subaortic stenosis | SAS; aortic stenosis; subvalvular aortic stenosis; AS; aortic valve stenosis; valvular aortic stenosis; sub-aortic stenosis; supravalvular aortic stenosis | The reason large breed puppies such as Newfoundlands are screened.
+m | Endocarditis | bacterial endocarditis; infective endocarditis; vegetative endocarditis; valvular endocarditis; bartonella endocarditis; infectious endocarditis; IE; aortic endocarditis | A fever with a new murmur is the textbook clue in this uncommon infection.
+m | Ventricular tachycardia | vtach; v tach; VT; ventricular tachyarrhythmia; vent tach | The wide, fast rhythm that emergency staff call out across the room.
+m | Atrioventricular block | AV block; heart block; third degree AV block; complete heart block; second degree AV block; first degree AV block; complete AV block; third degree heart block; second degree heart block; first degree heart block; 3rd degree AV block; 2nd degree AV block; 1st degree AV block; high grade AV block; mobitz; mobitz type II; mobitz type I; wenckebach; third degree atrioventricular block; second degree atrioventricular block; first degree atrioventricular block; AVB | Its worst degree is the usual reason that a dog receives a pacemaker.
+m | Ventricular septal defect | VSD; interventricular septal defect | A common hole in cats' hearts, where a small one makes a loud murmur.
+m | Hemangiosarcoma | HSA; right atrial mass; cardiac hemangiosarcoma; right atrial hemangiosarcoma; right atrial tumor; right auricular mass | Many people file it under the spleen, although the right atrium is a classic site.
+m | Heart tumor | cardiac tumor; heart mass; cardiac neoplasia; cardiac mass; cardiac lymphoma; heart cancer; myxoma; cardiac cancer; lymphoma; neoplasia; intracardiac tumor; cardiac myxoma | Less specific than naming the tumor, but it is still a fair answer.
+m | Tachycardia | sinus tachycardia; fast heart rate; rapid heart rate; atrial tachycardia; focal atrial tachycardia; junctional tachycardia; nodal tachycardia; tachycardia-induced cardiomyopathy; tachycardiomyopathy; inappropriate sinus tachycardia | A fast rhythm is often a response to something else, so many skip it.
+m | Bradycardia | sinus bradycardia; slow heart rate; bradyarrhythmias; vagal bradycardia | A slow rhythm that people recall as a drug effect before a heart condition.
+m | Cardiomegaly | enlarged heart; big heart; heart enlargement; left atrial enlargement; eccentric hypertrophy; right ventricular hypertrophy; left atrial dilation; right-sided heart enlargement; atrial enlargement | An X-ray description that owners often repeat as a diagnosis.
+z | Sick sinus syndrome | SSS; sinus node dysfunction; bradycardia-tachycardia syndrome; sinus node disease; tachy-brady syndrome; sinus arrest; sinoatrial block; sinus pause | Fainting miniature schnauzers are the patients to remember.
+z | Arrhythmogenic right ventricular cardiomyopathy | ARVC; boxer cardiomyopathy; arrhythmogenic cardiomyopathy; ACM; boxer ARVC; arrhythmogenic right ventricular dysplasia; ARVD | Boxer owners know it, and others trip over the long name.
+z | Atrial septal defect | ASD; patent foramen ovale; PFO; interatrial septal defect; foramen ovale; ostium secundum defect | Often silent, so it hides behind the ventricular version.
+z | Restrictive cardiomyopathy | RCM; restrictive heart disease; endomyocardial fibrosis | The stiff-walled cat heart disease that stands in the shadow of the thick-walled one.
+z | Myocarditis | viral myocarditis; traumatic myocarditis; inflammation of the heart muscle; parvoviral myocarditis; infectious myocarditis; bacterial myocarditis; chagas myocarditis; lyme carditis; parvovirus myocarditis; carditis | Hard to prove in a living patient, so it is suspected more than named.
+z | Chagas disease | american trypanosomiasis; trypanosoma cruzi; chagas; chagasic cardiomyopathy; trypanosomiasis | Kissing bugs make it a real concern for dogs in Texas.
+z | Tricuspid valve dysplasia | tricuspid dysplasia; TVD; tricuspid valve malformation; congenital tricuspid dysplasia | The Labrador retriever's own inherited valve defect.
+z | Mitral valve dysplasia | mitral dysplasia; congenital mitral dysplasia; mitral valve malformation | Born this way, unlike the famous wear and tear of older dogs.
+z | Heart base tumor | chemodectoma; aortic body tumor; heart base mass; paraganglioma; ectopic thyroid carcinoma; aortic body chemodectoma; heartbase tumor | Older flat-faced breeds grow this one beside the great vessels.
+z | Aortic thromboembolism | ATE; saddle thrombus; FATE; feline aortic thromboembolism; arterial thromboembolism; blood clot; clot; thromboembolism; saddle thromboembolism; cardiac thrombus; left atrial thrombus; intracardiac thrombus; thrombus; aortic thrombosis; thromboembolic disease | The screaming cat with cold back legs is remembered as an emergency, not a heart condition.
+z | Pulmonary hypertension | PH; PHT; PAH; pulmonary arterial hypertension; high blood pressure in the lungs; pulm hypertension | High pressure on the lung side, which people often file under respiratory disease.
+z | Supraventricular tachycardia | SVT; paroxysmal supraventricular tachycardia; paroxysmal atrial tachycardia | The narrow, fast rhythm that comes second to its ventricular cousin.
+z | Ventricular premature complexes | VPC; VPCs; PVC; PVCs; premature ventricular contractions; ventricular premature contractions; premature ventricular complexes; ventricular premature complex; premature ventricular contraction; ventricular ectopy; ventricular bigeminy; ventricular premature beats; bigeminy; premature beats; ectopic beats; ventricular trigeminy; ventricular premature contraction | Familiar on every monitor, but with so many names that people hesitate.
+z | Atrial premature complexes | APC; APCs; PAC; PACs; premature atrial contractions; atrial premature contractions; atrial premature complex; supraventricular premature complexes; premature atrial complexes; atrial premature beats; premature atrial contraction; SVPC; atrial premature contraction | The upper chamber's early beat, noticed less than the ventricular kind.
+z | Atrial flutter | flutter; aflutter; a flutter | Its sawtooth line is a textbook picture that few dogs ever provide.
+z | Accelerated idioventricular rhythm | AIVR; idioventricular rhythm; slow v tach; slow vtach; idioventricular tachycardia; ventricular escape rhythm; escape rhythm; slow VT | A slower ventricular rhythm seen after spleen surgery or bloat.
+z | Atrial standstill | persistent atrial standstill; silent atrium; atrial myopathy; atrial muscular dystrophy | The upper chambers stop beating, a lasting problem in some English springer spaniels.
+z | Peritoneopericardial diaphragmatic hernia | PPDH; pericardial diaphragmatic hernia; pericardioperitoneal diaphragmatic hernia; peritoneal pericardial diaphragmatic hernia; pericardial hernia; peritoneopericardial hernia | Belly organs in the heart sac make it memorable, but the name is a mouthful.
+z | Persistent right aortic arch | PRAA; vascular ring anomaly; vascular ring; double aortic arch; aberrant subclavian artery; vascular ring anomalies; right aortic arch; aberrant right subclavian artery | It shows up as a regurgitating puppy, so people think of the esophagus.
+z | Taurine deficiency | taurine deficiency cardiomyopathy; low taurine; taurine responsive cardiomyopathy; taurine deficient DCM; carnitine deficiency; nutritional cardiomyopathy; diet associated DCM; diet-associated cardiomyopathy; nutritional DCM; grain free diet; taurine-responsive DCM; diet-associated dilated cardiomyopathy | Cat food fixed this in the 1980s, before it returned to the news in dogs.
+z | Doxorubicin cardiotoxicity | doxorubicin; adriamycin; anthracycline cardiotoxicity; doxorubicin cardiomyopathy; doxorubicin toxicity; doxorubicin-induced cardiomyopathy; cardiotoxicity; adriamycin cardiotoxicity | Oncologists count the lifetime dose because of it, while others rarely do.
+z | Caval syndrome | vena cava syndrome; heartworm caval syndrome; dirofilarial hemoglobinuria; vena caval syndrome | Heartworms tangled in the tricuspid valve create this emergency.
+z | Bundle branch block | right bundle branch block; left bundle branch block; RBBB; LBBB; left anterior fascicular block; fascicular block; hemiblock | An ECG finding that some dogs carry with no illness at all.
+z | Cor pulmonale | pulmonary heart disease | Right heart strain from lung disease, with an old Latin name.
+z | Tricuspid regurgitation | tricuspid insufficiency; TR; tricuspid valve disease; tricuspid endocardiosis; degenerative tricuspid valve disease; tricuspid valve regurgitation; tricuspid valve insufficiency; myxomatous tricuspid valve disease | It often travels with mitral disease and gets half the attention.
+z | Ventricular fibrillation | vfib; v fib; VF; vent fib | A rhythm of cardiac arrest that people think of as an event.
+z | Cardiac arrest | asystole; CPA; cardiopulmonary arrest; pulseless electrical activity; PEA; sudden cardiac death; sudden death; flatline; heart stopping; sudden cardiac arrest | So final that players forget it counts as a condition.
+z | Pericarditis | infectious pericarditis; septic pericarditis; bacterial pericarditis; pericardial infection; inflammation of the pericardium; FIP pericarditis | Cattle own this answer, though dogs and cats get it as well.
+z | Ruptured chordae tendineae | chordae tendineae rupture; ruptured chordae; chordal rupture; rupture of chordae tendineae; ruptured chorda tendinea; ruptured chordae tendinae; torn chordae; chordae rupture | A small heartstring snaps, and a stable valve patient suddenly cannot breathe.
+z | Hyperthyroid heart disease | thyrotoxic cardiomyopathy; hyperthyroid cardiomyopathy; hyperthyroidism; thyrotoxic heart disease; thyroid heart disease | An overactive thyroid thickens an old cat's heart and can be reversed with care.
+z | Hypertensive heart disease | hypertension; high blood pressure; systemic hypertension; hypertensive cardiomyopathy; systemic arterial hypertension | High pressure is usually blamed on the kidneys and noticed in the eyes.
+z | Pulmonary thromboembolism | PTE; pulmonary embolism; PE; lung clot | A clot in the lung artery that strains the right heart.
+z | Digoxin toxicity | digoxin; digitalis toxicity; digitalis; oleander; cardiac glycoside toxicity; foxglove; cardiac glycosides; digitalis toxicosis | A heart drug, and some garden plants, can cause nearly any rhythm problem.
+z | Cardiogenic shock | pump failure; low output heart failure; forward heart failure; low output failure | The pump fails so badly that pressure falls, a phrase used mainly in intensive care.
+z | Hyperkalemic cardiotoxicity | hyperkalemia; high potassium | A blocked cat with a slow heart is the classic scene, though potassium gets named, not the heart.
+o | Aortic insufficiency | aortic regurgitation; aortic valve insufficiency; AI; AR; aortic valve regurgitation; aortic valve disease | A leaking aortic valve usually points to infection there or a nearby defect.
+o | Pulmonic insufficiency | pulmonic regurgitation; pulmonary regurgitation; PI; pulmonary insufficiency; pulmonary valve insufficiency; pulmonic valve insufficiency; pulmonic valve regurgitation | Tiny leaks here are common on ultrasound and seldom matter.
+o | Ebstein's anomaly | ebstein anomaly; ebsteins malformation; ebstein | A tricuspid valve set too low, named after a German doctor.
+o | Endocardial fibroelastosis | EFE; fibroelastosis | Burmese and Siamese kittens are the historical patients.
+o | Eisenmenger's syndrome | eisenmenger syndrome; eisenmengers complex; right-to-left shunt; reversed shunt; eisenmengers physiology; eisenmenger physiology; eisenmenger; shunt reversal | A hole in the heart reverses its flow when lung pressure climbs too high.
+o | Double-chambered right ventricle | DCRV; double chamber right ventricle | A muscle band splits the right pumping chamber in two.
+o | Double outlet right ventricle | DORV; double outlet; double outlet ventricle | Both great arteries leave from the same side, a rare find in kittens.
+o | Constrictive pericarditis | restrictive pericarditis; constrictive-effusive pericarditis; constrictive pericardial disease; effusive-constrictive pericarditis; pericardial fibrosis | A scarred heart sac squeezes the heart like shrink wrap.
+o | Truncus arteriosus | persistent truncus arteriosus; common arterial trunk; common truncus arteriosus; PTA | One big vessel leaves the heart because the trunk never divided.
+o | Transposition of the great arteries | transposition of the great vessels; TGA; TGV; great vessel transposition | Swapped great vessels are rarely survivable, so vets almost never see it.
+o | Aortopulmonary window | aorticopulmonary window; aorticopulmonary septal defect; AP window; aortopulmonary septal defect | A hole between the two great vessels that imitates a patent ductus.
+o | Atrioventricular septal defect | AV canal defect; endocardial cushion defect; atrioventricular canal defect; AV septal defect; AVSD; common atrioventricular canal; common AV canal; AVCD | A center-of-the-heart hole that is seen more in cats than in dogs.
+o | Single ventricle | univentricular heart; hypoplastic left heart syndrome; hypoplastic right ventricle; hypoplastic left heart; hypoplastic right heart; common ventricle; double inlet left ventricle | One pumping chamber does the work of two in a few unlucky newborns.
+o | Pulmonary atresia | pulmonic atresia; pseudotruncus arteriosus; pulmonary artery atresia | The way out to the lungs never formed, so other vessels fill in.
+o | Tricuspid atresia | tricuspid valve atresia | A valve that never opened leaves the right heart small.
+o | Mitral stenosis | mitral valve stenosis; MS | Common in human history through rheumatic fever, but rare in dogs.
+o | Tricuspid stenosis | tricuspid valve stenosis | A narrow right-sided valve that even cardiologists seldom record.
+o | Supravalvular mitral stenosis | supravalvular mitral ring; supramitral ring; SMR | A shelf above the mitral valve, reported mainly in cats.
+o | Coarctation of the aorta | aortic coarctation; coarctation | A pinched aorta that is well known in children and hardly ever seen in pets.
+o | Aortic dissection | aortic rupture; aortic aneurysm; aneurysm; aortic tear; dissecting aneurysm; dissecting aortic aneurysm | High pressure can split the artery wall, mostly a horse or human story.
+o | Persistent left cranial vena cava | PLCVC; persistent left cranial vena cava syndrome; persistent left vena cava; persistent left superior vena cava; left cranial vena cava | An extra vein that usually matters only when it surprises a surgeon.
+o | Dextrocardia | situs inversus; dextroversion; situs inversus totalis; kartageners syndrome; kartagener syndrome; dextroposition | The heart points right, sometimes with every other organ swapped too.
+o | Ectopia cordis | ectopic heart; cervical ectopia cordis | A newborn's heart lies outside the chest, a rarity known from case reports.
+o | Quadricuspid aortic valve | bicuspid aortic valve; quadricuspid valve; aortic valve malformation; bicuspid valve | Too many or too few flaps are usually found by accident on ultrasound.
+o | Accessory pathway | wolff parkinson white; WPW; orthodromic atrioventricular reciprocating tachycardia; pre-excitation; ventricular pre-excitation; preexcitation syndrome; OAVRT; wolff parkinson white syndrome; bypass tract; AV reentrant tachycardia; bypass tract tachycardia; atrioventricular reentrant tachycardia | An extra wire lets the beat run in circles, often in young Labradors.
+o | Left atrial rupture | left atrial tear; atrial rupture; ruptured left atrium; endocardial splitting; left atrial splitting; atrial tear; heart rupture; ruptured heart; cardiac rupture | Years of jet lesions finally split the wall in a small old dog.
+o | Transient myocardial thickening | TMT; transient myocardial thickness | A cat heart that looks like HCM after a stress and then returns to normal.
+o | Myocardial infarction | heart attack; coronary artery disease; MI; atherosclerosis; coronary thrombosis; acute myocardial infarction; myocardial infarct; myocardial ischemia; ischemic heart disease; coronary disease; arteriosclerosis | The human classic that pets rarely suffer, although it can happen.
+o | Myocardial contusion | cardiac contusion; blunt cardiac injury; bruised heart; cardiac trauma; heart bruise; cardiac laceration | A car accident can bruise the heart, but lungs and ribs get the attention.
+o | Long QT syndrome | long QT; torsades de pointes; torsades; prolonged QT; QT prolongation; polymorphic ventricular tachycardia | English springer spaniels have an inherited form, traced after sudden deaths.
+o | Inherited ventricular arrhythmia | german shepherd ventricular arrhythmia; IVA; german shepherd sudden death; inherited ventricular arrhythmias of german shepherds; inherited ventricular arrhythmia of german shepherds | Young German shepherds can die in their sleep and outgrow the risk by two years.
+o | Duchenne cardiomyopathy | muscular dystrophy; dystrophin deficiency; muscular dystrophy cardiomyopathy; dystrophin deficient cardiomyopathy; duchenne muscular dystrophy; golden retriever muscular dystrophy | Golden retriever muscular dystrophy weakens the heart along with the legs.
+o | Atrioventricular dissociation | AV dissociation; isorhythmic AV dissociation; isorhythmic atrioventricular dissociation; isorhythmic dissociation | The two chambers beat near the same rate but ignore each other.
+o | Steroid-associated heart failure | steroid induced heart failure; corticosteroid induced congestive heart failure; corticosteroid-associated heart failure; steroid induced congestive heart failure | Some cats tip into failure after a steroid shot that seemed harmless.
+o | Acromegalic heart disease | acromegaly; hypersomatotropism; acromegalic cardiomyopathy | Extra growth hormone thickens the heart of some diabetic cats.
+o | Pericardial cyst | intrapericardial cyst; pericardial cysts | A fluid pocket in the heart sac that usually comes from a hernia at birth.
+o | Mesothelioma | pericardial mesothelioma | A lining tumor that refills the heart sac and hides from ultrasound.
+o | Absent pericardium | pericardial defect; pericardial agenesis; congenital absence of the pericardium; partial pericardial defect; herniation of the left auricle | A gap in the heart sac that is mostly found by accident.
+o | Chylopericardium | chylous pericardial effusion | Milky lymph around the heart, known from only a few reports.
+o | Arteriovenous fistula | AV fistula; peripheral arteriovenous fistula; arteriovenous malformation; coronary artery fistula | A direct artery-to-vein link that overworks the heart until it fails.
+o | Coronary artery anomaly | anomalous coronary artery; R2A anomaly; single right coronary artery; R2A coronary artery; circumpulmonary coronary artery; aberrant coronary artery; type R2A; coronary artery malformation | Bulldogs with a tight pulmonic valve may hide it, which makes ballooning risky.
+o | Hypothyroid heart disease | hypothyroidism; myxedema heart | Low thyroid slows and weakens the beat, but seldom causes failure alone.
+q | Cor triatriatum | cor triatriatum dexter; cor triatriatum sinister; three atria; three chambered atrium; CTD; divided right atrium; divided left atrium; triatrial heart | A membrane divides one atrium, so the heart appears to have three. In dogs it is usually the right atrium.
+x | Heart murmur | murmur; gallop; cough; syncope; ascites; exercise intolerance; gallop rhythm; fainting; collapse; pulse deficits; cyanosis; systolic murmur; coughing; gallop sound; weak pulse | That is a clinical finding, not the condition behind it.
+x | Rheumatic heart disease | rheumatic fever; hardware disease; traumatic reticulopericarditis; brisket disease; kawasaki disease; round heart disease; mulberry heart disease | That belongs to people, cattle, pigs or poultry, not to dogs and cats.
+x | Collapsing trachea | tracheal collapse; asthma; feline asthma; chronic bronchitis; pneumonia; pleural effusion; chylothorax; laryngeal paralysis | That affects the airway or chest, not the heart itself.
 `),
   prompt("surgical-instrument", "An instrument used in veterinary surgery", "Any species. Eponyms count.", `
-h | Scalpel | scalpel blade; scalpel handle; blade; bard parker
-h | Scissors | surgical scissors
-h | Forceps | thumb forceps; tweezers
-h | Needle holder | needle holders; needle driver; needle drivers
-h | Hemostat | hemostats; hemostatic forceps; clamp
-p | Emasculator | emasculators
-m | Kelly forceps | kelly; kelly hemostat; kellys
-m | Mosquito forceps | mosquito; mosquito hemostat; halsted mosquito
-m | Carmalt | carmalts; rochester carmalt; carmalt forceps
-m | Towel clamp | towel clamps; backhaus; backhaus towel clamp
-m | Metzenbaum scissors | metzenbaum; metzenbaums; metz
-m | Mayo scissors | mayos; mayo
-m | Retractor | retractors
-m | Spay hook | snook hook; snook; covault hook
-m | Adson forceps | adson; brown adson; adson brown
-m | Allis tissue forceps | allis; allis forceps
-m | Electrocautery | bovie; cautery; electrosurgery
-z | Babcock forceps | babcock; babcocks
-z | Gelpi retractor | gelpi; gelpis
-z | Weitlaner retractor | weitlaner
-z | Balfour retractor | balfour
-z | Army-Navy retractor | army navy
-z | Senn retractor | senn
-z | Mayo-Hegar | mayo hegar needle holder
-z | Olsen-Hegar | olsen hegar needle holder
-z | DeBakey forceps | debakey; debakeys
-z | Doyen forceps | doyen; doyens
-z | Rat tooth forceps | rat tooth
-z | Periosteal elevator | elevator; freer; freer elevator
-z | Rongeurs | rongeur
-z | Curette | bone curette
-z | Osteotome | chisel
-z | Mallet |
-z | Bone saw | oscillating saw; sagittal saw
-z | Poole suction tip | poole; suction; suction tip
-z | Frazier suction tip | frazier
-z | Burdizzo | emasculatome
-z | Iris scissors | iris
-z | Surgical laser | laser; CO2 laser
-z | Vessel sealer | ligasure; harmonic scalpel
-z | Trocar | trocar and cannula
-z | Elastrator | bander
-o | Ecraseur | chain ecraseur
-o | Trephine | michele trephine
-o | Finochietto retractor | finochietto; rib spreader
-o | Castroviejo | castroviejo needle holder
-o | Satinsky clamp | satinsky
-o | Gigli wire | gigli saw; gigli
-o | Hohmann retractor | hohmann
-o | Kerrison rongeur | kerrison
-o | Jacobs chuck |
-o | Verbrugge forceps | verbrugge
-o | Kern bone-holding forceps | kern
-o | Potts scissors | potts
-o | Groove director | grooved director
-o | Rochester-Pean | pean; pean forceps
-o | Fetotome | embryotome
-q | Henderson castration tool | henderson; henderson tool | It fits a power drill and twists the spermatic cord until it seals and separates.
-x | Stethoscope | otoscope; thermometer; endoscope | That is mainly a diagnostic tool.
-x | Suture | needle; sutures; staples | That is a consumable. Name an instrument.
+h | Scalpel | scalpel blade; scalpel handle; blade; bard parker; knife; bard parker handle; surgical blade; number 10 blade; number 15 blade; number 11 blade; surgical knife; scalpel blades; 10 blade; 15 blade; 11 blade; no 10 blade; disposable scalpel; beaver blade | The tool everyone pictures first, on the farm or in the clinic.
+h | Scissors | surgical scissors; operating scissors; suture scissors; scissor; sharp-blunt scissors; blunt scissors; stitch scissors; suture removal scissors; spencer scissors; littauer scissors; bandage scissors; lister bandage scissors; sharp-sharp scissors; suture cutting scissors; wire scissors; utility scissors; shears | A household word, so players say it before any named pair.
+h | Forceps | thumb forceps; tweezers; tissue forceps; dressing forceps; forcep; surgical forceps; pickups; grasping forceps; pick-ups; tissue forcep; surgical tweezers; thumb forcep; plain forceps; smooth forceps | The catch-all word for anything that grips.
+h | Needle holder | needle holders; needle driver; needle drivers; mathieu needle holder; needle forceps; mathieu; crile-wood needle holder; suture driver; crile-wood; needleholder; needleholders; gillies needle holder; derf needle holder; derf; gillies | No wound is closed without one, so students meet it on the first day.
+h | Hemostat | hemostats; hemostatic forceps; clamp; hemostatic clamp; artery forceps; clamps; vascular clamp; crushing clamp; vessel clamp; artery clamp | The all-purpose clamp that finds a second life in every toolbox.
+p | Emasculator | emasculators; serra emasculator; reimer emasculator; hausmann emasculator; triple crush emasculator; white emasculator; whites emasculator; hausmann | A castration tool that crushes and cuts at once, with a name nobody forgets.
+m | Kelly forceps | kelly; kelly hemostat; kellys; kelly clamp; curved kelly; kelly hemostats; kelly hemostatic forceps; kelly clamps | The mid-size clamp with grooves on only the outer half of its jaws.
+m | Mosquito forceps | mosquito; mosquito hemostat; halsted mosquito; mosquitos; mosquitoes; halsted; mosquito clamp; mosquito hemostats; halstead mosquito; halsted mosquito forceps; halsted forceps; halsted mosquito hemostat; mosquito hemostatic forceps; hartman mosquito | The smallest common clamp, with a name that sticks.
+m | Crile forceps | crile; crile hemostat; criles; crile clamp; crile hemostatic forceps | It looks like a Kelly, but its grooves run the full length of the jaws.
+m | Carmalt | carmalts; rochester carmalt; carmalt forceps; carmalt clamp; rochester carmalt forceps; carmalt hemostat; carmalt clamps; rochester carmalts | The long clamp with lengthwise grooves used in spays.
+m | Towel clamp | towel clamps; backhaus; backhaus towel clamp; towel clip; towel forceps; roeder towel clamp; towel clips; jones towel clamp; lorna towel clamp; backhaus towel forceps; backhaus clamp; towel clamp forceps; edna towel clamp | It comes out of every pack before the first cut, yet gets little credit.
+m | Metzenbaum scissors | metzenbaum; metzenbaums; metz; metzes; metz scissors; metzenbaum scissor; metzenbaum dissecting scissors; metzembaum | The slim tissue scissors that nurses guard from anyone holding suture.
+m | Mayo scissors | mayos; mayo; curved mayo scissors; straight mayo scissors; mayo dissecting scissors; mayo scissor; curved mayo; straight mayo | The heavy scissors that share a surgeon's name with other tools.
+m | Retractor | retractors; self-retaining retractor; hand-held retractor; tissue retractor; handheld retractor; self-retaining retractors; surgical retractor; abdominal retractor | A family of many members, each worth more by name.
+m | Spay hook | snook hook; snook; covault hook; ovariectomy hook; snook ovariohysterectomy hook; snook spay hook; covault; ovariohysterectomy hook; spay hooks; OHE hook; covault spay hook | It fishes up the uterine horn through a small spay incision, so small animal vets say it fast.
+m | Adson forceps | adson; brown adson; adson brown; brown-adson forceps; adson thumb forceps; adsons; adson tissue forceps; adson-brown forceps; adson dressing forceps; brown adsons; adson-brown tissue forceps; brown adson tissue forceps; brown adson thumb forceps | The small wide-handled tweezers in nearly every pack.
+m | Allis tissue forceps | allis; allis forceps; allis clamp; allis tissue clamp; allises; allis clamps | Its teeth grip hard, so it is kept for tissue that will be removed.
+m | Electrocautery | bovie; cautery; electrosurgery; electrosurgical unit; bipolar cautery; monopolar cautery; bipolar forceps; electrosurgical pencil; cautery pen; bipolar; cautery unit; radiosurgery; radiosurgery unit; surgitron; monopolar; thermocautery; hot iron; bipolar electrocautery; ESU; electrocautery unit; ellman; cautery pencil | People say Bovie without thinking, but many see a machine and not an instrument.
+m | Suture needle | needle; surgical needle; taper needle; cutting needle; reverse cutting needle; swaged needle; suture needles; curved needle; tapercut needle; surgical needles; needles; taper point needle; swaged-on needle; half circle needle; atraumatic needle | Everyone uses it, but it feels like part of the thread and not a tool.
+m | Endoscope | endoscopes; scope; gastroscope; bronchoscope; rhinoscope; cystoscope; camera; videoendoscope; fiberoptic endoscope; flexible endoscope; rigid endoscope | Vets think of it for looking, though it also guides snares, lasers and grabbers.
+m | Bone saw | oscillating saw; sagittal saw; saw; surgical saw; TPLO saw; amputation saw; oscillating bone saw; reciprocating saw; bone saws; hand saw; orthopedic saw; satterlee saw; satterlee bone saw; power saw; sternal saw | Obvious once orthopedics comes to mind, although most vets own none.
+m | Surgical drill | drill; bone drill; power drill; orthopedic drill; drill bit; drill guide; hand drill; drill bits; orthopedic power drill; cordless drill; air drill; dremel; pneumatic drill | It sounds like a hardware store item, so people hold back.
+m | Suction tip | suction; surgical suction; suction handle; suction cannula; suction unit; suction tube; suction tips; suction machine | An assistant's tool, so surgeons forget to name it.
+z | Babcock forceps | babcock; babcocks; babcock tissue forceps; babcock clamp; babcock intestinal forceps | The gentler, toothless relative of Allis, recalled right after it.
+z | Rochester-Ochsner forceps | ochsner; rochester ochsner; kocher; kocher forceps; kochers; ochsner forceps; kocher clamp; ochsner clamp; kocher hemostat; kocher-ochsner forceps; ochsners; kocher clamps | A big clamp with teeth at the tip, known by two surgeons' names.
+z | Rochester-Pean | pean; pean forceps; rochester pean forceps; pean clamp; peans; rochester pean hemostat; pean hemostat | It looks like a Carmalt until you see that its grooves run crosswise.
+z | Mixter forceps | right angle forceps; mixter; right angle clamp; right-angle forceps; right angle; lahey; lahey forceps; right angled forceps; mixter clamp; right angle dissector; gall duct forceps | The bent tip slips behind a vessel, which makes it a star of ductus surgery.
+z | Gelpi retractor | gelpi; gelpis; gelpi retractors; gelpi perineal retractor; gelpi self-retaining retractor | Two sharp points hold a small wound open, a favorite in joint and spine surgery.
+z | Weitlaner retractor | weitlaner; weitlaners; weitlaner retractors; weitlander; weitlaner self-retaining retractor | A rake-tipped self-holder whose spelling costs people points.
+z | Balfour retractor | balfour; balfours; balfour abdominal retractor; balfour retractors; abdominal wall retractor | The frame that holds an abdomen open so no one has to.
+z | Army-Navy retractor | army navy; army navy retractors; us army retractor; army-navys; USA retractor; parker retractor; farabeuf; farabeuf retractor | A plain double-ended strip of metal that comes in pairs.
+z | Senn retractor | senn; senns; senn-miller; senn rake; senn retractors; senn miller retractor; cat paw retractor; rake retractor | One end is a tiny rake and the other a bent blade.
+z | Malleable retractor | ribbon retractor; malleable; malleables; malleable ribbon retractor; malleable retractors | A bendable metal ribbon that takes whatever shape the surgeon gives it.
+z | Mayo-Hegar | mayo hegar needle holder; mayo-hegar needle holders; mayo hegars; mayo-hegar needle driver; hegar; mayo-hegar needle drivers | The standard needle holder, but most people just say needle driver.
+z | Olsen-Hegar | olsen hegar needle holder; olsen hegar needle holders; olsen hegars; olsen hegar needle driver; olsen-hegar needle drivers | A needle holder with built-in scissors, loved by vets who work alone.
+z | DeBakey forceps | debakey; debakeys; debakey tissue forceps; debakey thumb forceps; debakey clamp; debakey vascular forceps | A heart surgeon's gentle vessel forceps, now found in many soft tissue packs.
+z | Doyen forceps | doyen; doyens; doyen intestinal forceps; bowel clamp; intestinal clamp; doyen clamp; bowel clamps; intestinal forceps; doyen intestinal clamp; atraumatic bowel clamp; doyen clamps | It holds bowel shut without crushing, though an assistant's fingers often do that job.
+z | Rat tooth forceps | rat tooth; rat tooths; rat tooth thumb forceps; toothed forceps; 1x2 forceps; rat-toothed forceps; rat tooth tissue forceps | The big toothed tweezers for skin, named for their bite.
+z | Russian forceps | russian; russian tissue forceps; russian thumb forceps; russians | A round tip like a starfish spreads its grip across tissue.
+z | Bulldog clamp | bulldog; vascular bulldog clamp; bulldog vascular clamp; bulldogs; serrefine; bulldog clamps; bulldog forceps; dieffenbach | A small spring clip that shuts a vessel for a while without damage.
+z | Sponge forceps | sponge holding forceps; foerster; ring forceps; sponge stick; foerster sponge forceps; ring clamp; sponge clamp; rampley; bozeman forceps; foerster forceps; sponge-holding forceps; sponge holder | Its ringed jaws hold gauze for scrubbing, so it seems like a cleaning tool.
+z | Uterine forceps | vulsellum; uterine clamp; vulsellum forceps; vulsella; tenaculum; tenaculum forceps; uterine grasping forceps | A long clamp for the womb that is used more on farms than in small clinics.
+z | Obstetrical chains | OB chains; calving chains; calf chains; obstetric chains; OB chain; calving rope; OB handles; obstetrical chain; calving ropes | Dairy vets carry them daily but think of calving and not surgery.
+z | Periosteal elevator | elevator; freer; freer elevator; periosteal elevators; adson periosteal elevator; ASIF periosteal elevator; langenbeck elevator; key elevator; molt elevator; freer periosteal elevator; AO elevator; rougine; molt periosteal elevator; molt; langenbeck periosteal elevator; molt 9; elevators | It peels the outer layer from bone, for dentists and bone surgeons alike.
+z | Rongeurs | rongeur; lempert rongeur; ruskin rongeur; bone rongeur; bone rongeurs; ruskin; lempert; double action rongeur; bone nibbler; stille-luer rongeur; bone nibblers; lempert rongeurs; double action rongeurs; luer | A bone nibbler whose French name is hard to spell.
+z | Bone cutters | bone cutter; bone cutting forceps; liston bone cutter; bone cutting forcep; liston; ruskin-liston; bone shears; liston bone cutting forceps; bone-cutting forceps; liston bone cutters | Strong enough to snip a toe bone, but often mixed up with rongeurs.
+z | Bone curette | curette; volkmann curette; curettes; curet; volkmann; bone curet; spratt curette; brun curette; bone scoop; volkmann spoon; curettage spoon; curets; uterine curette; cup curette | A small scooping spoon for cleaning out bone or cartilage.
+z | Osteotome | osteotomes; lambotte osteotome; hoke osteotome; lambotte; bone osteotome | It tapers on both sides, which is how it differs from a chisel.
+z | Chisel | bone chisel; chisels; orthopedic chisel; surgical chisel | Beveled on one side only, and mostly remembered from the woodshop.
+z | Gouge | bone gouge; gouges; surgical gouge | A curved chisel for scooping channels in bone.
+z | Bone rasp | rasp; bone file; surgical rasp; trochlear rasp; rasps; putti rasp; raspatory; bell-tawse rasp | A file for smoothing a cut bone or deepening a kneecap groove.
+z | Mallet | bone mallet; surgical mallet; orthopedic mallet; hammer; surgical hammer; slotted mallet; slap hammer | The orthopedic tool that people are almost embarrassed to say.
+z | Poole suction tip | poole; poole suction; poole tip | Many side holes let it drain a belly without grabbing the fat inside.
+z | Frazier suction tip | frazier; frazier suction; frazer; frazier tip; frazier-ferguson suction; frazer suction tip; ferguson suction tip | The thin suction tube for spines and ears, with a thumb hole for control.
+z | Yankauer suction tip | yankauer; yankauer suction; tonsil suction tip; yankauer tip; yankhauer; tonsil tip suction; yankauers | The clear plastic suction wand that dentists and operating rooms share.
+z | Burdizzo | emasculatome; bloodless castrator; burdizzos; burdizzo clamp; burdizzo castrator; burdizzo emasculatome; emasculatomes; bloodless emasculator | It crushes the cord through unbroken skin, so sheep and cattle vets own the word.
+z | Elastrator | bander; elastrator pliers; castration bander; callicrate bander; elastrator bands; callicrate; elastrator ring pliers; elastic band castrator; castration bands; tri-bander; EZE bander; banding tool; band castrator; bands | It stretches a tight rubber ring, a farm job that hardly feels like surgery.
+z | Castration knife | newberry knife; newberry; newberry castrating knife; castrating knife; scrotal knife; newberry castration knife | A pliers-like blade splits the scrotum in one pull.
+z | Hoof knife | loop knife; claw knife; hoof groover; farriers knife; hoof knives | A lameness tool that opens abscesses, though few would call it surgical.
+z | Dehorner | dehorners; barnes dehorner; disbudding iron; keystone dehorner; guillotine dehorner; barnes; gouge dehorner; dehorning iron; barnes dehorners; tube dehorner; scoop dehorner; dehorning gouge; dehorning saw; keystone; disbudder; hot dehorner; roberts dehorner; electric dehorner | Cutting off a horn is surgery, even though it takes place in a chute.
+z | Float | dental float; floats; equine dental float; tooth rasp; power float; tooth float; teeth float; equine float; dental floats | A horse tooth file that sounds like it belongs in a parade.
+z | Dental elevator | dental luxator; luxator; tooth elevator; winged elevator; root elevator; root tip pick; dental elevators; luxators; luxating elevator; extraction elevator; root tip elevator; crossley elevator; root pick; winged elevators | Pulling teeth is oral surgery, but it is filed under dentistry.
+z | Dental scaler | scaler; ultrasonic scaler; dental curette; gracey curette; hand scaler; jacquette scaler; sickle scaler; dental handpiece; periodontal curette; columbia curette | Used every day in cleaning, and more hygienist than surgeon.
+z | Mouth gag | mouth speculum; oral speculum; hausmann gag; mcpherson speculum; dental halter; wedge gag; bayer gag; gag; equine mouth speculum; full mouth speculum; gunther speculum; mouth prop; millenium speculum; hausmann speculum; stubbs speculum; drinkwater gag; mouth wedge | A jaw opener that is essential in horses and used cautiously in cats.
+z | Speculum | vaginal speculum; vaginoscope; frick speculum; nasal speculum; rectal speculum; caslick speculum; thoroughbred speculum; eyelid speculum; barraquer eyelid speculum; ear speculum; barraquer; lid speculum; ocular speculum; finochietto speculum; killian speculum; anal speculum; polansky speculum; barraquer speculum; mare speculum; speculums; tube speculum; graves speculum; specula | It opens a natural passage, so people place it in the exam room.
+z | Laryngoscope | miller blade; macintosh blade; laryngoscope blade; rowson laryngoscope; laryngoscopes | It belongs to anesthesia, yet it also lights up throat surgery.
+z | Iris scissors | iris; small iris scissors; iris scissor; ophthalmic scissors; eye scissors; corneal scissors | Made for eyes, but often borrowed for other small jobs.
+z | Surgical laser | laser; CO2 laser; diode laser; carbon dioxide laser; holmium laser; Nd:YAG laser; laser scalpel; YAG laser; lasers | It cuts with light, which stretches some people's idea of an instrument.
+z | Vessel sealer | ligasure; vessel sealing device; bipolar vessel sealer; enseal; caiman; ligasure device; vessel sealing; sealer divider; vessel-sealing device; electrothermal bipolar vessel sealer; caiman vessel sealer | It fuses a vessel shut, which speeds spays in practices that can afford one.
+z | Harmonic scalpel | ultrasonic scalpel; harmonic; ultracision; ultrasonic shears; sonicision; harmonic shears; ultrasonic dissector; ultrasonic cutter; harmonic ace | It cuts and seals with vibration, and people often mix it up with LigaSure.
+z | Trocar | trocar and cannula; trochar; trocars; laparoscopic trocar; cannula; veress needle; verres needle; laparoscopic cannula; rumen trocar; laparoscopic port; bloat trocar; trocar cannula; corkscrew trocar; cecal trocar; chest trocar; cannulas; laparoscopic ports | The sharp point that saves bloated cows also opens the way for tiny cameras.
+z | Laparoscope | laparoscopic instruments; laparoscopy tower; laparoscopic grasper; laparoscopic forceps; laparoscopes; laparoscopic scissors; endoscopic grasper; palpation probe; thoracoscope; laparoscopic babcock; laparoscopic camera | It is spreading in spays, though many clinics still refer those cases.
+z | Arthroscope | arthroscopy instruments; arthroscopic shaver; shaver; motorized shaver; arthroscopes; arthroscopic probe; arthroscopic grasper; arthroscopic punch | A thin joint camera that equine surgeons use more than most.
+z | Surgical stapler | skin stapler; stapler; TA stapler; GIA stapler; LDS stapler; stapling device; thoracoabdominal stapler; TA90; surgical staplers; EEA stapler; TA 30; linear stapler; GIA; skin staplers; ligate divide staple; endo GIA; TA; circular stapler; EEA; ligating dividing stapler; gastrointestinal anastomosis stapler; TA 90; ILA; TA-55 | Quick for skin and bowel, but it feels more like office supply.
+z | Staple remover | suture remover; staple removers; skin staple remover; staple extractor; littauer suture scissors | It ends the job two weeks later, so nobody thinks of it in time.
+z | Clip applier | hemoclip applier; ligaclip applier; clip applicator; vascular clip applier; hemostatic clip applier; ligating clip applier; ligation clip applier; hemoclip applicator; surgical clip applier; ligaclip applicator | It squeezes a tiny metal clip around a vessel deep in a wound.
+z | Biopsy punch | punch; skin punch; punch biopsy; keyes punch; baker punch; keyes; biopsy punches; skin biopsy punch; keyes biopsy punch; disposable biopsy punch; dermal punch | A round cutter for skin samples that also shapes stomas and grafts.
+z | Biopsy needle | tru-cut; tru-cut needle; jamshidi; jamshidi needle; bone marrow needle; core biopsy needle; michele trephine; tru cut biopsy needle; illinois needle; tru-cut biopsy needle; rosenthal needle; bone marrow biopsy needle; bone biopsy needle; menghini needle; trucut | It takes a deep core through a tiny hole, so it seems like a test.
+z | Grooved director | groove director; director; grooved directors | It guides a blade safely along the midline, and few packs explain its odd shape.
+z | Bone-holding forceps | bone holding forceps; bone reduction forceps; reduction forceps; pointed reduction forceps; bone clamp; bone forceps; pointed bone reduction forceps; kern-lane; bone holding clamp; weber forceps; speed lock forceps; weber; lane bone holding forceps; bone reduction clamp; bone holders; point to point forceps; weber clamp; lane; point-to-point reduction forceps; speedlock; lewin; lewin bone clamp | Broken bone must be held still, but only orthopedic packs contain them.
+z | Pin cutter | wire cutters; wire cutter; pin cutters; bolt cutters; bolt cutter; side cutters; bolt cutter for pins; pin and wire cutter | It snips steel pins and looks as though it came from the garage.
+z | Wire twister | wire tightener; wire twisters; cerclage wire twister; pliers; wire twisting forceps; cerclage wire tightener; needle nose pliers; wire pliers; loop cerclage tightener; locking pliers | It tightens cerclage wire around bone with a satisfying spin.
+z | Tenotomy scissors | stevens tenotomy scissors; westcott; westcott scissors; tenotomy; stevens scissors; stevens; westcott tenotomy scissors | Fine blunt blades for eye muscles, often sold under the names Stevens and Westcott.
+z | Calf jack | calf puller; calving jack | A ratchet pole that helps pull a stuck calf, used with chains and good judgment.
+z | Extraction forceps | dental extraction forceps; dental forceps; extractors; tooth extractor; molar extractor | They lift a tooth only after the elevator has done the hard work.
+z | Dental probe | periodontal probe; dental explorer | A marked rod for measuring gum pockets, so it feels more like an exam tool.
+z | Biopsy forceps | uterine biopsy forceps; uterine biopsy punch; endoscopic biopsy forceps; alligator biopsy forceps | Small cupped jaws bite off tissue, often at the end of an endoscope.
+z | Surgical burr | burr; high-speed burr; bur; high speed drill; high-speed bur; bone burr; hall air drill | A spinning tip that thins bone over the spinal cord in disc surgery.
+o | Ecraseur | chain ecraseur; ecraseurs; equine ecraseur; mare ecraseur; chassaignac ecraseur; ovarian ecraseur | A chain loop crushes through a mare's ovary, with a name borrowed from French.
+o | Trephine | trephines; galt trephine; galt; sinus trephine; trepan; bone trephine; skull trephine; trepanation; corneal trephine; horsley trephine | A circular saw for opening a horse's sinus, an idea as old as surgery.
+o | Finochietto retractor | finochietto; rib spreader; finochietto rib spreader; rib retractor; thoracic retractor; rib spreaders; finochietto rib retractor; burford; tuffier; tuffier retractor; rib retractors; burford retractor; finochetto; sternal retractor | A crank slowly spreads the ribs, so only chest surgeons say its name.
+o | Castroviejo | castroviejo needle holder; castroviejo scissors; castroviejo needle holders; castroviejo needle driver; castroviejo caliper; castroviejos | A spring-handled holder for eye work, named after a cornea surgeon.
+o | Satinsky clamp | satinsky; satinsky forceps; satinsky vascular clamp; tangential clamp; partial occlusion clamp; satinskys | It pinches off part of a big vessel while blood still flows past.
+o | Gigli wire | gigli saw; gigli; obstetrical wire; OB wire; wire saw; fetotomy wire; embryotomy wire; gigli wire saw; saw wire; obstetrical wire saw | A wire that saws by hand, named for an Italian obstetrician.
+o | Hohmann retractor | hohmann; hohmanns; hohman; hohmann retractors; hohman retractor; mini hohmann; hohmann bone lever; bone lever | A lever with a beak that lifts bone or muscle out of the way.
+o | Meyerding retractor | meyerding; meyerding finger retractor; meyerding retractors; meyerdings | A finger-grip retractor for thick muscle, met in orthopedic trays.
+o | Deaver retractor | deaver; deavers; deaver retractors | A large curved blade for deep abdomens, more human than veterinary.
+o | Volkmann rake | volkmann retractor; volkmann rake retractor; rake; murphy rake | A hand-held rake that shares its name with a bone spoon.
+o | Stifle distractor | stifle joint distractor; joint distractor; stifle distractors; ventura stifle thrust lever; ventura; wallace retractor; stifle retractor | It opens the knee joint wide enough to see a torn meniscus.
+o | Lone Star retractor | lone star; ring retractor; elastic stay hooks; lonestar retractor; lone star ring retractor | A plastic ring with elastic hooks that suits small spaces.
+o | Kerrison rongeur | kerrison; kerrisons; kerrison punch; kerrison rongeurs; laminectomy rongeur; laminectomy punch | A narrow upward biter for removing bone beside the spinal cord.
+o | Pituitary rongeur | pituitary rongeurs; love-gruenwald; disc rongeur; love kerrison | It reaches into small deep spaces to pull out disc or tumor.
+o | Jacobs chuck | jacobs hand chuck; hand chuck; pin chuck; chuck; intramedullary pin chuck; steinmann pin chuck; T-handle chuck; bone pin chuck; pin vise; jacob chuck; IM pin chuck; pin driver | A handle that drives pins by hand and shares its name with a drill part.
+o | Depth gauge | bone depth gauge; screw depth gauge; depth gage | It measures the drilled hole so that the right screw goes in.
+o | Bone tap | tap; tap sleeve; screw tap; surgical tap; bone taps | It cuts threads in the bone before the screw arrives.
+o | Screwdriver | screw driver; hex screwdriver; orthopedic screwdriver; torque screwdriver; torque-limiting screwdriver; hexagonal screwdriver; bone screwdriver; star drive | Bone screws need one, but saying it out loud feels like a joke.
+o | Plate bender | bending irons; plate benders; bending pliers; bending press; plate bending press; bending iron; plate bending irons; bone plate bender; plate bending pliers | It shapes a metal plate to match the curve of the bone.
+o | Hip skid | murphy skid; murphy-lane bone skid; bone skid; murphy lane | It scoops the head of the femur from its socket.
+o | Verbrugge forceps | verbrugge; verbrugge bone holding forceps; verbrugge bone clamp; verbrugges; verbrugge clamp | Uneven jaws hold a plate against the bone.
+o | Kern bone-holding forceps | kern; kerns; kern forceps; kern bone clamp; kern bone holding clamp | Strong toothed jaws with a ratchet for gripping large bone.
+o | Potts scissors | potts; potts-smith scissors; potts-smith; potts vascular scissors; potts smith; vascular scissors; pott scissors | Sharply angled blades lengthen a cut in a vessel or duct.
+o | Cooley clamp | cooley; vascular occlusion clamp; cooley vascular clamp; ductus clamp; patent ductus clamp; PDA clamp | It carries the name of a heart surgeon and rarely leaves the chest pack.
+o | Cushing forceps | cushing; cushing tissue forceps; cushing thumb forceps | A fine forceps from the brain surgeon who also named a disease.
+o | Desmarres chalazion clamp | chalazion clamp; chalazion forceps; desmarres; desmarres clamp; entropion clamp; desmarres chalazion forceps; entropion forceps | It rings an eyelid lump and stops the bleeding while you work.
+o | Ophthalmic forceps | colibri forceps; colibri; corneal forceps; bishop-harmon; bishop harmon forceps; von graefe forceps; graefe forceps; jewelers forceps; st martin forceps; bishop-harmon forceps; von graefe; graefe fixation forceps; harms tying forceps; tying forceps; jewelers forcep; capsulorhexis forceps; iris forceps; cilia forceps; epilation forceps; distichiasis forceps | Tiny tips for the cornea and lids, including the Colibri, whose name means hummingbird.
+o | Jaeger lid plate | lid plate; eyelid plate; jaeger; jaeger eyelid plate; jaeger plate | A smooth plate protects the eye while the lid is cut.
+o | Phacoemulsification handpiece | phacoemulsifier; phaco; phacoemulsification; phaco handpiece; phaco probe; phacoemulsification probe; phaco machine; phacoemulsification unit | Sound waves break up a cataract, so only eye specialists own one.
+o | Dermatome | skin graft knife; watson knife; brown dermatome; humby knife; graft knife; watson skin graft knife; padgett dermatome | It shaves thin sheets of skin for grafting.
+o | Calipers | caliper; surgical caliper; ruler; surgical ruler; surgical calipers; jamison caliper; castroviejo calipers | A measuring tool that helps size implants and tumor margins.
+o | Tonsil forceps | schnidt; schnidt forceps; tonsil clamp; schnidt tonsil forceps; tonsil hemostat; polyp forceps | A long thin clamp for deep corners that is named for a job vets rarely do.
+o | Alligator forceps | alligator; crocodile forceps; hartman forceps; hartmann forceps; ear forceps; alligator ear forceps; hartman alligator forceps; hartman ear forceps | Tiny jaws at the end of a long shaft pull foxtails from ears.
+o | Ligature carrier | deschamps; deschamps needle; aneurysm needle; suture passer; deschamps ligature carrier; aneurism needle; ligature passer; suture retriever; ligature needle; deschamps needle holder | A blunt curved hook that leads thread around a deep vessel.
+o | Nerve hook | dura hook; nerve hooks; nerve root retractor; spinal hook; blunt hook; malis elevator; iris hook | A tiny blunt hook moves nerves out of danger.
+o | Buhner needle | buhner; gerlach needle; perivaginal needle; buhners needle; seton needle; prolapse needle; vulva needle | The long needle behind the famous prolapse stitch in cows.
+o | Lamb docker | tail docker; docking iron; tail docking iron; emasculator docker; tail docking shears; electric tail docker; hot docking iron; docking shears; tail docking knife; tail docking scissors | It removes a lamb's tail and seals it with heat, a flock chore more than an operation.
+o | Obstetrical finger knife | finger knife; ring knife; fetotomy knife; embryotomy knife; finger scalpel | A small hidden blade for work done by feel.
+o | Teat tumor extractor | hug's teat tumor extractor; teat dilator; teat curette; teat cannula; teat bougie; teat scissors; udder cannula; hugs tumor extractor; teat tumor forceps | Small tools for opening a blocked teat, known mostly to dairy vets.
+o | Laryngeal burr | roaring burr; ventricle burr; laryngeal bur; roaring bur; hobday burr; sacculectomy burr; saccule burr | It turns out a horse's laryngeal pouch to quiet a noisy breather.
+o | Fetotome | embryotome; fetatome; utrecht fetotome; danish fetotome; thygesen fetotome; swedish fetotome; fetotomy instrument; krey hook; keller fetotome; krey-schottler hook | A two-barreled tube that guides wire to divide a dead calf inside the cow.
+o | Richardson retractor | richardson; richardson retractors; richardsons; kelly retractor | A right-angled blade on a handle, asked for in human abdominal surgery more often.
+o | Hoof nippers | hoof trimmers; hoof cutters; nippers | Farriers use them more, but vets reach for them to resect diseased hoof.
+o | Obstetrical hook | OB hook; eye hooks | A blunt hook set in the eye socket or pelvis to pull a calf that has died.
+o | Obstetrical forceps | whelping forceps; delivery forceps; obstetric forceps | For drawing out a stuck puppy, though many vets prefer a cesarean.
+o | Wire passer | cerclage wire passer | A curved guide that carries wire around the far side of a bone.
+o | Round ligament cutter | ligament cutter; femoral head disarticulator; hatt spoon; hip spoon | It frees the femoral head by cutting the short ligament deep in the hip.
+o | Skin graft mesher | graft mesher; mesh expander; mesher; skin mesher | It cuts rows of slits so a small graft can stretch over a large wound.
+o | Polypectomy snare | snare; wire snare; polyp snare; cautery snare; tonsil snare | A wire loop tightens around a polyp, usually through an endoscope.
+o | Skin hook | skin hooks; tissue hook; surgical hook | A single fine point lifts skin edges with less bruising than forceps.
+o | Muscle hook | strabismus hook; muscle hooks | It slides under a small eye muscle, usually when an eye is being removed.
+o | Surgical probe | probe; ball-tipped probe; meniscal probe | A blunt rod for tracing drainage tracts or testing a meniscus.
+o | Teat knife | lichty teat knife; teat bistoury; teat slitter | A slim blade that opens a tight teat canal from within.
+o | Meniscal knife | meniscus knife | A hooked or sheathed blade that trims torn cartilage in a tight stifle.
+o | Tenotomy knife | tenotome; bistoury; hook knife; roaring knife; hook blade; ligament knife | A narrow blade that slips under the skin to cut a tendon or ligament.
+o | Countersink |  | It shapes a shallow cone so a screw head sits flush with the bone.
+o | Gerald forceps | gerald | Long narrow thumb forceps for delicate work at depth, rarely owned outside referral centers.
+o | Bayonet forceps |  | A stepped handle keeps the hand out of a narrow line of sight.
+q | Henderson castration tool | henderson; henderson tool; henderson castration instrument; henderson castrator; henderson equine castrating instrument; henderson castrating tool; henderson drill; henderson castrating instrument | It fits a power drill and twists the spermatic cord until it seals and separates.
+x | Stethoscope | otoscope; thermometer; ophthalmoscope; tonometer; ultrasound; doppler; x-ray; pulse oximeter; blood pressure cuff; reflex hammer; ultrasound machine; ECG; radiograph; refractometer; microscope | That is mainly a diagnostic or monitoring tool.
+x | Suture | sutures; staples; gauze; sponge; lap sponge; gloves; drape; suture material; laparotomy sponge; catheter; vicryl; syringe; sterile gloves; gown; bandage; penrose drain; drapes; hypodermic needle; IV catheter; surgical gloves; gauze sponge; feeding tube; surgical drape; endotracheal tube; bone plate; bone screw; steinmann pin; cotton swab; surgical gown; ET tube; surgical mask; K-wire | That is a supply or an implant. Name an instrument.
 `),
 ];
