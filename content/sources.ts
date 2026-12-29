@@ -19,9 +19,13 @@ export const sources: Record<string, Reference[]> = {
     {"site":"Wikipedia","title":"Neuromuscular monitoring","url":"https://en.wikipedia.org/wiki/Neuromuscular_monitoring","note":"Train-of-four"},
   ],
   "animal-antibiotic": [
-    {"site":"US Code of Federal Regulations","title":"Title 21, animal drugs (subchapter E)","url":"https://www.ecfr.gov/current/title-21/chapter-I/subchapter-E"},
+    {"site":"US Code of Federal Regulations","title":"Title 21, animal drugs (subchapter E)","url":"https://www.ecfr.gov/current/title-21/chapter-I/subchapter-E","note":"Section titles for approved U.S. animal drugs, including the nystatin, neomycin, thiostrepton and triamcinolone product"},
+    {"site":"Merck Veterinary Manual","title":"Antibacterial agents","url":"https://www.merckvetmanual.com/pharmacology/antibacterial-agents","note":"Antibacterial drug classes used in animals"},
   ],
   "animal-cancer-drug": [
+    {"site":"PubMed Central","title":"Losartan with toceranib in canine metastatic osteosarcoma","url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC8866227","note":"Losartan with toceranib in dogs with metastatic osteosarcoma"},
+    {"site":"University of Minnesota","title":"Melanomas","url":"https://open.lib.umn.edu/largeanimalsurgery/chapter/melanomas/","note":"Cimetidine, cisplatin and tigilanol tiglate for horse skin tumors"},
+    {"site":"Wikipedia","title":"Equine sarcoid","url":"https://en.wikipedia.org/wiki/Equine_sarcoid","note":"Bloodroot and cisplatin for sarcoids"},
     {"site":"Merck Veterinary Manual","title":"Pharmacologic features, indications, and toxicities of selected antineoplastic agents","url":"https://www.merckvetmanual.com/multimedia/table/pharmacologic-features-indications-and-toxicities-of-selected-antineoplastic-agents"},
     {"site":"Merck Veterinary Manual","title":"Overview of antineoplastic agents","url":"https://www.merckvetmanual.com/pharmacology/antineoplastic-agents/overview-of-antineoplastic-agents"},
     {"site":"Wikipedia","title":"Tigilanol tiglate","url":"https://en.wikipedia.org/wiki/Tigilanol_tiglate","note":"Quagga fact"},
@@ -46,9 +50,10 @@ export const sources: Record<string, Reference[]> = {
     {"site":"Merck Veterinary Manual","title":"Musculoskeletal system","url":"https://www.merckvetmanual.com/musculoskeletal-system"},
   ],
   "animal-pain-drug": [
-    {"site":"US Code of Federal Regulations","title":"Title 21, animal drugs (subchapter E)","url":"https://www.ecfr.gov/current/title-21/chapter-I/subchapter-E"},
-    {"site":"PubMed","title":"Lack of local anaesthetic efficacy of Sarapin in the abaxial sesamoid block model","url":"https://pubmed.ncbi.nlm.nih.gov/9185090/"},
-    {"site":"PubMed","title":"Injecting a distillate of the pitcher plant next to the palmar digital nerves of horses","url":"https://pubmed.ncbi.nlm.nih.gov/38145776/"},
+    {"site":"US Code of Federal Regulations","title":"Title 21, animal drugs (subchapter E)","url":"https://www.ecfr.gov/current/title-21/chapter-I/subchapter-E","note":"Section titles for approved U.S. animal drugs"},
+    {"site":"PubMed","title":"Lack of local anaesthetic efficacy of Sarapin in the abaxial sesamoid block model","url":"https://pubmed.ncbi.nlm.nih.gov/9185090/","note":"Sarapin, a pitcher plant extract, had no local anesthetic effect in horses"},
+    {"site":"European Medicines Agency","title":"Lenivia","url":"https://www.ema.europa.eu/en/medicines/veterinary/EPAR/lenivia","note":"Izenivetmab (Lenivia)"},
+    {"site":"European Medicines Agency","title":"Portela","url":"https://www.ema.europa.eu/en/medicines/veterinary/EPAR/portela","note":"Relfovetmab (Portela)"},
   ],
   "animal-protozoan": [
     {"site":"University of Nebraska","title":"The coccidia proper","url":"https://pressbooks.nebraska.edu/ciap/chapter/the-coccidia-proper/"},
@@ -77,8 +82,10 @@ export const sources: Record<string, Reference[]> = {
     {"site":"Veterian Key","title":"Antidotes for specific poisons","url":"https://veteriankey.com/antidotes-for-specific-poisons/","note":"Table of poisons and antidotes"},
   ],
   "antiparasitic-drug": [
-    {"site":"US Code of Federal Regulations","title":"Title 21, animal drugs (subchapter E)","url":"https://www.ecfr.gov/current/title-21/chapter-I/subchapter-E"},
-    {"site":"Wikipedia","title":"Emodepside","url":"https://en.wikipedia.org/wiki/Emodepside"},
+    {"site":"US Code of Federal Regulations","title":"Title 21, animal drugs (subchapter E)","url":"https://www.ecfr.gov/current/title-21/chapter-I/subchapter-E","note":"Section titles for approved U.S. animal drugs"},
+    {"site":"Merck Veterinary Manual","title":"Anthelmintics","url":"https://www.merckvetmanual.com/pharmacology/anthelmintics","note":"Worm drugs"},
+    {"site":"Merck Veterinary Manual","title":"Heartworm disease in dogs cats and ferrets","url":"https://www.merckvetmanual.com/circulatory-system/heartworm-disease/heartworm-disease-in-dogs-cats-and-ferrets","note":"Melarsomine, preventives, and doxycycline against Wolbachia in heartworm disease"},
+    {"site":"Wikipedia","title":"Emodepside","url":"https://en.wikipedia.org/wiki/Emodepside","note":"Origin of emodepside"},
   ],
   "aquarium-fish": [
     {"site":"Wikipedia","title":"List of freshwater aquarium fish species","url":"https://en.wikipedia.org/wiki/List_of_freshwater_aquarium_fish_species"},
@@ -89,6 +96,10 @@ export const sources: Record<string, Reference[]> = {
     {"site":"Wikipedia","title":"Parasitic flies of domestic animals","url":"https://en.wikipedia.org/wiki/Parasitic_flies_of_domestic_animals"},
     {"site":"Wikipedia","title":"Mites of domestic animals","url":"https://en.wikipedia.org/wiki/Mites_of_domestic_animals"},
     {"site":"Wikipedia","title":"Cymothoa exigua","url":"https://en.wikipedia.org/wiki/Cymothoa_exigua"},
+  ],
+  "baby-animal-name": [
+    {"site":"Wikipedia","title":"List of animal names","url":"https://en.wikipedia.org/wiki/List_of_animal_names","note":"Names for young animals"},
+    {"site":"Wikipedia","title":"Oyster","url":"https://en.wikipedia.org/wiki/Oyster","note":"Spat"},
   ],
   "bacterial-genus": [
     {"site":"VetBact","title":"List of bacterial genera","url":"https://vetbact.slu.se/level/Genus"},
@@ -104,6 +115,11 @@ export const sources: Record<string, Reference[]> = {
     {"site":"Wikipedia","title":"List of owl species","url":"https://en.wikipedia.org/wiki/List_of_owl_species"},
     {"site":"Wikipedia","title":"Falconidae","url":"https://en.wikipedia.org/wiki/Falconidae"},
     {"site":"Wikipedia","title":"Bearded vulture","url":"https://en.wikipedia.org/wiki/Bearded_vulture","note":"Quagga fact"},
+  ],
+  "blood-chemistry-test": [
+    {"site":"eClinpath","title":"Chemistry","url":"https://eclinpath.com/chemistry/","note":"Chemistry tests used in animals"},
+    {"site":"eClinpath","title":"Interference indices","url":"https://eclinpath.com/chemistry/interference-indices/","note":"Lipemia, hemolysis and icterus indices reported by the analyzer"},
+    {"site":"idexx.com","title":"Catalyst one chemistry analyzer","url":"https://www.idexx.com/en/veterinary/analyzers/catalyst-one-chemistry-analyzer/","note":"A clinic chemistry analyzer that also runs cortisol"},
   ],
   "blood-smear-finding": [
     {"site":"eClinpath","title":"Morphologic features","url":"https://eclinpath.com/hematology/morphologic-features/"},
@@ -122,7 +138,8 @@ export const sources: Record<string, Reference[]> = {
   ],
   "cat-breed": [
     {"site":"Wikipedia","title":"List of cat breeds","url":"https://en.wikipedia.org/wiki/List_of_cat_breeds"},
-    {"site":"Wikipedia","title":"List of experimental cat breeds","url":"https://en.wikipedia.org/wiki/List_of_experimental_cat_breeds"},
+    {"site":"PubMed","title":"Werewolf, There Wolf: Variants in Hairless Associated with Hypotrichia and Roaning in the Lykoi Cat Breed","url":"https://pubmed.ncbi.nlm.nih.gov/32580512/","note":"Lykoi coat gene study"},
+    {"site":"Wikipedia","title":"Lykoi","url":"https://en.wikipedia.org/wiki/Lykoi","note":"Lykoi breed history and appearance"},
   ],
   "cat-labored-breathing": [
     {"site":"PetPlace","title":"Dyspnea (trouble breathing) in cats","url":"https://www.petplace.com/article/cats/diseases-conditions-of-cats/symptoms/dyspnea-trouble-breathing--in-cats"},
@@ -147,7 +164,8 @@ export const sources: Record<string, Reference[]> = {
   ],
   "cattle-breed": [
     {"site":"Wikipedia","title":"List of cattle breeds","url":"https://en.wikipedia.org/wiki/List_of_cattle_breeds"},
-    {"site":"Wikipedia","title":"Kuri cattle","url":"https://en.wikipedia.org/wiki/Kuri_cattle","note":"Lake Chad and swimming"},
+    {"site":"Wikipedia","title":"Kuri cattle","url":"https://en.wikipedia.org/wiki/Kuri_cattle","note":"Kuri cattle of Lake Chad"},
+    {"site":"cgspace.cgiar.org","title":"A close look at a rare African breed: the Kuri cattle of Lake Chad Basin","url":"https://cgspace.cgiar.org/handle/10568/29640","note":"Kuri bulbous horns"},
   ],
   "cattle-infectious": [
     {"site":"Merck Veterinary Manual","title":"Rinderpest","url":"https://www.merckvetmanual.com/generalized-conditions/rinderpest/rinderpest","note":"Eradication"},
@@ -166,6 +184,8 @@ export const sources: Record<string, Reference[]> = {
     {"site":"PubMed","title":"Camelids and cattle are dead-end hosts for peste-des-petits-ruminants virus","url":"https://pubmed.ncbi.nlm.nih.gov/31817946/"},
   ],
   "cattle-noninfectious": [
+    {"site":"Merck Veterinary Manual","title":"Intestinal diseases in cattle","url":"https://www.merckvetmanual.com/digestive-system/intestinal-diseases-in-ruminants/intestinal-diseases-in-cattle","note":"Hemorrhagic bowel syndrome has an uncertain cause"},
+    {"site":"PubMed Central","title":"Colostrum from cows given a vaccine associated with bovine neonatal pancytopenia","url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC4192356","note":"Bovine neonatal pancytopenia comes from vaccine-induced antibodies in colostrum"},
     {"site":"Merck Veterinary Manual","title":"Metabolic disorders","url":"https://www.merckvetmanual.com/metabolic-disorders"},
     {"site":"Merck Veterinary Manual","title":"Digestive system","url":"https://www.merckvetmanual.com/digestive-system"},
     {"site":"Merck Veterinary Manual","title":"Diseases of the ruminant forestomach","url":"https://www.merckvetmanual.com/digestive-system/diseases-of-the-ruminant-forestomach"},
@@ -184,6 +204,7 @@ export const sources: Record<string, Reference[]> = {
     {"site":"Project Gutenberg","title":"Plants Poisonous to Live Stock, by Harold C. Long","url":"https://gutenberg.org/cache/epub/63788/pg63788-images.html"},
   ],
   "cattle-sudden-death-cause": [
+    {"site":"blogs.cornell.edu","title":"Five cattle dead in manure gas poisoning incident on finger lakes dairy farm","url":"https://blogs.cornell.edu/ccefieldcropnews/2022/02/01/five-cattle-dead-in-manure-gas-poisoning-incident-on-finger-lakes-dairy-farm","note":"Five cattle killed by hydrogen sulfide while manure was agitated"},
     {"site":"Queensland Government","title":"Anthrax clinical guidelines for veterinarians","url":"https://www.business.qld.gov.au/industries/service-industries-professionals/service-industries/veterinary-surgeons/anthrax/clinical-guidelines","note":"List of alternatives to anthrax"},
     {"site":"UC Davis","title":"Sudden death in cattle","url":"https://vetext.vetmed.ucdavis.edu/sites/g/files/dgvnsk5616/files/local_resources/pdfs/pdfs_beef/cca0811-sudden-death.pdf"},
     {"site":"University of California","title":"Investigating sudden death in cattle","url":"https://innovate.ucanr.edu/sites/default/files/2025-08/Investigating%20sudden%20death%20in%20cattle.pdf"},
@@ -194,6 +215,13 @@ export const sources: Record<string, Reference[]> = {
     {"site":"The Livestock Conservancy","title":"Conservation priority list","url":"https://livestockconservancy.org/heritage-breeds/conservation-priority-list/"},
     {"site":"Wikipedia","title":"Dong Tao chicken","url":"https://en.wikipedia.org/wiki/Dong_Tao_chicken","note":"Quagga fact"},
     {"site":"Wikipedia","title":"Ayam Cemani","url":"https://en.wikipedia.org/wiki/Ayam_Cemani"},
+  ],
+  "congenital-defect-dog-cat": [
+    {"site":"Merck Veterinary Manual","title":"Overview of congenital and inherited anomalies in animals","url":"https://www.merckvetmanual.com/generalized-conditions/congenital-and-inherited-anomalies/overview-of-congenital-and-inherited-anomalies-in-animals","note":"Birth defects in animals"},
+    {"site":"Merck Veterinary Manual","title":"Congenital and inherited anomalies of the cardiovascular system","url":"https://www.merckvetmanual.com/circulatory-system/congenital-and-inherited-anomalies-of-the-cardiovascular-system","note":"Heart defects present at birth"},
+    {"site":"Merck Veterinary Manual","title":"Hip dysplasia in dogs","url":"https://www.merckvetmanual.com/musculoskeletal-system/arthropathies-and-related-disorders-in-small-animals/hip-dysplasia-in-dogs","note":"Hip dysplasia, described as developmental"},
+    {"site":"Merck Veterinary Manual","title":"Patellar luxation in dogs and cats","url":"https://www.merckvetmanual.com/musculoskeletal-system/arthropathies-and-related-disorders-in-small-animals/patellar-luxation-in-dogs-and-cats","note":"Patellar luxation, described as developmental"},
+    {"site":"PubMed","title":"Situs inversus with a ventricular septal defect and eye anomalies in a crossbred dog (in French)","url":"https://pubmed.ncbi.nlm.nih.gov/37529390/"},
   ],
   "digestive-tract-part": [
     {"site":"Wikipedia","title":"Ocypode quadrata","url":"https://en.wikipedia.org/wiki/Ocypode_quadrata","note":"Growling with the gastric mill"},
@@ -206,11 +234,13 @@ export const sources: Record<string, Reference[]> = {
     {"site":"dvm360","title":"Aminocaproic acid’s effectiveness as a hemostatic agent after gonadectomy","url":"https://dvm360.com/view/aminocaproic-acids-effectiveness-hemostatic-agent-after-gonadectomy","note":"30 percent, 36 to 48 hours"},
   ],
   "dog-blindness-cause": [
-    {"site":"Merck Veterinary Manual","title":"Acute vision loss in small animals","url":"https://www.merckvetmanual.com/emergency-medicine-and-critical-care/ophthalmic-emergencies-in-small-animals/acute-vision-loss-in-small-animals"},
-    {"site":"Merck Veterinary Manual","title":"Disorders of the retina, choroid, and optic disk in dogs","url":"https://www.merckvetmanual.com/dog-owners/eye-disorders-of-dogs/disorders-of-the-retina-choroid-and-optic-disk-ocular-fundus-in-dogs"},
+    {"site":"Merck Veterinary Manual","title":"Acute vision loss in small animals","url":"https://www.merckvetmanual.com/emergency-medicine-and-critical-care/ophthalmic-emergencies-in-small-animals/acute-vision-loss-in-small-animals","note":"Causes of sudden vision loss"},
+    {"site":"Merck Veterinary Manual","title":"Disorders of the retina, choroid, and optic disk in dogs","url":"https://www.merckvetmanual.com/dog-owners/eye-disorders-of-dogs/disorders-of-the-retina-choroid-and-optic-disk-ocular-fundus-in-dogs","note":"Retina and optic nerve disease"},
     {"site":"University of Minnesota","title":"Canine uveodermatologic syndrome","url":"https://open.lib.umn.edu/animaldermatology3/chapter/1c-canine-uveodermatologic-syndrome/"},
   ],
   "dog-cat-fever-cause": [
+    {"site":"dvm360","title":"Pain medication toxicosis","url":"https://dvm360.com/view/pain-medication-toxicosis-proceedings","note":"Aspirin overdose can cause fever by uncoupling oxidative phosphorylation"},
+    {"site":"PubMed","title":"Malignant hyperthermia-like reaction secondary to ingestion of hops in five dogs","url":"https://pubmed.ncbi.nlm.nih.gov/8977648/","note":"PubMed abstract of the first hops case series, five dogs, four of them Greyhounds"},
     {"site":"Merck Veterinary Manual","title":"Fever of unknown origin in animals","url":"https://www.merckvetmanual.com/metabolic-disorders/fever-of-unknown-origin/fever-of-unknown-origin-in-animals","note":"Categories, FIP, IMPA, SRMA, bone marrow disease, endocarditis"},
     {"site":"dvm360","title":"Hot dogs: fever of unknown origin","url":"https://www.dvm360.com/view/hot-dogs-fever-unknown-origin-proceedings","note":"Tick-borne disease, leptospirosis, pyelonephritis, prostatitis, FeLV/FIV, IMHA, ITP, SLE"},
     {"site":"Today’s Veterinary Practice","title":"Uncovering the cause of fever in dogs","url":"https://todaysveterinarypractice.com/diagnostics/uncovering-the-cause-of-fever-in-dogs/","note":"HOD, panosteitis, panniculitis, juvenile cellulitis, Shar-Pei fever, myeloma, liver tumors, exercise, anxiety, catheters and wraps"},
@@ -235,12 +265,22 @@ export const sources: Record<string, Reference[]> = {
     {"site":"Merck Veterinary Manual","title":"Overview of reproductive diseases of the female small animal","url":"https://www.merckvetmanual.com/reproductive-system/reproductive-diseases-of-the-female-small-animal/overview-of-reproductive-diseases-of-the-female-small-animal"},
     {"site":"Wikipedia","title":"Calico cat","url":"https://en.wikipedia.org/wiki/Calico_cat","note":"Male calicos"},
   ],
+  "dog-cough-cause": [
+    {"site":"Merck Veterinary Manual","title":"Kennel cough","url":"https://www.merckvetmanual.com/respiratory-system/respiratory-diseases-of-small-animals/kennel-cough","note":"Bordetella, parainfluenza, adenovirus 2, influenza and distemper"},
+    {"site":"Merck Veterinary Manual","title":"Lungworm infection in animals","url":"https://www.merckvetmanual.com/respiratory-system/lungworm-infection/lungworm-infection-in-animals","note":"Oslerus osleri, Crenosoma vulpis and Eucoleus aerophilus in dogs"},
+    {"site":"Merck Veterinary Manual","title":"Heart failure in dogs and cats","url":"https://www.merckvetmanual.com/circulatory-system/heart-disease-and-heart-failure/heart-failure-in-dogs-and-cats","note":"Cough with heart failure"},
+  ],
   "dog-diarrhea": [
     {"site":"Merck Veterinary Manual","title":"Infectious diseases of the gastrointestinal tract in animals","url":"https://www.merckvetmanual.com/digestive-system/digestive-system-introduction/infectious-diseases-of-the-gastrointestinal-tract-in-animals","note":"Table of pathogens in dogs"},
     {"site":"Merck Veterinary Manual","title":"Salmon poisoning disease in dogs","url":"https://www.merckvetmanual.com/infectious-diseases/rickettsial-diseases-in-dogs/salmon-poisoning-disease-in-dogs"},
     {"site":"Merck Veterinary Manual","title":"Protothecosis in animals","url":"https://www.merckvetmanual.com/generalized-conditions/protothecosis/protothecosis-in-animals","note":"Quagga fact"},
   ],
   "dog-genetic-test-disease": [
+    {"site":"omia.org","title":"Geleophysic dysplasia (Musladin-Lueke syndrome) in dogs","url":"https://omia.org/OMIA001509/9615/","note":"Musladin-Lueke syndrome in Beagles, taut skin, stiff joints, tip-toe gait"},
+    {"site":"American Kennel Club","title":"DNA health tests, 2023","url":"https://www.akc.org/wp-content/uploads/2023/11/AKCDNAHEALTHTESTS2023.pdf","note":"List of tested diseases and genes, including risk markers for pancreatitis, mammary tumors and gallbladder mucocele"},
+    {"site":"University of Missouri","title":"Search disease by disease name","url":"https://cvm.missouri.edu/canine-genetics-laboratory/disease-and-trait-descriptions/search-disease-by-disease-name","note":"University of Missouri test list, including Fanconi syndrome and alpha-mannosidosis"},
+    {"site":"PubMed Central","title":"Emerging insights into the genetic basis of canine hip dysplasia","url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC6070022","note":"Commercial Labrador hip dysplasia DNA test since 2012"},
+    {"site":"vetmed.wisc.edu","title":"Canine genetic testing","url":"https://www.vetmed.wisc.edu/lab/corl/canine-genetic-testing/","note":"Cruciate ligament rupture risk test for Labradors"},
     {"site":"Embark","title":"Sample dog DNA test report","url":"https://my.embarkvet.com/vet-report/8Y9MJ-NVQXD-XEYKG-XRE5D"},
   ],
   "dog-hair-loss-cause": [
@@ -250,6 +290,7 @@ export const sources: Record<string, Reference[]> = {
     {"site":"GOV.UK","title":"Topical hormone treatments: risks to pets from accidental exposure","url":"https://www.gov.uk/government/news/topical-hormone-treatments-pet-owners-warned-of-risks-to-pets-from-accidental-exposure","note":"Hair loss and mammary swelling after contact with owner's hormone products"},
   ],
   "dog-hind-limb-weakness": [
+    {"site":"PubMed Central","title":"Home-care treatment of swimmer syndrome in a miniature schnauzer dog","url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC3743573/","note":"Swimmer syndrome, splayed hind limbs, better outlook when treated before 3 to 4 weeks"},
     {"site":"dvm360","title":"Common canine spinal disease simplified","url":"https://www.dvm360.com/view/common-canine-spinal-disease-simplified","note":"Common spinal diseases"},
   ],
   "dog-hypercalcemia": [
@@ -267,15 +308,24 @@ export const sources: Record<string, Reference[]> = {
     {"site":"Journal article","title":"Evolution of facial muscle anatomy in dogs","url":"https://doi.org/10.1073/pnas.1820653116","note":"Levator anguli oculi medialis in dogs and wolves"},
   ],
   "dog-named-nerve": [
-    {"site":"PubMed","title":"Neurogenic keratoconjunctivitis sicca in 34 dogs: a case series","url":"https://pubmed.ncbi.nlm.nih.gov/34870366/"},
+    {"site":"Wikipedia","title":"Cranial nerves","url":"https://en.wikipedia.org/wiki/Cranial_nerves","note":"Names, numbers and jobs of the cranial nerves"},
+    {"site":"Merck Veterinary Manual","title":"Parts of the nervous system in dogs","url":"https://www.merckvetmanual.com/dog-owners/brain-spinal-cord-and-nerve-disorders-of-dogs/parts-of-the-nervous-system-in-dogs","note":"Cranial and spinal nerves of dogs"},
+    {"site":"PubMed","title":"Neurogenic keratoconjunctivitis sicca in 34 dogs: a case series","url":"https://pubmed.ncbi.nlm.nih.gov/34870366/","note":"Dry eye with a dry nostril on the same side in dogs"},
   ],
   "dog-orthopedic-condition": [
     {"site":"Merck Veterinary Manual","title":"Musculoskeletal system","url":"https://www.merckvetmanual.com/musculoskeletal-system"},
     {"site":"Merck Veterinary Manual","title":"Hypertrophic osteopathy in dogs and cats","url":"https://www.merckvetmanual.com/musculoskeletal-system/osteopathies-in-small-animals/hypertrophic-osteopathy-in-dogs-and-cats","note":"Quagga fact"},
   ],
   "dog-skin-disease": [
+    {"site":"Merck Veterinary Manual","title":"Integumentary system","url":"https://www.merckvetmanual.com/integumentary-system","note":"List of skin diseases covered by the manual"},
+    {"site":"Merck Veterinary Manual","title":"Pyoderma in dogs and cats","url":"https://www.merckvetmanual.com/integumentary-system/pyoderma/pyoderma-in-dogs-and-cats"},
     {"site":"PubMed","title":"Mycobacterial nodular granulomas in dogs (canine leproid granuloma syndrome)","url":"https://pubmed.ncbi.nlm.nih.gov/9673764/"},
-    {"site":"PubMed","title":"Mycobacterial dermatitis","url":"https://pubmed.ncbi.nlm.nih.gov/10563000/"},
+    {"site":"PubMed","title":"Mycobacterial dermatitis","url":"https://pubmed.ncbi.nlm.nih.gov/10563000/","note":"Mycobacterial skin disease"},
+  ],
+  "dog-skull-bone": [
+    {"site":"etc.usf.edu","title":"Dog skull, labeled diagram","url":"https://etc.usf.edu/clipart/28500/28547/dog_skull_28547.htm","note":"Labeled dog skull with frontal, parietal, interparietal, palatine, vomer, maxilla, premaxilla and hyoid parts"},
+    {"site":"wtamu.edu","title":"Canis latrans key to skull","url":"https://www.wtamu.edu/~rmatlack/Mammalogy/Canis_latrans_key_to_skull.htm","note":"Coyote skull key with nasal, jugal, squamosal, lacrimal, pterygoid and sphenoid bones"},
+    {"site":"Wikipedia","title":"Skull","url":"https://en.wikipedia.org/wiki/Skull","note":"Why some sources count the hyoid and ear bones and others do not"},
   ],
   "dog-sudden-collapse": [
     {"site":"dvm360","title":"Collapsing dogs: managing common causes of collapse or syncope","url":"https://www.dvm360.com/view/collapsing-dogs-managing-common-causes-collapse-or-syncope-proceedings"},
@@ -284,6 +334,7 @@ export const sources: Record<string, Reference[]> = {
     {"site":"UC San Diego","title":"Case of the month, March 2011","url":"https://vetneuromuscular.ucsd.edu/cases/2011/March.html","note":"Episodic falling"},
   ],
   "dog-swollen-abdomen-cause": [
+    {"site":"Merck Veterinary Manual","title":"Feline acromegaly","url":"https://www.merckvetmanual.com/endocrine-system/the-pituitary-gland/feline-acromegaly","note":"Growth hormone excess enlarges the liver and kidneys (cats)"},
     {"site":"Journal article","title":"Clinical forms of peritoneal larval cestodiasis by Mesocestoides in dogs","url":"https://doi.org/10.1007/s00436-021-07107-w"},
     {"site":"Journal article","title":"Canine cestodosis in Algeria caused by Mesocestoides","url":"https://doi.org/10.1007/s11259-026-11210-7","note":"Mesocestoides larvae penetrate the gut wall, peritonitis, abdominal distension"},
     {"site":"Journal article","title":"Proliferative sparganosis due to Spirometra mansoni in a dog","url":"https://doi.org/10.1002/vms3.71206","note":"Sparganosis in a Melbourne dog with abdominal distension"},
@@ -316,17 +367,34 @@ export const sources: Record<string, Reference[]> = {
     {"site":"American Kennel Club","title":"Foods dogs can and can’t eat","url":"https://www.akc.org/expert-advice/nutrition/human-foods-dogs-can-and-cant-eat/","note":"Safe and unsafe human foods"},
     {"site":"PubMed","title":"Acute kidney injury in dogs following ingestion of cream of tartar and tamarinds","url":"https://pubmed.ncbi.nlm.nih.gov/35869755/","note":"Tamarind and cream of tartar"},
   ],
+  "dog-tumor": [
+    {"site":"Merck Veterinary Manual","title":"Overview of tumors of the skin and soft tissues in animals","url":"https://www.merckvetmanual.com/integumentary-system/tumors-of-the-skin-and-soft-tissues/overview-of-tumors-of-the-skin-and-soft-tissues-in-animals","note":"Skin tumor groups"},
+    {"site":"Merck Veterinary Manual","title":"Connective tissue tumors in animals","url":"https://www.merckvetmanual.com/integumentary-system/tumors-of-the-skin-and-soft-tissues/connective-tissue-tumors-in-animals","note":"Soft tissue sarcomas, nerve sheath tumors, lipoma, hemangiosarcoma"},
+    {"site":"Merck Veterinary Manual","title":"Lymphocytic histiocytic and related cutaneous tumors in animals","url":"https://www.merckvetmanual.com/integumentary-system/tumors-of-the-skin-and-soft-tissues/lymphocytic-histiocytic-and-related-cutaneous-tumors-in-animals","note":"Histiocytoma, plasmacytoma, skin lymphoma"},
+    {"site":"Merck Veterinary Manual","title":"Bone tumors in dogs and cats","url":"https://www.merckvetmanual.com/musculoskeletal-system/osteopathies-in-small-animals/bone-tumors-in-dogs-and-cats","note":"Osteosarcoma and other bone tumors"},
+    {"site":"Merck Veterinary Manual","title":"Gastrin secreting islet cell tumors in dogs and cats","url":"https://www.merckvetmanual.com/endocrine-system/the-pancreas/gastrin-secreting-islet-cell-tumors-in-dogs-and-cats"},
+  ],
   "dog-vomiting-cause": [
-    {"site":"dvm360","title":"Vomiting in dogs and cats: case series","url":"https://dvm360.com/view/vomiting-dogs-and-cats-case-series-proceedings","note":"Diet, parasites including Physaloptera, drugs, metabolic, Addison's, motility, hypertrophic gastropathy"},
-    {"site":"University of Minnesota","title":"Vomiting and reflux","url":"https://open.lib.umn.edu/vetphysioapplied/chapter/vomiting/","note":"Obstruction, parvo, distemper, lepto, pyometra, DKA, motion sickness, ear disease, CNS disease, hyperthyroidism"},
-    {"site":"Merck Veterinary Manual","title":"Vomiting in dogs","url":"https://www.merckvetmanual.com/dog-owners/digestive-disorders-of-dogs/vomiting-in-dogs"},
-    {"site":"VCA Animal Hospitals","title":"Vomiting in dogs","url":"https://vcahospitals.com/know-your-pet/vomiting-in-dogs"},
+    {"site":"dvm360","title":"Vomiting dogs and cats case series","url":"https://www.dvm360.com/view/vomiting-dogs-and-cats-case-series-proceedings","note":"Diet, parasites, drugs, metabolic disease, motility and stomach causes"},
+    {"site":"University of Minnesota","title":"Vomiting and reflux","url":"https://open.lib.umn.edu/vetphysioapplied/chapter/vomiting/","note":"Obstruction, infections, pyometra, motion sickness, ear and brain causes"},
+    {"site":"Merck Veterinary Manual","title":"Vomiting in dogs","url":"https://www.merckvetmanual.com/dog-owners/digestive-disorders-of-dogs/vomiting-in-dogs","note":"Causes of vomiting and how regurgitation differs"},
+    {"site":"VCA Animal Hospitals","title":"Vomiting in dogs","url":"https://vcahospitals.com/know-your-pet/vomiting-in-dogs","note":"Common causes in dogs"},
+    {"site":"Merck Veterinary Manual","title":"Islet cell tumors in dogs and cats","url":"https://www.merckvetmanual.com/endocrine-system/the-pancreas/islet-cell-tumors-in-dogs-and-cats","note":"Gastrinoma"},
+    {"site":"PubMed","title":"Gastrinoma (Zollinger-Ellison Syndrome) in the Dog and cat","url":"https://pubmed.ncbi.nlm.nih.gov/17423047/","note":"Gastrinoma review"},
+    {"site":"PubMed","title":"Gastrinoma and Zollinger-Ellison syndrome in canids: a literature review and a case in a Mexican gray wolf","url":"https://pubmed.ncbi.nlm.nih.gov/29860931/","note":"Gastrinoma in dogs"},
   ],
   "downer-cow-cause": [
     {"site":"Merck Veterinary Manual","title":"Bovine secondary recumbency","url":"https://www.merckvetmanual.com/musculoskeletal-system/bovine-secondary-recumbency/bovine-secondary-recumbency"},
   ],
   "drug-class": [
     {"site":"Wikipedia","title":"Drug class","url":"https://en.wikipedia.org/wiki/Drug_class"},
+  ],
+  "emergency-drug": [
+    {"site":"Merck Veterinary Manual","title":"Cardiopulmonary resuscitation of small animals","url":"https://www.merckvetmanual.com/emergency-medicine-and-critical-care/specific-diagnostics-and-therapy/cardiopulmonary-resuscitation-of-small-animals","note":"Arrest drugs, reversal agents, pressors and post-arrest drugs"},
+    {"site":"Merck Veterinary Manual","title":"Drugs and defibrillation used in cardiopulmonary resuscitation","url":"https://www.merckvetmanual.com/multimedia/table/drugs-and-defibrillation-used-in-cardiopulmonary-resuscitation","note":"Table of CPR drugs and what each is for"},
+    {"site":"Merck Veterinary Manual","title":"The fluid resuscitation plan in animals","url":"https://www.merckvetmanual.com/emergency-medicine-and-critical-care/fluid-therapy/the-fluid-resuscitation-plan-in-animals","note":"Crystalloids, hypertonic saline, colloids and blood products"},
+    {"site":"Merck Veterinary Manual","title":"Analgesics toxicity","url":"https://www.merckvetmanual.com/toxicology/toxicities-from-human-drugs/analgesics-toxicity","note":"Acetylcysteine, vitamin C, methylene blue, cholestyramine and lipid emulsion for painkiller poisoning"},
+    {"site":"Merck Veterinary Manual","title":"Nitrate and nitrite poisoning in animals","url":"https://www.merckvetmanual.com/toxicology/nitrate-and-nitrite-poisoning/nitrate-and-nitrite-poisoning-in-animals","note":"Methylene blue for nitrate poisoning"},
   ],
   "endocrine-disease": [
     {"site":"Merck Veterinary Manual","title":"Endocrine system","url":"https://www.merckvetmanual.com/endocrine-system"},
@@ -382,11 +450,18 @@ export const sources: Record<string, Reference[]> = {
   "foal-disease": [
     {"site":"Wikipedia","title":"Lavender foal syndrome","url":"https://en.wikipedia.org/wiki/Lavender_foal_syndrome","note":"Quagga fact"},
   ],
+  "fracture-type": [
+    {"site":"Wikipedia","title":"Bone fracture","url":"https://en.wikipedia.org/wiki/Bone_fracture","note":"Fracture types and names"},
+    {"site":"Wikipedia","title":"Clay shoveler fracture","url":"https://en.wikipedia.org/wiki/Clay-shoveler_fracture"},
+  ],
   "gastrointestinal-drug": [
+    {"site":"dailymed.nlm.nih.gov","title":"Canalevia-CA1 (crofelemer) label","url":"https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=canalevia","note":"Canalevia-CA1 label for chemotherapy-induced diarrhea in dogs"},
     {"site":"Wikipedia","title":"Crofelemer","url":"https://en.wikipedia.org/wiki/Crofelemer","note":"Origin in Croton lechleri latex (\"dragon's blood\")"},
     {"site":"Journal article","title":"Effects of crofelemer on neratinib-induced diarrhea in female dogs","url":"https://doi.org/10.1371/journal.pone.0282769","note":"Crofelemer studied in dogs with drug-induced diarrhea"},
   ],
   "guinea-pig-disease": [
+    {"site":"omia.org","title":"Polydactyly in guinea pigs","url":"https://omia.org/OMIA000810/10141/","note":"Inherited extra toes in guinea pigs"},
+    {"site":"jstage.jst.go.jp","title":"Article","url":"https://www.jstage.jst.go.jp/article/tox/23/2/23_2_107/_article","note":"Cardiac rhabdomyoma in a guinea pig"},
     {"site":"University of Missouri","title":"Guinea pigs","url":"https://cvm.missouri.edu/diseases-of-research-animals-dora/guinea-pigs"},
     {"site":"PubMed Central","title":"Guinea Pigs (Clinical Veterinary Advisor)","url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC7171464/"},
   ],
@@ -398,12 +473,17 @@ export const sources: Record<string, Reference[]> = {
     {"site":"Wikipedia","title":"Kooikerhondje","url":"https://en.wikipedia.org/wiki/Kooikerhondje","note":"Breed lists, Kooikerhondje history"},
   ],
   "herding-dog-breed": [
+    {"site":"fci.be","title":"1 Sheepdogs and Cattledogs except Swiss Cattledogs","url":"https://www.fci.be/en/nomenclature/1-Sheepdogs-and-Cattledogs-except-Swiss-Cattledogs.html","note":"FCI Group 1, including Schipperke, Saarloos and Czechoslovakian wolfdogs"},
+    {"site":"Wikipedia","title":"Kerry Blue Terrier","url":"https://en.wikipedia.org/wiki/Kerry_Blue_Terrier","note":"Used for herding cattle and sheep"},
+    {"site":"Wikipedia","title":"Soft coated Wheaten Terrier","url":"https://en.wikipedia.org/wiki/Soft-coated_Wheaten_Terrier","note":"Herding background and herding trials"},
+    {"site":"Wikipedia","title":"Aidi","url":"https://en.wikipedia.org/wiki/Aidi","note":"Protects herds"},
     {"site":"Wikipedia","title":"Huntaway","url":"https://en.wikipedia.org/wiki/Huntaway","note":"Works sheep with a deep, repeating bark"},
   ],
   "hernia-displaced-organ": [
     {"site":"Merck Veterinary Manual","title":"Hernias in animals","url":"https://www.merckvetmanual.com/digestive-system/congenital-and-inherited-anomalies-of-the-digestive-system/hernias-in-animals"},
   ],
   "hoofed-nonruminant": [
+    {"site":"Wikipedia","title":"Kunga (equid)","url":"https://en.wikipedia.org/wiki/Kunga_(equid)","note":"The kunga as a donkey and Syrian wild ass hybrid"},
     {"site":"Wikipedia","title":"Odd-toed ungulate","url":"https://en.wikipedia.org/wiki/Odd-toed_ungulate"},
     {"site":"Wikipedia","title":"Suidae","url":"https://en.wikipedia.org/wiki/Suidae"},
     {"site":"Wikipedia","title":"Peccary","url":"https://en.wikipedia.org/wiki/Peccary"},
@@ -417,9 +497,11 @@ export const sources: Record<string, Reference[]> = {
   ],
   "horse-breed": [
     {"site":"Wikipedia","title":"List of horse breeds","url":"https://en.wikipedia.org/wiki/List_of_horse_breeds"},
-    {"site":"Wikipedia","title":"Marwari horse","url":"https://en.wikipedia.org/wiki/Marwari_horse"},
+    {"site":"Wikipedia","title":"Marwari horse","url":"https://en.wikipedia.org/wiki/Marwari_horse","note":"Marwari ears and history"},
+    {"site":"PubMed","title":"Whole genome sequence and analysis of the Marwari horse breed and its genetic origin","url":"https://pubmed.ncbi.nlm.nih.gov/25521865/","note":"Marwari horse study"},
   ],
   "horse-coat-color": [
+    {"site":"omia.org","title":"Coat colour, cream dilution in horses","url":"https://omia.org/OMIA001344/9796/","note":"Sunshine dilution, a variant of the cream gene"},
     {"site":"Wikipedia","title":"Equine coat color","url":"https://en.wikipedia.org/wiki/Equine_coat_color"},
     {"site":"Wikipedia","title":"Equine coat color genetics","url":"https://en.wikipedia.org/wiki/Equine_coat_color_genetics"},
     {"site":"Wikipedia","title":"Horse markings","url":"https://en.wikipedia.org/wiki/Horse_markings"},
@@ -457,7 +539,21 @@ export const sources: Record<string, Reference[]> = {
     {"site":"University of Minnesota","title":"Foot anatomy","url":"https://open.lib.umn.edu/largeanimalsurgery/chapter/foot-anatomy/"},
     {"site":"NC State University","title":"The ungulate foot, based on the equine model","url":"https://ncstate.pressbooks.pub/unit2musculoskeletal/?p=927"},
   ],
+  "horse-infectious-disease": [
+    {"site":"woah.org","title":"Dourine","url":"https://www.woah.org/en/disease/dourine/","note":"Trypanosoma equiperdum spreads directly between horses at mating"},
+    {"site":"Merck Veterinary Manual","title":"Strangles in horses","url":"https://www.merckvetmanual.com/respiratory-system/respiratory-diseases-of-horses/strangles-in-horses"},
+    {"site":"Merck Veterinary Manual","title":"Equine infectious anemia","url":"https://www.merckvetmanual.com/generalized-conditions/equine-infectious-anemia/equine-infectious-anemia"},
+    {"site":"Merck Veterinary Manual","title":"Overview of intestinal diseases in horses and foals","url":"https://www.merckvetmanual.com/digestive-system/intestinal-diseases-in-horses-and-foals/overview-of-intestinal-diseases-in-horses-and-foals","note":"Salmonella, Potomac horse fever, clostridia, Aeromonas, coronavirus, small strongyles"},
+    {"site":"Merck Veterinary Manual","title":"Vaccination program for horses","url":"https://www.merckvetmanual.com/management-and-nutrition/preventative-health-care-and-husbandry-of-horses/vaccination-program-for-horses","note":"Diseases horses are vaccinated against"},
+  ],
+  "horse-lameness-cause": [
+    {"site":"Merck Veterinary Manual","title":"Disorders of the foot in horses","url":"https://www.merckvetmanual.com/musculoskeletal-system/disorders-of-the-foot-in-horses","note":"Foot causes such as abscess, bruising, laminitis, navicular disease, canker, quittor, sidebone, thrush and white line disease"},
+    {"site":"Merck Veterinary Manual","title":"Tendon and ligament disorders in horses","url":"https://www.merckvetmanual.com/musculoskeletal-system/tendon-and-ligament-disorders-in-horses","note":"Tendinitis, suspensory and check ligament injury, curb, tenosynovitis and stringhalt"},
+    {"site":"Merck Veterinary Manual","title":"Laminitis in horses","url":"https://www.merckvetmanual.com/musculoskeletal-system/disorders-of-the-foot-in-horses/laminitis-in-horses"},
+    {"site":"Merck Veterinary Manual","title":"Overview of lameness in horses","url":"https://www.merckvetmanual.com/musculoskeletal-system/lameness-in-horses-overview-and-examination/overview-of-lameness-in-horses"},
+  ],
   "horse-neurologic-disease": [
+    {"site":"thehorse.com","title":"Infection in horses","url":"https://thehorse.com/14162/infection-in-horses/","note":"Brain signs from Trypanosoma evansi in horses"},
     {"site":"Merck Veterinary Manual","title":"Nervous system","url":"https://www.merckvetmanual.com/nervous-system"},
     {"site":"Wikipedia","title":"Centaurea solstitialis","url":"https://en.wikipedia.org/wiki/Centaurea_solstitialis","note":"Chewing disease"},
   ],
@@ -467,6 +563,9 @@ export const sources: Record<string, Reference[]> = {
     {"site":"Horse Side Vet Guide","title":"Cannon dermatitis or keratosis","url":"https://horsesidevetguide.com/drv/Diagnosis/815/cannon-dermatitis-or-keratosis/","note":"Quagga fact"},
   ],
   "horse-toxic-plant": [
+    {"site":"ohioline.osu.edu","title":"Plants poisonous or injurious to horses","url":"https://ohioline.osu.edu/factsheet/1028","note":"List that includes stinging nettle"},
+    {"site":"horsedvm.com","title":"Poppies","url":"https://horsedvm.com/poisonous/poppies","note":"Poppies as a horse poison"},
+    {"site":"fieldreport.caes.uga.edu","title":"Toxic weeds and trees in horse pastures","url":"https://fieldreport.caes.uga.edu/publications/B1571/","note":"Lantana, rhododendron, golden chain tree and Kentucky coffee tree in horse pastures"},
     {"site":"ASPCA","title":"Toxic and non-toxic plant list: horses","url":"https://www.aspca.org/pet-care/animal-poison-control/horse-plant-list","note":"Most ornamentals, herbs and houseplants"},
     {"site":"Merck Veterinary Manual","title":"Poisonous range plants of temperate North America","url":"https://www.merckvetmanual.com/multimedia/table/poisonous-range-plants-of-temperate-north-america","note":"North American range plants with horses or \"all\" as affected species"},
     {"site":"Merck Veterinary Manual","title":"Important poisonous vascular plants of Australia","url":"https://www.merckvetmanual.com/multimedia/table/important-poisonous-vascular-plants-of-australia","note":"Australian plants and tropical grasses"},
@@ -478,6 +577,11 @@ export const sources: Record<string, Reference[]> = {
     {"site":"Wikipedia","title":"Equine atypical myopathy","url":"https://en.wikipedia.org/wiki/Equine_atypical_myopathy","note":"Quagga fact"},
   ],
   "hound-breed": [
+    {"site":"American Kennel Club","title":"Foundation Stock Service breeds by group","url":"https://www.akc.org/breeder-programs/foundation-stock-service-program/fss-breeds-broken-group/","note":"Carolina Dog, Norrbottenspets, Kishu Ken, Shikoku, Taiwan Dog and Mountain Cur in the hound group"},
+    {"site":"royalkennelclub.com","title":"Finnish spitz","url":"https://www.royalkennelclub.com/search/breeds-a-to-z/breeds/hound/finnish-spitz/","note":"Finnish Spitz in the UK hound group"},
+    {"site":"ukcdogs.com","title":"Treeing cur","url":"https://ukcdogs.com/treeing-cur","note":"Treeing Cur in the UKC scenthound group"},
+    {"site":"ukcdogs.com","title":"Mountain feist","url":"https://ukcdogs.com/mountain-feist","note":"Feists sit in the UKC terrier group"},
+    {"site":"Wikipedia","title":"Dalmatian dog","url":"https://en.wikipedia.org/wiki/Dalmatian_dog","note":"Dalmatian in FCI group 6"},
     {"site":"Wikipedia","title":"Hound","url":"https://en.wikipedia.org/wiki/Hound"},
     {"site":"Wikipedia","title":"Scent hound","url":"https://en.wikipedia.org/wiki/Scent_hound"},
     {"site":"Wikipedia","title":"Sighthound","url":"https://en.wikipedia.org/wiki/Sighthound"},
@@ -503,11 +607,13 @@ export const sources: Record<string, Reference[]> = {
     {"site":"ASPCA","title":"Minoxidil and pets: what you need to know","url":"https://www.aspca.org/news/minoxidil-and-pets-what-you-need-know","note":"Quagga fact"},
   ],
   "immune-mediated-disease": [
+    {"site":"Wikipedia","title":"Alabama rot","url":"https://en.wikipedia.org/wiki/Alabama_rot","note":"Cause of Alabama rot is unknown"},
     {"site":"Merck Veterinary Manual","title":"Immune system","url":"https://www.merckvetmanual.com/immune-system"},
     {"site":"Merck Veterinary Manual","title":"Masticatory myositis in dogs and cats","url":"https://www.merckvetmanual.com/musculoskeletal-system/myopathies-in-dogs-and-cats/masticatory-myositis-in-dogs-and-cats","note":"Quagga fact"},
     {"site":"Wikipedia","title":"Akita (dog)","url":"https://en.wikipedia.org/wiki/Akita_(dog)","note":"Uveodermatologic syndrome in Akitas"},
   ],
   "insect-borne-animal-disease": [
+    {"site":"dec.alaska.gov","title":"Rabbit hemorrhagic disease cfsph","url":"https://dec.alaska.gov/media/20444/rabbit-hemorrhagic-disease-cfsph.pdf","note":"Flies as mechanical carriers of rabbit hemorrhagic disease"},
     {"site":"Merck Veterinary Manual","title":"Elaeophorosis in animals","url":"https://www.merckvetmanual.com/integumentary-system/helminths-of-the-skin/elaeophorosis-in-animals"},
     {"site":"Wikipedia","title":"Elaeophora schneideri","url":"https://en.wikipedia.org/wiki/Elaeophora_schneideri","note":"Quagga fact"},
     {"site":"Merck Veterinary Manual","title":"Bluetongue in ruminants","url":"https://www.merckvetmanual.com/generalized-conditions/bluetongue/bluetongue-in-ruminants","note":"Midge transmission"},
@@ -516,12 +622,22 @@ export const sources: Record<string, Reference[]> = {
     {"site":"Wikipedia","title":"Mosquito-borne disease","url":"https://en.wikipedia.org/wiki/Mosquito-borne_disease"},
   ],
   "lab-stain-or-medium": [
+    {"site":"mycology.adelaide.edu.au","title":"Bird seed agar","url":"https://mycology.adelaide.edu.au/laboratory-methods/bird-seed-agar","note":"Birdseed agar is made with ground niger seed"},
+    {"site":"mycology.adelaide.edu.au","title":"Cryptococcus","url":"https://mycology.adelaide.edu.au/fungal-descriptions-and-antifungal-susceptibility/yeast-like-fungi/cryptococcus","note":"Cryptococcus colonies turn dark brown on it"},
     {"site":"Wikipedia","title":"Staining","url":"https://en.wikipedia.org/wiki/Staining"},
     {"site":"Wikipedia","title":"Growth medium","url":"https://en.wikipedia.org/wiki/Growth_medium"},
   ],
   "marine-mammal": [
     {"site":"Wikipedia","title":"List of marine mammal species","url":"https://en.wikipedia.org/wiki/List_of_marine_mammal_species"},
     {"site":"Wikipedia","title":"Spade-toothed whale","url":"https://en.wikipedia.org/wiki/Spade-toothed_whale"},
+    {"site":"Wikipedia","title":"Rice's whale","url":"https://en.wikipedia.org/wiki/Rice%27s_whale"},
+    {"site":"Wikipedia","title":"Omura's whale","url":"https://en.wikipedia.org/wiki/Omura%27s_whale"},
+    {"site":"Wikipedia","title":"Clymene dolphin","url":"https://en.wikipedia.org/wiki/Clymene_dolphin","note":"Hybrid origin of the Clymene dolphin"},
+  ],
+  "marsupial": [
+    {"site":"Wikipedia","title":"Monito del monte","url":"https://en.wikipedia.org/wiki/Monito_del_monte"},
+    {"site":"Wikipedia","title":"List of dasyuromorphs","url":"https://en.wikipedia.org/wiki/List_of_dasyuromorphs","note":"Quolls, dunnarts and relatives"},
+    {"site":"Wikipedia","title":"List of macropodiforms","url":"https://en.wikipedia.org/wiki/List_of_macropodiforms","note":"Kangaroos, wallabies, bettongs and potoroos"},
   ],
   "mustelid-species": [
     {"site":"Wikipedia","title":"Mustelidae","url":"https://en.wikipedia.org/wiki/Mustelidae"},
@@ -544,16 +660,26 @@ export const sources: Record<string, Reference[]> = {
     {"site":"Wikipedia","title":"Ophidascaris robertsi","url":"https://en.wikipedia.org/wiki/Ophidascaris_robertsi","note":"Human brain case in Australia"},
   ],
   "neurologic-exam-test": [
+    {"site":"Merck Veterinary Manual","title":"The neurologic examination of animals","url":"https://www.merckvetmanual.com/nervous-system/the-neurologic-examination/the-neurologic-examination-of-animals","note":"Dropping cotton balls to test visual following"},
     {"site":"Merck Veterinary Manual","title":"The neurologic examination of animals","url":"https://www.merckvetmanual.com/nervous-system/nervous-system-introduction/physical-and-neurologic-examinations"},
     {"site":"Wikipedia","title":"Neurological examination","url":"https://en.wikipedia.org/wiki/Neurological_examination"},
   ],
   "orthopedic-implant-stabilization": [
+    {"site":"PubMed Central","title":"In-vitro comparison of 3 knotting techniques for lateral fabellotibial suture stabilization","url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC3595936/","note":"Testing of nylon leader line for lateral suture repair in dogs"},
     {"site":"Wikipedia","title":"Internal fixation","url":"https://en.wikipedia.org/wiki/Internal_fixation","note":"Implant types"},
     {"site":"dvm360","title":"Upping your lateral suture game","url":"https://www.dvm360.com/view/upping-your-lateral-suture-game","note":"Nylon leader line"},
   ],
   "parrot-species": [
     {"site":"Wikipedia","title":"List of parrots","url":"https://en.wikipedia.org/wiki/List_of_parrots"},
     {"site":"Wikipedia","title":"Kea","url":"https://en.wikipedia.org/wiki/Kea","note":"Quagga fact"},
+  ],
+  "patient-tube-device": [
+    {"site":"acvs.org","title":"Patent ductus arteriosus","url":"https://www.acvs.org/small-animal/patent-ductus-arteriosus/","note":"Amplatz canine duct occluder, nitinol mesh, placed through the femoral artery, and coils"},
+    {"site":"dvm360","title":"Ins and outs feeding tubes","url":"https://dvm360.com/view/ins-and-outs-feeding-tubes-proceedings","note":"Nasoesophageal, nasogastric, esophagostomy, gastrostomy and jejunostomy tubes"},
+    {"site":"dvm360","title":"Your feeding tube options","url":"https://dvm360.com/view/your-feeding-tube-options","note":"Feeding tube types, sizes and materials"},
+    {"site":"acvs.org","title":"Tracheal collapse","url":"https://www.acvs.org/small-animal/tracheal-collapse/","note":"Tracheal stents and their complications"},
+    {"site":"acvs.org","title":"Urinary obstruction","url":"https://www.acvs.org/small-animal/urinary-obstruction/","note":"Urethral catheters"},
+    {"site":"Wikipedia","title":"Chest tube","url":"https://en.wikipedia.org/wiki/Chest_tube","note":"Chest tubes and drains"},
   ],
   "pet-bird-disease": [
     {"site":"Merck Veterinary Manual","title":"Bacterial diseases of pet birds","url":"https://www.merckvetmanual.com/exotic-and-laboratory-animals/pet-birds/bacterial-diseases-of-pet-birds"},
@@ -570,6 +696,10 @@ export const sources: Record<string, Reference[]> = {
     {"site":"Furry Critter Network","title":"Conure bleeding syndrome","url":"https://www.furrycritter.com/pages/health/birds/conure_bleeding_syndrome.htm","note":"Quagga fact"},
   ],
   "pet-rabbit-disease": [
+    {"site":"livescience.com","title":"Are jackalopes real","url":"https://www.livescience.com/are-jackalopes-real","note":"Shope papillomavirus and horned rabbits, 1933"},
+    {"site":"Merck Veterinary Manual","title":"Viral diseases of rabbits","url":"https://www.merckvetmanual.com/exotic-and-laboratory-animals/rabbits/viral-diseases-of-rabbits","note":"Myxomatosis, Shope fibroma, rabbitpox, papillomatosis, rotavirus, rabbit hemorrhagic disease"},
+    {"site":"Merck Veterinary Manual","title":"Noninfectious diseases of rabbits","url":"https://www.merckvetmanual.com/exotic-and-laboratory-animals/rabbits/noninfectious-diseases-of-rabbits"},
+    {"site":"em-consulte.com","title":"Thyroid disease in rabbits and rodents","url":"https://www.em-consulte.com/article/1700639/figures/thyroid-disease-in-rabbits-and-rodents","note":"Thyroid disease is rare in rabbits"},
     {"site":"Wikipedia","title":"Shope papilloma virus","url":"https://en.wikipedia.org/wiki/Shope_papilloma_virus"},
     {"site":"Wikipedia","title":"Jackalope","url":"https://en.wikipedia.org/wiki/Jackalope","note":"Possible source of the jackalope legend"},
   ],
@@ -582,26 +712,59 @@ export const sources: Record<string, Reference[]> = {
     {"site":"Merck Veterinary Manual","title":"Nutritional, metabolic, and endocrine diseases of reptiles","url":"https://www.merckvetmanual.com/exotic-and-laboratory-animals/reptiles/nutritional-metabolic-and-endocrine-diseases-of-reptiles"},
     {"site":"MSD Veterinary Manual","title":"Disorders and diseases of reptiles","url":"https://www.msdvetmanual.com/all-other-pets/reptiles/disorders-and-diseases-of-reptiles"},
   ],
+  "pet-reptile-not-snake": [
+    {"site":"Merck Veterinary Manual","title":"Overview of reptiles","url":"https://www.merckvetmanual.com/exotic-and-laboratory-animals/reptiles/overview-of-reptiles"},
+    {"site":"Merck Veterinary Manual","title":"Introduction to reptiles","url":"https://www.merckvetmanual.com/all-other-pets/reptiles/introduction-to-reptiles"},
+    {"site":"Wikipedia","title":"Northern caiman lizard","url":"https://en.wikipedia.org/wiki/Northern_caiman_lizard"},
+  ],
   "pet-snake": [
-    {"site":"Wikipedia","title":"Dasypeltis","url":"https://en.wikipedia.org/wiki/Dasypeltis"},
+    {"site":"Wikipedia","title":"Dasypeltis","url":"https://en.wikipedia.org/wiki/Dasypeltis","note":"Egg-eating snakes"},
   ],
   "pig-breed": [
     {"site":"Wikipedia","title":"List of pig breeds","url":"https://en.wikipedia.org/wiki/List_of_pig_breeds"},
     {"site":"Wikipedia","title":"Danish Protest Pig","url":"https://en.wikipedia.org/wiki/Danish_Protest_Pig","note":"Quagga fact"},
   ],
+  "pig-infectious-disease": [
+    {"site":"Merck Veterinary Manual","title":"Enteric bacterial diseases in pigs","url":"https://www.merckvetmanual.com/digestive-system/enteric-bacterial-diseases-in-pigs","note":"Clostridial disease, colibacillosis, salmonellosis, swine dysentery and other gut infections"},
+    {"site":"Merck Veterinary Manual","title":"African swine fever","url":"https://www.merckvetmanual.com/generalized-conditions/african-swine-fever/african-swine-fever"},
+    {"site":"Merck Veterinary Manual","title":"Porcine reproductive and respiratory syndrome","url":"https://www.merckvetmanual.com/generalized-conditions/porcine-reproductive-and-respiratory-syndrome/porcine-reproductive-and-respiratory-syndrome","note":"PRRS"},
+    {"site":"MSD Veterinary Manual","title":"Overview of respiratory diseases of pigs","url":"https://www.msdvetmanual.com/respiratory-system/respiratory-diseases-of-pigs/overview-of-respiratory-diseases-of-pigs","note":"Respiratory infections of pigs"},
+    {"site":"Merck Veterinary Manual","title":"Rinderpest","url":"https://www.merckvetmanual.com/generalized-conditions/rinderpest/rinderpest","note":"Rinderpest, including infection of some pigs"},
+    {"site":"Wikipedia","title":"Blue eye disease","url":"https://en.wikipedia.org/wiki/Blue_eye_disease","note":"Blue eye disease, its virus and the cloudy cornea"},
+  ],
   "plant-toxic-to-cats": [
-    {"site":"ASPCA","title":"Toxic and non-toxic plant list: cats","url":"https://www.aspca.org/pet-care/animal-poison-control/cats-plant-list"},
-    {"site":"Cats Protection","title":"Cats and dangerous outdoor plants","url":"https://www.cats.org.uk/media/9596/cats-and-dangerous-outdoor-plants.pdf"},
+    {"site":"ASPCA","title":"Toxic and non-toxic plant list: cats","url":"https://www.aspca.org/pet-care/animal-poison-control/cats-plant-list","note":"Toxic and nontoxic plants for cats"},
+    {"site":"Merck Veterinary Manual","title":"Houseplants and ornamentals toxic to animals","url":"https://www.merckvetmanual.com/toxicology/poisonous-plants/houseplants-and-ornamentals-toxic-to-animals","note":"Toxic houseplants and ornamentals, including spider plant"},
+    {"site":"Merck Veterinary Manual","title":"Range plants of temperate North America","url":"https://www.merckvetmanual.com/toxicology/poisonous-plants/range-plants-of-temperate-north-america","note":"Oak and death camas"},
+    {"site":"Pet Poison Helpline","title":"Babys breath","url":"https://www.petpoisonhelpline.com/poison/babys-breath/","note":"Baby's breath, rated mild, cats listed"},
+    {"site":"Pet Poison Helpline","title":"Marigold","url":"https://www.petpoisonhelpline.com/poison/marigold/","note":"Marigold, rated mild, cats listed"},
+    {"site":"Pet Poison Helpline","title":"Peruvian lily","url":"https://www.petpoisonhelpline.com/poison/peruvian-lily/","note":"Peruvian lily causes mild stomach upset, not kidney damage"},
+    {"site":"Pet Poison Helpline","title":"Sweet pea","url":"https://www.petpoisonhelpline.com/poison/sweet-pea/"},
+    {"site":"Pet Poison Helpline","title":"Poison ivy","url":"https://www.petpoisonhelpline.com/poison/poison-ivy/","note":"Poison ivy, rated mild"},
+    {"site":"Pet Poison Helpline","title":"Tea tree oil","url":"https://www.petpoisonhelpline.com/poison/tea-tree-oil/"},
+    {"site":"Pet Poison Helpline","title":"Avocado","url":"https://www.petpoisonhelpline.com/poison/avocado/","note":"Avocado is not a cat poison"},
+    {"site":"Pet Poison Helpline","title":"Grapes","url":"https://www.petpoisonhelpline.com/poison/grapes/","note":"Grapes, with dogs named and not cats"},
+    {"site":"ASPCA","title":"People foods to avoid feeding your pets","url":"https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets","note":"Foods to keep away from pets"},
+    {"site":"plants.ces.ncsu.edu","title":"Zamioculcas zamiifolia","url":"https://plants.ces.ncsu.edu/plants/zamioculcas-zamiifolia/","note":"ZZ plant"},
   ],
   "polyuria-polydipsia-cause": [
-    {"site":"Merck Veterinary Manual","title":"Diabetes insipidus in animals","url":"https://www.merckvetmanual.com/endocrine-system/the-pituitary-gland/diabetes-insipidus-in-animals"},
-    {"site":"Pet Poison Helpline","title":"Calcipotriene","url":"https://www.petpoisonhelpline.com/poison/calcipotriene/","note":"The drug's identity as a synthetic vitamin D and its toxicity to dogs"},
+    {"site":"VCA Animal Hospitals","title":"Testing for increased thirst and urination","url":"https://vcahospitals.com/know-your-pet/testing-for-increased-thirst-and-urination","note":"Common causes: kidney, hormone, liver and uterine disease, high calcium, cancer, drugs and behavior"},
+    {"site":"Merck Veterinary Manual","title":"Diabetes insipidus in animals","url":"https://www.merckvetmanual.com/endocrine-system/the-pituitary-gland/diabetes-insipidus-in-animals","note":"Diabetes insipidus and the diseases and drugs that block antidiuretic hormone"},
+    {"site":"Pet Poison Helpline","title":"Calcipotriene","url":"https://www.petpoisonhelpline.com/poison/calcipotriene/","note":"Psoriasis cream"},
+  ],
+  "poultry-infectious-disease": [
+    {"site":"Merck Veterinary Manual","title":"Poultry","url":"https://www.merckvetmanual.com/poultry","note":"Full list of poultry diseases covered by the manual"},
+    {"site":"Merck Veterinary Manual","title":"Colibacillosis in poultry","url":"https://www.merckvetmanual.com/poultry/colibacillosis/colibacillosis-in-poultry","note":"Colibacillosis, including air sacculitis, salpingitis and peritonitis"},
+    {"site":"Merck Veterinary Manual","title":"Coccidiosis in poultry","url":"https://www.merckvetmanual.com/poultry/coccidiosis-in-poultry/coccidiosis-in-poultry"},
+    {"site":"Merck Veterinary Manual","title":"Newcastle disease in poultry","url":"https://www.merckvetmanual.com/poultry/newcastle-disease-and-other-avian-paramyxovirus-infections/newcastle-disease-in-poultry"},
+    {"site":"PubMed","title":"Cochlosoma anatis in Poultry and its Industry Impact","url":"https://pubmed.ncbi.nlm.nih.gov/39400210/","note":"Cochlosoma in turkeys"},
   ],
   "primate-species": [
     {"site":"Wikipedia","title":"List of primates","url":"https://en.wikipedia.org/wiki/List_of_primates","note":"Families and genera"},
     {"site":"Wikipedia","title":"Zanzibar red colobus","url":"https://en.wikipedia.org/wiki/Zanzibar_red_colobus","note":"Charcoal"},
   ],
   "rodent-species": [
+    {"site":"livescience.com","title":"Pink fluorescent mammal springhare","url":"https://www.livescience.com/pink-fluorescent-mammal-springhare.html","note":"Springhare fur glows pink and orange under ultraviolet light"},
     {"site":"Scientific Reports","title":"Vivid biofluorescence discovered in the nocturnal springhare","url":"https://link.springer.com/10.1038/s41598-021-83588-0"},
   ],
   "ruminant": [
@@ -613,9 +776,10 @@ export const sources: Record<string, Reference[]> = {
     {"site":"Wikipedia","title":"Giraffidae","url":"https://en.wikipedia.org/wiki/Giraffidae","note":"Okapi and giraffe"},
   ],
   "ruminant-abortion-infectious-cause": [
+    {"site":"Merck Veterinary Manual","title":"Abortion in sheep","url":"https://www.merckvetmanual.com/reproductive-system/abortion-in-large-animals/abortion-in-sheep","note":"Causes in sheep"},
+    {"site":"Merck Veterinary Manual","title":"Abortion in goats","url":"https://www.merckvetmanual.com/reproductive-system/abortion-in-large-animals/abortion-in-goats","note":"Causes in goats"},
+    {"site":"wwwnc.cdc.gov","title":"Parachlamydia and related Chlamydia-like organisms and bovine abortion","url":"https://wwwnc.cdc.gov/eid/article/13/12/07-0655_article","note":"Waddlia and Parachlamydia in bovine abortion"},
     {"site":"Merck Veterinary Manual","title":"Abortion in cattle","url":"https://www.merckvetmanual.com/reproductive-system/abortion-in-large-animals/abortion-in-cattle","note":"Foothill abortion"},
-    {"site":"Merck Veterinary Manual","title":"Abortion in sheep","url":"https://www.merckvetmanual.com/reproductive-system/abortion-in-large-animals/abortion-in-sheep"},
-    {"site":"Merck Veterinary Manual","title":"Abortion in goats","url":"https://www.merckvetmanual.com/reproductive-system/abortion-in-large-animals/abortion-in-goats","note":"Border disease, Cache Valley virus, Akabane, bluetongue, Parachlamydia, caprine herpesvirus"},
   ],
   "sedation-anesthesia-drug": [
     {"site":"Merck Veterinary Manual","title":"Tranquilizers, sedatives, and analgesics for treatment of animals","url":"https://www.merckvetmanual.com/pharmacology/systemic-pharmacotherapeutics-of-the-nervous-system/tranquilizers-sedatives-and-analgesics-for-treatment-of-animals"},
@@ -629,7 +793,8 @@ export const sources: Record<string, Reference[]> = {
     {"site":"European Medicines Agency","title":"Bonqat","url":"https://www.ema.europa.eu/en/medicines/veterinary/EPAR/bonqat","note":"Bonqat is pregabalin, not gabapentin"},
   ],
   "seizure-behavior-drug": [
-    {"site":"Journal article","title":"How Melissa officinalis calms dogs: a metabolomics study","url":"https://doi.org/10.1186/s12917-025-04904-8","note":"Given to dogs for calming"},
+    {"site":"agris.fao.org","title":"In vitro digestibility of alpha-casozepine, a benzodiazepine-like peptide from bovine casein","url":"https://agris.fao.org/search/en/records/65de3dfd7c7033e84bea2b4c","note":"Alpha-casozepine is residues 91-100 of cow's milk casein, in a trypsin digest"},
+    {"site":"Journal article","title":"How Melissa officinalis calms dogs: a metabolomics study","url":"https://doi.org/10.1186/s12917-025-04904-8"},
   ],
   "seizure-cause": [
     {"site":"Merck Veterinary Manual","title":"Epilepsy in small animals","url":"https://www.merckvetmanual.com/nervous-system/epilepsy-in-small-animals/epilepsy-in-small-animals","note":"Structural and reactive causes, including hypercalcemia"},
@@ -658,10 +823,12 @@ export const sources: Record<string, Reference[]> = {
     {"site":"Merck Veterinary Manual","title":"Diagnosis of skin diseases in small animals","url":"https://www.merckvetmanual.com/integumentary-system/integumentary-system-introduction/diagnosis-of-skin-diseases-in-animals"},
     {"site":"University of Edinburgh","title":"Diagnosis in dermatology: lesions","url":"https://www.link.vet.ed.ac.uk/clive/cal/DiagDerm/Lesions/intro6.htm"},
     {"site":"Wikipedia","title":"Skin condition","url":"https://en.wikipedia.org/wiki/Skin_condition","note":"Configuration terms, welt, burrow, telangiectasia, maceration, umbilication"},
+    {"site":"dvm360","title":"Whats wrong with foot","url":"https://dvm360.com/view/whats-wrong-with-foot-proceedings","note":"Footpad cutaneous horns in cats"},
   ],
   "small-animal-anemia": [
-    {"site":"Merck Veterinary Manual","title":"Anemia","url":"https://www.merckvetmanual.com/circulatory-system/anemia"},
-    {"site":"PubMed","title":"Skunk musk causes methemoglobin and Heinz body formation in vitro","url":"https://pubmed.ncbi.nlm.nih.gov/24033800/"},
+    {"site":"Merck Veterinary Manual","title":"Anemia","url":"https://www.merckvetmanual.com/circulatory-system/anemia","note":"Causes of anemia in animals"},
+    {"site":"PubMed","title":"Skunk musk causes methemoglobin and Heinz body formation in vitro","url":"https://pubmed.ncbi.nlm.nih.gov/24033800/","note":"Skunk musk damages red cells in the laboratory"},
+    {"site":"PubMed","title":"Heinz body anemia in a dog that had been sprayed with skunk musk","url":"https://pubmed.ncbi.nlm.nih.gov/15882003/","note":"Dog with anemia after skunk spray"},
   ],
   "small-animal-dental-condition": [
     {"site":"American Veterinary Dental College","title":"AVDC nomenclature","url":"https://avdc.org/avdc-nomenclature/"},
@@ -681,6 +848,11 @@ export const sources: Record<string, Reference[]> = {
     {"site":"Merck Veterinary Manual","title":"Duchenne cardiomyopathy in dogs and cats","url":"https://www.merckvetmanual.com/circulatory-system/cardiomyopathy-in-dogs-and-cats/duchenne-cardiomyopathy-in-dogs-and-cats"},
     {"site":"Merck Veterinary Manual","title":"Heart disease: conduction abnormalities in dogs and cats","url":"https://www.merckvetmanual.com/circulatory-system/heart-disease-conduction-abnormalities-in-dogs-and-cats/heart-disease-conduction-abnormalities-in-dogs-and-cats","note":"Rhythm problems"},
   ],
+  "small-animal-jaundice": [
+    {"site":"Merck Veterinary Manual","title":"Disorders of the liver and gallbladder in dogs","url":"https://www.merckvetmanual.com/dog-owners/digestive-disorders-of-dogs/disorders-of-the-liver-and-gallbladder-in-dogs","note":"Liver and gallbladder disease, infections and liver toxins in dogs"},
+    {"site":"Merck Veterinary Manual","title":"Disorders of the liver and gallbladder in cats","url":"https://www.merckvetmanual.com/cat-owners/digestive-disorders-of-cats/disorders-of-the-liver-and-gallbladder-in-cats","note":"Hepatic lipidosis and other liver disease in cats"},
+    {"site":"Merck Veterinary Manual","title":"Egg platynosomum concinnum cat","url":"https://www.merckvetmanual.com/multimedia/image/egg-platynosomum-concinnum-cat","note":"The cat liver fluke behind lizard poisoning"},
+  ],
   "small-animal-parasite": [
     {"site":"Merck Veterinary Manual","title":"Gastrointestinal parasites of dogs","url":"https://www.merckvetmanual.com/dog-owners/digestive-disorders-of-dogs/gastrointestinal-parasites-of-dogs"},
     {"site":"Merck Veterinary Manual","title":"Gastrointestinal parasites of cats","url":"https://www.merckvetmanual.com/cat-owners/digestive-disorders-of-cats/gastrointestinal-parasites-of-cats"},
@@ -698,8 +870,14 @@ export const sources: Record<string, Reference[]> = {
     {"site":"Wikipedia","title":"Emphysematous cystitis","url":"https://en.wikipedia.org/wiki/Emphysematous_cystitis","note":"Quagga fact"},
   ],
   "small-pet-mammal": [
+    {"site":"Wikipedia","title":"Fat tailed gerbil","url":"https://en.wikipedia.org/wiki/Fat-tailed_gerbil","note":"Duprasi, only species in its genus, kept as a pet, fat stored in the tail"},
     {"site":"Wikipedia","title":"List of domesticated animals","url":"https://en.wikipedia.org/wiki/List_of_domesticated_animals","note":"Domesticated small mammals"},
     {"site":"Wikipedia","title":"Exotic pet","url":"https://en.wikipedia.org/wiki/Exotic_pet","note":"Exotic mammals kept as pets"},
+  ],
+  "small-ruminant-infectious-disease": [
+    {"site":"Wikipedia","title":"Louping ill","url":"https://en.wikipedia.org/wiki/Louping_ill"},
+    {"site":"en.wiktionary.org","title":"Louping ill","url":"https://en.wiktionary.org/wiki/louping_ill","note":"The Scots word for leap in the name"},
+    {"site":"Wikipedia","title":"Sheep","url":"https://en.wikipedia.org/wiki/Sheep","note":"Overview of sheep health and diseases"},
   ],
   "surgical-instrument": [
     {"site":"University of Saskatchewan","title":"Scalpels","url":"https://wcvm.usask.ca/vsac205/Lab1/scalpels.php"},
@@ -741,6 +919,7 @@ export const sources: Record<string, Reference[]> = {
     {"site":"Merck Veterinary Manual","title":"Tapeworms in dogs and cats","url":"https://www.merckvetmanual.com/digestive-system/gastrointestinal-parasites-of-small-animals/tapeworms-in-dogs-and-cats","note":"Dog and cat tapeworms"},
   ],
   "terrier-breed": [
+    {"site":"Wikipedia","title":"Miniature Schnauzer","url":"https://en.wikipedia.org/wiki/Miniature_Schnauzer","note":"Breed background"},
     {"site":"Wikipedia","title":"Category: Terriers","url":"https://en.wikipedia.org/wiki/Category:Terriers"},
     {"site":"Wikipedia","title":"Dandie Dinmont Terrier","url":"https://en.wikipedia.org/wiki/Dandie_Dinmont_Terrier","note":"Named after a character in Guy Mannering"},
   ],
@@ -754,14 +933,48 @@ export const sources: Record<string, Reference[]> = {
   ],
   "turtle-tortoise-species": [
     {"site":"Wikipedia","title":"Turtle","url":"https://en.wikipedia.org/wiki/Turtle"},
+    {"site":"Wikipedia","title":"List of Testudines families","url":"https://en.wikipedia.org/wiki/List_of_Testudines_families"},
+    {"site":"Wikipedia","title":"Testudinidae","url":"https://en.wikipedia.org/wiki/Testudinidae"},
+    {"site":"Wikipedia","title":"Emydidae","url":"https://en.wikipedia.org/wiki/Emydidae"},
+    {"site":"Wikipedia","title":"Geoemydidae","url":"https://en.wikipedia.org/wiki/Geoemydidae"},
+    {"site":"Wikipedia","title":"Kinosternidae","url":"https://en.wikipedia.org/wiki/Kinosternidae"},
+    {"site":"Wikipedia","title":"Chelidae","url":"https://en.wikipedia.org/wiki/Chelidae"},
+    {"site":"Wikipedia","title":"Trionychidae","url":"https://en.wikipedia.org/wiki/Trionychidae"},
+    {"site":"Wikipedia","title":"Pelomedusidae","url":"https://en.wikipedia.org/wiki/Pelomedusidae"},
+    {"site":"Wikipedia","title":"Podocnemididae","url":"https://en.wikipedia.org/wiki/Podocnemididae"},
     {"site":"Wikipedia","title":"Mary River turtle","url":"https://en.wikipedia.org/wiki/Mary_River_turtle","note":"Quagga fact"},
   ],
   "us-reportable-animal-disease": [
+    {"site":"law.cornell.edu","title":"4 Tex Admin Code SS 45 3","url":"https://www.law.cornell.edu/regulations/texas/4-Tex-Admin-Code-SS-45-3"},
+    {"site":"cdfa.ca.gov","title":"CA Reportable Disease List 2pg","url":"https://www.cdfa.ca.gov/AHFSS/Animal_Health/pdfs/CA_Reportable_Disease_List_2pg.pdf"},
+    {"site":"law.cornell.edu","title":"Ga Comp R Regs R 40 13 4 .02","url":"https://www.law.cornell.edu/regulations/georgia/Ga-Comp-R-Regs-R-40-13-4-.02","note":"Georgia list, including kennel and pet dealer diseases"},
+    {"site":"agr.georgia.gov","title":"Rads listing","url":"https://agr.georgia.gov/rads-listing","note":"Georgia list, current web version"},
+    {"site":"law.cornell.edu","title":"North Carolina reportable diseases","url":"https://www.law.cornell.edu/regulations/north-carolina/02-N-C-Admin-Code-52C-0603"},
+    {"site":"law.cornell.edu","title":"Fla Admin Code Ann R 5C 20 002","url":"https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-5C-20-002"},
+    {"site":"law.cornell.edu","title":"Ariz Admin Code SS R3 2 402","url":"https://www.law.cornell.edu/regulations/arizona/Ariz-Admin-Code-SS-R3-2-402","note":"Arizona list, including Marek's disease"},
+    {"site":"ag.utah.gov","title":"Utah reportable disease list, December 2024","url":"https://ag.utah.gov/wp-content/uploads/December-2024-Reportable-Disease-List.pdf","note":"Utah list, including EPM, botulism and fish diseases"},
+    {"site":"secure.in.gov","title":"Reportable Disease list","url":"https://secure.in.gov/boah/files/Reportable-Disease-list.pdf","note":"Indiana list, including erysipelas and egg drop syndrome"},
+    {"site":"agriculture.ny.gov","title":"Reportable disease list","url":"https://agriculture.ny.gov/system/files/documents/2025/08/reportable_disease_list.pdf","note":"New York list, including fowl cholera, atrophic rhinitis and Teschen disease"},
+    {"site":"docs.legis.wisconsin.gov","title":"Wisconsin: diseases reported within one day","url":"https://docs.legis.wisconsin.gov/code/admin_code/atcp/010/10_a.pdf"},
+    {"site":"mbah.ms.gov","title":"Reportable diseases","url":"https://www.mbah.ms.gov/reportable-diseases/"},
+    {"site":"agi.alabama.gov","title":"Alabama priority reportable diseases","url":"https://agi.alabama.gov/animalindustries/?p=2073"},
     {"site":"USDA APHIS","title":"National list of reportable animal diseases","url":"https://www.aphis.usda.gov/sites/default/files/nlrad-nahrs-disease-list.pdf","note":"National list, notifiable and monitored"},
     {"site":"USDA APHIS","title":"Reportable diseases","url":"https://www.aphis.usda.gov/livestock-poultry-disease/surveillance/reportable-diseases"},
     {"site":"Washington State Legislature","title":"WAC 16-70-020, reportable animal diseases","url":"https://app.leg.wa.gov/wac/default.aspx?cite=16-70-020"},
     {"site":"Oregon Department of Agriculture","title":"Veterinary disease reporting","url":"https://www.oregon.gov/oda/animal-health-feeds-livestock-id/vet-resources/veterinary-disease-reporting"},
     {"site":"Wikipedia","title":"Rinderpest","url":"https://en.wikipedia.org/wiki/Rinderpest","note":"Quagga fact"},
+  ],
+  "vaccine-preventable-animal-disease": [
+    {"site":"fieldreport.caes.uga.edu","title":"Honey bee vaccine","url":"https://fieldreport.caes.uga.edu/features/honey-bee-vaccine/","note":"Honeybee vaccine and its USDA conditional license"},
+    {"site":"Wikipedia","title":"American foulbrood","url":"https://en.wikipedia.org/wiki/American_foulbrood","note":"Approved January 2023, fed to worker bees that feed the queen"},
+    {"site":"Merck Veterinary Manual","title":"Vaccination program for horses","url":"https://www.merckvetmanual.com/management-and-nutrition/preventative-health-care-and-husbandry-of-horses/vaccination-program-for-horses","note":"Horse vaccines"},
+    {"site":"Merck Veterinary Manual","title":"Vaccination programs for beef cattle","url":"https://www.merckvetmanual.com/management-and-nutrition/preventative-health-care-and-husbandry-of-beef-cattle/vaccination-programs-for-beef-cattle","note":"Cattle vaccines"},
+    {"site":"houstonzoo.org","title":"Houston zoo elephant receives first ever mrna eehv vaccine","url":"https://www.houstonzoo.org/blog/houston-zoo-elephant-receives-first-ever-mrna-eehv-vaccine","note":"Elephant herpesvirus"},
+    {"site":"unisc.edu.au","title":"Update on research into chlamydia in koalas","url":"https://www.unisc.edu.au/about/unisc-news/news-archive/2026/may/update-on-research-into-chlamydia-in-koalas","note":"Koala chlamydia"},
+    {"site":"European Medicines Agency","title":"First vaccine against epizootic haemorrhagic disease recommended approval","url":"https://www.ema.europa.eu/en/news/first-vaccine-against-epizootic-haemorrhagic-disease-recommended-approval","note":"Epizootic hemorrhagic disease of cattle"},
+    {"site":"agris.fao.org","title":"A randomised vaccine field trial in Kenya: protection against malignant catarrhal fever in cattle","url":"https://agris.fao.org/search/en/records/65df7fc190674e46e653b672"},
+    {"site":"oaklandzoo.org","title":"Animal vaccines","url":"https://oaklandzoo.org/news/animal-vaccines","note":"COVID-19 vaccine for zoo animals"},
+    {"site":"European Medicines Agency","title":"Bovilis cryptium","url":"https://www.ema.europa.eu/en/medicines/veterinary/EPAR/bovilis-cryptium","note":"Cryptosporidiosis vaccine for cattle"},
   ],
   "venomous-animal": [
     {"site":"Wikipedia","title":"List of venomous animals","url":"https://en.wikipedia.org/wiki/List_of_venomous_animals"},
@@ -776,6 +989,12 @@ export const sources: Record<string, Reference[]> = {
   "veterinary-specialty": [
     {"site":"West Virginia Board of Veterinary Medicine","title":"AVMA List of Specialties","url":"https://wvbvm.gov/Portals/WVBVM/docs/Forms/AVMA%20List%20of%20Specialties.pdf","note":"Full US list, and fish provisional recognition in March 2023"},
     {"site":"Wikipedia","title":"Veterinary specialties","url":"https://en.wikipedia.org/wiki/Veterinary_specialties","note":"European colleges"},
+  ],
+  "veterinary-surgical-procedure": [
+    {"site":"acvs.org","title":"Small animal","url":"https://www.acvs.org/small-animal/"},
+    {"site":"acvs.org","title":"Large animal","url":"https://www.acvs.org/large-animal/"},
+    {"site":"vetmedbiosci.colostate.edu","title":"Procedures","url":"https://vetmedbiosci.colostate.edu/vth/services/surgery/procedures/","note":"Hospital list of soft tissue procedures"},
+    {"site":"en.wiktionary.org","title":"Typhlectomy","url":"https://en.wiktionary.org/wiki/typhlectomy","note":"Name of the operation"},
   ],
   "vitamin-mineral": [
     {"site":"Merck Veterinary Manual","title":"Nutritional requirements of small animals","url":"https://www.merckvetmanual.com/management-and-nutrition/nutrition-small-animals/nutritional-requirements-of-small-animals","note":"Vitamins, macrominerals, trace minerals including fluorine and chromium"},

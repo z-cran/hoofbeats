@@ -96,5 +96,985 @@
   "text": "An instrument used in veterinary surgery",
   "quagga": "Henderson castration tool",
   "fact": "It fits a power drill and twists the spermatic cord until it seals and separates."
+ },
+ {
+  "set": 3,
+  "promptId": "dog-vomiting-cause",
+  "text": "A cause of vomiting in dogs",
+  "quagga": "Gastrinoma",
+  "fact": "This rare pancreatic tumor pours out gastrin, so the stomach makes too much acid and ulcerates."
+ },
+ {
+  "set": 3,
+  "promptId": "cat-breed",
+  "text": "A cat breed",
+  "quagga": "Lykoi",
+  "fact": "Changes in the Hairless gene give this cat its patchy roan coat and werewolf nickname."
+ },
+ {
+  "set": 3,
+  "promptId": "animal-antibiotic",
+  "text": "An antibiotic used in animals",
+  "quagga": "Thiostrepton",
+  "fact": "Few can name it, yet it is one of the four ingredients in Animax and similar ear and skin ointments, beside nystatin, neomycin and triamcinolone."
+ },
+ {
+  "set": 3,
+  "promptId": "horse-lameness-cause",
+  "text": "A cause of lameness in horses",
+  "quagga": "Sweeney",
+  "fact": "Damage to the suprascapular nerve wastes the shoulder muscles. It was once linked to ill-fitting harness collars in draft horses."
+ },
+ {
+  "set": 3,
+  "promptId": "dog-skull-bone",
+  "text": "A bone of the dog's skull",
+  "quagga": "Stapes",
+  "fact": "Shaped like a stirrup, this tiny middle ear bone passes vibrations to the inner ear's oval window."
+ },
+ {
+  "set": 3,
+  "promptId": "plant-toxic-to-cats",
+  "text": "A plant that is poisonous to cats",
+  "quagga": "Catnip",
+  "fact": "The ASPCA lists it as toxic to cats. Eating it can cause vomiting and diarrhea, and it leaves some cats sleepy and others wound up."
+ },
+ {
+  "set": 3,
+  "promptId": "marsupial",
+  "text": "A marsupial",
+  "quagga": "Monito del monte",
+  "fact": "Native to Chile and Argentina, it is more closely related to Australian marsupials than to other American ones."
+ },
+ {
+  "set": 4,
+  "promptId": "small-animal-anemia",
+  "text": "A cause of anemia in dogs or cats",
+  "quagga": "Skunk spray",
+  "fact": "Sulfur compounds in the musk can oxidize red cells. A 2005 case report described Heinz body anemia in a sprayed dog."
+ },
+ {
+  "set": 4,
+  "promptId": "horse-breed",
+  "text": "A horse breed",
+  "quagga": "Marwari",
+  "fact": "This Indian breed has ears that curve inward until the tips nearly meet, and exports have been restricted for decades."
+ },
+ {
+  "set": 4,
+  "promptId": "pig-infectious-disease",
+  "text": "An infectious disease of pigs",
+  "quagga": "Blue eye disease",
+  "fact": "Reported only in Mexico, this paramyxovirus can turn a pig's corneas cloudy blue."
+ },
+ {
+  "set": 4,
+  "promptId": "animal-pain-drug",
+  "text": "A drug used for pain in animals",
+  "quagga": "Sarapin",
+  "fact": "This pitcher plant extract is injected around nerves in horses, although controlled studies have found little effect."
+ },
+ {
+  "set": 4,
+  "promptId": "hormone-name",
+  "text": "A hormone",
+  "quagga": "Relaxin",
+  "fact": "In dogs and cats it comes mainly from the placenta, so finding it in blood indicates pregnancy rather than false pregnancy."
+ },
+ {
+  "set": 4,
+  "promptId": "dog-blindness-cause",
+  "text": "An eye condition that can blind a dog",
+  "quagga": "Uveodermatologic syndrome",
+  "fact": "The immune system attacks pigment cells, so the dog, most often an Akita, can lose its sight while its nose and lips turn pale."
+ },
+ {
+  "set": 4,
+  "promptId": "pet-snake",
+  "text": "A snake kept as a pet",
+  "quagga": "African egg-eating snake",
+  "fact": "It lives entirely on bird eggs, cracks them against bony projections on its spine, and spits out the crushed shell."
+ },
+ {
+  "set": 5,
+  "promptId": "polyuria-polydipsia-cause",
+  "text": "A cause of increased thirst and urination in dogs or cats",
+  "quagga": "Psoriasis cream",
+  "fact": "Some human psoriasis creams contain a vitamin D relative that can send a dog's calcium soaring after it chews the tube."
+ },
+ {
+  "set": 5,
+  "promptId": "poultry-infectious-disease",
+  "text": "An infectious disease of poultry",
+  "quagga": "Marble spleen disease",
+  "fact": "In pheasants, an adenovirus makes the spleen look like marble, and birds may suffocate as their lungs fill with fluid."
+ },
+ {
+  "set": 5,
+  "promptId": "dog-named-nerve",
+  "text": "A named nerve in the dog",
+  "quagga": "Nerve of the pterygoid canal",
+  "fact": "It carries the signal for tears, so damage can leave a dog with a dry eye and a dry nostril on the same side."
+ },
+ {
+  "set": 5,
+  "promptId": "cattle-breed",
+  "text": "A cattle breed",
+  "quagga": "Kuri",
+  "fact": "This African breed from Lake Chad can grow huge, bulbous horns, and it is known as a strong swimmer."
+ },
+ {
+  "set": 5,
+  "promptId": "antiparasitic-drug",
+  "text": "An antiparasitic drug",
+  "quagga": "Emodepside",
+  "fact": "This worm drug for cats is made from a substance found in a fungus that lives on camellia leaves."
+ },
+ {
+  "set": 5,
+  "promptId": "dog-skin-disease",
+  "text": "A skin disease of dogs",
+  "quagga": "Canine leproid granuloma",
+  "fact": "A bacterium related to the ones behind tuberculosis and leprosy makes firm lumps, typically on a dog's ears, that may heal on their own."
+ },
+ {
+  "set": 5,
+  "promptId": "marine-mammal",
+  "text": "A marine mammal",
+  "quagga": "Spade-toothed whale",
+  "fact": "Only seven confirmed specimens have ever been found, and the first complete one was dissected in New Zealand in 2024."
+ },
+ {
+  "set": 6,
+  "promptId": "small-animal-jaundice",
+  "text": "A cause of jaundice in dogs or cats",
+  "quagga": "Lizard poisoning",
+  "fact": "The lizard is not toxic, but in warm climates it can carry a tiny fluke that settles in a cat's bile ducts."
+ },
+ {
+  "set": 6,
+  "promptId": "fracture-type",
+  "text": "A type of fracture",
+  "quagga": "Clay shoveler's fracture",
+  "fact": "Workers who flung sticky clay with long shovels snapped the bony spur off a lower neck vertebra."
+ },
+ {
+  "set": 6,
+  "promptId": "small-ruminant-infectious-disease",
+  "text": "An infectious disease of sheep or goats",
+  "quagga": "Louping ill",
+  "fact": "This tick-borne brain virus of British sheep takes its name from an old Scots word for leaping."
+ },
+ {
+  "set": 6,
+  "promptId": "baby-animal-name",
+  "text": "A name for a baby animal",
+  "quagga": "Spat",
+  "fact": "A baby oyster gets this name once it settles and cements itself to a hard surface."
+ },
+ {
+  "set": 6,
+  "promptId": "blood-chemistry-test",
+  "text": "A test on a blood chemistry panel",
+  "quagga": "Serum indices",
+  "fact": "The analyzer measures the color and cloudiness of the sample to warn when other results may be unreliable."
+ },
+ {
+  "set": 6,
+  "promptId": "pet-reptile-not-snake",
+  "text": "A reptile kept as a pet other than a snake",
+  "quagga": "Caiman lizard",
+  "fact": "A swimming relative of the tegu, it has powerful jaws for cracking the snails that make up most of its wild diet."
+ },
+ {
+  "set": 6,
+  "promptId": "congenital-defect-dog-cat",
+  "text": "A congenital defect in dogs or cats",
+  "quagga": "Situs inversus",
+  "fact": "All the organs sit in a mirror image of the usual layout, and the discovery is often a surprise on an X-ray or scan."
+ },
+ {
+  "set": 7,
+  "promptId": "dog-hair-loss-cause",
+  "text": "A cause of hair loss in dogs",
+  "quagga": "Owner's hormone cream",
+  "fact": "Dogs that lick or rub against skin treated with hormone gel, cream or spray can lose hair and develop swollen mammary glands."
+ },
+ {
+  "set": 7,
+  "promptId": "horse-toxic-plant",
+  "text": "A plant that can poison horses",
+  "quagga": "Box elder",
+  "fact": "Its seeds contain hypoglycin A, which stops muscle from burning fat. The result is seasonal pasture myopathy, which kills most affected horses."
+ },
+ {
+  "set": 7,
+  "promptId": "blood-smear-finding",
+  "text": "An abnormality seen on a blood smear",
+  "quagga": "Sickle cells",
+  "fact": "Deer blood often sickles in the tube. In most deer it is a harmless laboratory finding, not a sign of anemia."
+ },
+ {
+  "set": 7,
+  "promptId": "dog-tumor",
+  "text": "A tumor of dogs",
+  "quagga": "Gastrinoma",
+  "fact": "This rare pancreatic tumor pours out the hormone gastrin. The extra stomach acid burns ulcers in the gut, and most have already spread by the time of surgery."
+ },
+ {
+  "set": 7,
+  "promptId": "cardiovascular-drug",
+  "text": "A heart or blood pressure drug",
+  "quagga": "Sirolimus",
+  "fact": "A transplant drug in people. In 2025 a once-weekly form became the first product with FDA approval, a conditional one, for cats with hypertrophic cardiomyopathy."
+ },
+ {
+  "set": 7,
+  "promptId": "rodent-species",
+  "text": "A rodent",
+  "quagga": "Springhare",
+  "fact": "This African rodent hops like a tiny kangaroo, and under ultraviolet light its fur glows in pink and orange patches."
+ },
+ {
+  "set": 7,
+  "promptId": "eye-part",
+  "text": "A part of the eye",
+  "quagga": "Pecten",
+  "fact": "This pleated, pigmented comb of blood vessels juts into the back of a bird's eye. The bird's retina has no blood vessels of its own."
+ },
+ {
+  "set": 8,
+  "promptId": "herding-dog-breed",
+  "text": "A herding dog breed",
+  "quagga": "Huntaway",
+  "fact": "This New Zealand sheepdog works by voice. It drives flocks across big hill country with a deep, steady bark."
+ },
+ {
+  "set": 8,
+  "promptId": "dog-cough-cause",
+  "text": "A cause of coughing in dogs",
+  "quagga": "Tracheal worm",
+  "fact": "This worm lives in small nodules right where the windpipe splits. Endoscopy shows them as bumps on the airway wall."
+ },
+ {
+  "set": 8,
+  "promptId": "horse-infectious-disease",
+  "text": "An infectious disease of horses",
+  "quagga": "Dourine",
+  "fact": "Unlike its fly-borne relatives, this trypanosome passes directly between horses during mating."
+ },
+ {
+  "set": 8,
+  "promptId": "vaccine-preventable-animal-disease",
+  "text": "A disease that animals are vaccinated against",
+  "quagga": "American foulbrood",
+  "fact": "The first honeybee vaccine won a conditional US license in 2023. It is fed to the bees that make royal jelly, and the queen passes protection to her young."
+ },
+ {
+  "set": 8,
+  "promptId": "dog-muscle",
+  "text": "A muscle of the dog",
+  "quagga": "Levator anguli oculi medialis",
+  "fact": "It lifts the inner brow into puppy-dog eyes. In a 2019 study every dog dissected had this muscle, while the wolves did not have it as a regular muscle."
+ },
+ {
+  "set": 8,
+  "promptId": "veterinary-surgical-procedure",
+  "text": "A surgical procedure done on animals",
+  "quagga": "Typhlectomy",
+  "fact": "This is removal of the cecum. The word comes from the Greek for blind, because the cecum is the blind gut."
+ },
+ {
+  "set": 8,
+  "promptId": "amphibian-species",
+  "text": "An amphibian",
+  "quagga": "Olm",
+  "fact": "This pale, blind cave salamander keeps its frilly gills for life. In experiments it has survived up to ten years without food."
+ },
+ {
+  "set": 9,
+  "promptId": "dog-swollen-abdomen-cause",
+  "text": "A cause of a swollen abdomen in dogs",
+  "quagga": "Peritoneal larval cestodiasis",
+  "fact": "Tapeworm larvae can multiply loose in a dog's belly. Studies describe them breaking through the gut wall and causing peritonitis."
+ },
+ {
+  "set": 9,
+  "promptId": "pig-breed",
+  "text": "A pig breed",
+  "quagga": "Husum Red Pied",
+  "fact": "Legend says Danes under Prussian rule could not fly their flag. So they bred a red pig with a white stripe that looked like it."
+ },
+ {
+  "set": 9,
+  "promptId": "gastrointestinal-drug",
+  "text": "A gastrointestinal drug",
+  "quagga": "Crofelemer",
+  "fact": "It is purified from the blood-red sap of a South American tree, called dragon's blood. A dog version is labeled for diarrhea caused by chemotherapy."
+ },
+ {
+  "set": 9,
+  "promptId": "dog-cat-liver-gallbladder-disease",
+  "text": "A liver or gallbladder disease of dogs or cats",
+  "quagga": "Lizard poisoning",
+  "fact": "An old nickname for liver flukes in tropical cats. They catch the worm by eating lizards or frogs."
+ },
+ {
+  "set": 9,
+  "promptId": "ruminant-abortion-infectious-cause",
+  "text": "An infectious cause of abortion in cattle, sheep or goats",
+  "quagga": "Foothill abortion",
+  "fact": "A soft tick bites cows in California, Oregon and Nevada foothills. The cow looks fine, and months later she loses the calf."
+ },
+ {
+  "set": 9,
+  "promptId": "digestive-tract-part",
+  "text": "A part of the digestive tract in any animal",
+  "quagga": "Gastric mill",
+  "fact": "Crabs and lobsters chew with teeth inside the stomach. Ghost crabs even use them to growl."
+ },
+ {
+  "set": 9,
+  "promptId": "primate-species",
+  "text": "A primate",
+  "quagga": "Zanzibar red colobus",
+  "fact": "This monkey eats charcoal along with its leafy diet. Charcoal is also what vets give to bind a swallowed poison."
+ },
+ {
+  "set": 10,
+  "promptId": "pet-rabbit-disease",
+  "text": "A disease or condition of pet rabbits",
+  "quagga": "Shope papilloma",
+  "fact": "This virus makes dark, horny growths sprout from a wild rabbit's head and face. Richard Shope discovered it in 1933 after hunters in the Midwest reported rabbits with horns."
+ },
+ {
+  "set": 10,
+  "promptId": "terrier-breed",
+  "text": "A terrier breed",
+  "quagga": "Dandie Dinmont Terrier",
+  "fact": "It is named after a fictional farmer in a Walter Scott novel. Few breeds take their name from a character in a book."
+ },
+ {
+  "set": 10,
+  "promptId": "seizure-behavior-drug",
+  "text": "A drug used for seizures or behavior in animals",
+  "quagga": "Alpha-casozepine",
+  "fact": "This calming supplement is a piece of a cow's milk protein, just ten amino acids long. The digestive enzyme trypsin cuts it loose from casein."
+ },
+ {
+  "set": 10,
+  "promptId": "dog-cat-low-platelet-cause",
+  "text": "A cause of a low platelet count in dogs or cats",
+  "quagga": "Anaplasma platys",
+  "fact": "This bacterium lives inside platelets. Early in the infection, the platelet count often falls and recovers in cycles."
+ },
+ {
+  "set": 10,
+  "promptId": "horse-external-point",
+  "text": "An external point of the horse",
+  "quagga": "Prophet's thumbprint",
+  "fact": "It is a harmless dimple in the muscle of the neck or shoulder. Legend says the Prophet Muhammad pressed his thumb there to bless his most loyal mares."
+ },
+ {
+  "set": 10,
+  "promptId": "nematode-genus",
+  "text": "A nematode genus that affects animals",
+  "quagga": "Placentonema",
+  "fact": "This worm lives in the placenta of sperm whales. It can reach about 28 feet long."
+ },
+ {
+  "set": 10,
+  "promptId": "equine-eye-disease",
+  "text": "A disease of the equine eye",
+  "quagga": "Multiple congenital ocular anomalies",
+  "fact": "The same gene change that gives horses a silver coat also causes these eye defects. Rocky Mountain Horses are known for it."
+ },
+ {
+  "set": 11,
+  "promptId": "household-toxin",
+  "text": "A household item toxic to pets",
+  "quagga": "Paintballs",
+  "fact": "Their fillers pull water into the gut and can send blood sodium dangerously high. They can also cause a false positive on an antifreeze test."
+ },
+ {
+  "set": 11,
+  "promptId": "cattle-noninfectious",
+  "text": "A noninfectious disease of cattle",
+  "quagga": "Bovine bonkers",
+  "fact": "Cattle fed good-quality hay treated with ammonia can suddenly stampede, twitch and seize. Bovine bonkers is the name vets really use."
+ },
+ {
+  "set": 11,
+  "promptId": "chicken-breed",
+  "text": "A chicken breed",
+  "quagga": "Dong Tao",
+  "fact": "This rare Vietnamese breed has huge, scaly legs. The hens are so heavy-footed that they often break their own eggs."
+ },
+ {
+  "set": 11,
+  "promptId": "animal-cancer-drug",
+  "text": "A chemotherapy or cancer drug used in animals",
+  "quagga": "Tigilanol tiglate",
+  "fact": "Injected straight into mast cell tumors in dogs. It comes from the seeds of the blushwood tree, found in Queensland, Australia."
+ },
+ {
+  "set": 11,
+  "promptId": "animal-joint",
+  "text": "A joint",
+  "quagga": "Gomphosis",
+  "fact": "A tooth in its socket counts as a fibrous joint, held in place by the periodontal ligament."
+ },
+ {
+  "set": 11,
+  "promptId": "small-animal-urinary-disease",
+  "text": "A urinary tract disease of dogs or cats",
+  "quagga": "Emphysematous cystitis",
+  "fact": "Bacteria such as E. coli make gas that collects in the bladder wall, where it can show up on radiographs. Diabetes is a known risk factor."
+ },
+ {
+  "set": 11,
+  "promptId": "bird-of-prey",
+  "text": "A bird of prey",
+  "quagga": "Bearded vulture",
+  "fact": "Most of its diet is bone. It drops big bones onto rocks to crack them, then swallows the pieces."
+ },
+ {
+  "set": 12,
+  "promptId": "horse-coat-color",
+  "text": "A horse coat color or pattern",
+  "quagga": "Bloody shoulder",
+  "fact": "A gray horse with a solid red patch, as if blood had spilled on it. Breeders say the Bedouin prized the mark in war mares."
+ },
+ {
+  "set": 12,
+  "promptId": "guinea-pig-disease",
+  "text": "A disease or condition of guinea pigs",
+  "quagga": "Fecal impaction",
+  "fact": "Older boars can collect soft droppings and sebum in the pouch around the anus. Someone then has the job of emptying it."
+ },
+ {
+  "set": 12,
+  "promptId": "brain-part",
+  "text": "A part of the brain",
+  "quagga": "Obex",
+  "fact": "This small point in the medulla is where the fourth ventricle narrows to the central canal. It is the spot sampled to test cattle for mad cow disease and deer for chronic wasting disease."
+ },
+ {
+  "set": 12,
+  "promptId": "emergency-drug",
+  "text": "An emergency or crash cart drug",
+  "quagga": "Methylene blue",
+  "fact": "This dye turns chocolate-colored blood red again in nitrate poisoning. The same vial can stain a laboratory slide."
+ },
+ {
+  "set": 12,
+  "promptId": "hoofed-nonruminant",
+  "text": "A hoofed mammal that is not a ruminant",
+  "quagga": "Quagga",
+  "fact": "This half-striped South African zebra died out in 1883. It was the first extinct animal to have its DNA sequenced."
+ },
+ {
+  "set": 12,
+  "promptId": "small-animal-dental-condition",
+  "text": "A dental or oral condition of dogs or cats",
+  "quagga": "Rubber jaw",
+  "fact": "Excess parathyroid hormone, often from kidney failure in young dogs, strips calcium from the skull. The jaw can become soft enough to bend."
+ },
+ {
+  "set": 12,
+  "promptId": "horse-neurologic-disease",
+  "text": "A neurologic disease of horses",
+  "quagga": "Nigropallidal encephalomalacia",
+  "fact": "Horses that graze yellow star thistle or Russian knapweed for weeks destroy matching spots on both sides of the brain. They chew but cannot eat."
+ },
+ {
+  "set": 13,
+  "promptId": "dog-diarrhea",
+  "text": "A cause of diarrhea in dogs",
+  "quagga": "Protothecosis",
+  "fact": "Prototheca is an alga that has lost its chlorophyll, so it cannot photosynthesize and lives as a colorless scavenger instead. In dogs it can cause bloody enteritis and then spread through the body."
+ },
+ {
+  "set": 13,
+  "promptId": "hound-breed",
+  "text": "A hound breed",
+  "quagga": "Otterhound",
+  "fact": "With only about 600 left in the world, the Otterhound has been called rarer than the giant panda. Its original job ended in 1978, when otters gained legal protection in Britain."
+ },
+ {
+  "set": 13,
+  "promptId": "endocrine-disease",
+  "text": "An endocrine (hormone) disease of dogs, cats or horses",
+  "quagga": "Goiter",
+  "fact": "Foals can be born with a goiter because their dams got too much iodine, often from kelp supplements. The mares themselves look perfectly healthy."
+ },
+ {
+  "set": 13,
+  "promptId": "foal-disease",
+  "text": "A disease or condition of newborn or young foals",
+  "quagga": "Lavender foal syndrome",
+  "fact": "Foals with this inherited disorder may be born with a silvery, pinkish or lavender coat, yet they can never stand. It is best known in Arabians of Egyptian bloodlines."
+ },
+ {
+  "set": 13,
+  "promptId": "animal-ligament-tendon",
+  "text": "A ligament or tendon",
+  "quagga": "Round ligament of the liver",
+  "fact": "This cord between the navel and the liver is what remains of the fetal umbilical vein. It once carried oxygen-rich blood from the placenta."
+ },
+ {
+  "set": 13,
+  "promptId": "veterinary-diagnostic-test",
+  "text": "A veterinary diagnostic test or imaging method",
+  "quagga": "California Mastitis Test",
+  "fact": "The reagent in this cowside paddle test works like dish soap. It bursts the white cells in the milk, and their DNA turns the sample into a gel."
+ },
+ {
+  "set": 13,
+  "promptId": "aquarium-fish",
+  "text": "A fish kept in home aquariums",
+  "quagga": "Weather loach",
+  "fact": "This eel-shaped loach is said to sense falling air pressure before a storm. It responds by swimming frantically or standing on end."
+ },
+ {
+  "set": 14,
+  "promptId": "insect-borne-animal-disease",
+  "text": "An animal disease spread by mosquitoes, flies or midges",
+  "quagga": "Elaeophorosis",
+  "fact": "Horse flies pass this artery worm from mule deer, which seldom look ill, to elk and sheep. Elk may go blind in eyes that look perfectly clear, while sheep get a scabby face called sorehead."
+ },
+ {
+  "set": 14,
+  "promptId": "parrot-species",
+  "text": "A parrot species",
+  "quagga": "Kea",
+  "fact": "New Zealand sheep farmers accused this mountain parrot of attacking their flocks, and bounties were paid to kill it. It has been fully protected since 1986."
+ },
+ {
+  "set": 14,
+  "promptId": "dog-orthopedic-condition",
+  "text": "An orthopedic condition of dogs",
+  "quagga": "Hypertrophic osteopathy",
+  "fact": "New bone grows along a dog's legs because of a mass somewhere else, usually in the chest. The swollen, painful limbs can be the first clue to a lung tumor."
+ },
+ {
+  "set": 14,
+  "promptId": "anti-inflammatory-drug",
+  "text": "An anti-inflammatory drug used in animals",
+  "quagga": "Dimethyl sulfoxide",
+  "fact": "DMSO is an industrial solvent that passes straight through skin and is also used on horses. A person who touches it may soon notice a garlic-like taste."
+ },
+ {
+  "set": 14,
+  "promptId": "named-artery",
+  "text": "A named artery",
+  "quagga": "Uterine artery",
+  "fact": "In a pregnant cow, this artery stops pulsing and starts to buzz. A gloved vet can feel the vibration, called fremitus, through the rectal wall."
+ },
+ {
+  "set": 14,
+  "promptId": "sheep-breed",
+  "text": "A sheep breed",
+  "quagga": "North Ronaldsay",
+  "fact": "A stone wall keeps this Orkney flock on the shore, where it lives mostly on seaweed. The sheep became so good at absorbing scarce copper that ordinary grass can poison them."
+ },
+ {
+  "set": 14,
+  "promptId": "immune-mediated-disease",
+  "text": "An immune-mediated disease of dogs or cats",
+  "quagga": "Masticatory myositis",
+  "fact": "Chewing muscles contain a fiber type that limb muscles lack. In this disease antibodies attack only those fibers, so the dog cannot open its mouth but walks normally."
+ },
+ {
+  "set": 15,
+  "promptId": "cat-sneezing-nasal-discharge",
+  "text": "A cause of sneezing or nasal discharge in cats",
+  "quagga": "Sporotrichosis",
+  "fact": "In Brazil's large cat outbreak, this fungus often reaches the lining of the nose. Infected cats can pass it to people."
+ },
+ {
+  "set": 15,
+  "promptId": "vitamin-mineral",
+  "text": "A vitamin or mineral that animals need",
+  "quagga": "Molybdenum",
+  "fact": "Animals need a trace for enzymes such as xanthine oxidase. Too much of it can leave cattle short of copper."
+ },
+ {
+  "set": 15,
+  "promptId": "pet-bird-disease",
+  "text": "A disease or condition of pet birds",
+  "quagga": "Conure bleeding syndrome",
+  "fact": "Conures such as the sun, jenday and nanday can bleed without warning. The cause is still uncertain, but low vitamin K is a leading suspect."
+ },
+ {
+  "set": 15,
+  "promptId": "horse-hoof-part",
+  "text": "A part of the horse's hoof or foot",
+  "quagga": "Frog stay",
+  "fact": "It is a ridge of horn inside the capsule, opposite the frog's central groove. You see it only when the hoof capsule is off."
+ },
+ {
+  "set": 15,
+  "promptId": "bacterial-genus",
+  "text": "A bacterial genus that causes disease in animals",
+  "quagga": "Paenibacillus",
+  "fact": "Paenibacillus larvae causes American foulbrood in honey bees. Its spores can stay viable for more than 40 years."
+ },
+ {
+  "set": 15,
+  "promptId": "veterinary-specialty",
+  "text": "A veterinary specialty",
+  "quagga": "Fish practice",
+  "fact": "The youngest practice category of its US board, ABVP. It won provisional recognition in 2023."
+ },
+ {
+  "set": 15,
+  "promptId": "wild-cat-species",
+  "text": "A wild cat species",
+  "quagga": "Kodkod",
+  "fact": "The smallest wild cat in the Americas lives in the temperate rainforests of Chile and nearby Argentina."
+ },
+ {
+  "set": 16,
+  "promptId": "wild-canid",
+  "text": "A wild member of the dog family",
+  "quagga": "Raccoon dog",
+  "fact": "Often called the only canid that hibernates. It sleeps through harsh winters, though its body temperature stays close to normal."
+ },
+ {
+  "set": 16,
+  "promptId": "cat-labored-breathing",
+  "text": "A cause of labored breathing in cats",
+  "quagga": "Potassium bromide",
+  "fact": "A seizure drug used in dogs. In cats it can set off severe asthma-like lung inflammation."
+ },
+ {
+  "set": 16,
+  "promptId": "antidote-decontamination",
+  "text": "An antidote, reversal agent or decontamination agent",
+  "quagga": "Ethanol",
+  "fact": "Ethanol, even vodka, is the old antidote for antifreeze poisoning. It keeps the same enzyme busy, so less antifreeze turns toxic."
+ },
+ {
+  "set": 16,
+  "promptId": "toy-dog-breed",
+  "text": "A toy dog breed",
+  "quagga": "Lowchen",
+  "fact": "The name is German for \"little lion\". Its traditional trim leaves a full mane and bare hindquarters."
+ },
+ {
+  "set": 16,
+  "promptId": "animal-virus",
+  "text": "A virus that infects animals",
+  "quagga": "Deformed wing virus",
+  "fact": "It cripples honey bees, leaving stubby, useless wings. The varroa mite carries it from bee to bee."
+ },
+ {
+  "set": 16,
+  "promptId": "named-vein",
+  "text": "A named vein",
+  "quagga": "Milk vein",
+  "fact": "The thick, winding vein along a dairy cow's belly drains blood, not milk, from the udder."
+ },
+ {
+  "set": 16,
+  "promptId": "pet-reptile-disease",
+  "text": "A disease or condition of pet reptiles",
+  "quagga": "Thiamine deficiency",
+  "fact": "Garter and water snakes can develop it on frozen-thawed fish, because some fish carry an enzyme that destroys thiamine."
+ },
+ {
+  "set": 17,
+  "promptId": "gundog-breed",
+  "text": "A gundog or sporting breed",
+  "quagga": "Nederlandse Kooikerhondje",
+  "fact": "Its waving white tail lured curious ducks into Dutch decoy traps. The name comes from the men who ran them."
+ },
+ {
+  "set": 17,
+  "promptId": "cat-weight-loss",
+  "text": "A cause of weight loss in cats",
+  "quagga": "Bullying by another cat",
+  "fact": "In a shared home, one cat can keep another from the bowl. The timid cat loses weight with no disease at all."
+ },
+ {
+  "set": 17,
+  "promptId": "arthropod-animal-health",
+  "text": "An arthropod that affects animal health",
+  "quagga": "Tongue-eating louse",
+  "fact": "This crustacean destroys a fish's tongue, then clamps onto the stump and takes its place."
+ },
+ {
+  "set": 17,
+  "promptId": "equine-nerve-joint-block",
+  "text": "A nerve, joint or other regional block in horses",
+  "quagga": "Sacroiliac block",
+  "fact": "The joint is so deep that most vets numb the region around it. The sciatic nerve runs nearby, so there is a small risk the horse cannot use the leg for a while."
+ },
+ {
+  "set": 17,
+  "promptId": "downer-cow-cause",
+  "text": "A cause of a downer cow",
+  "quagga": "Hypokalemia",
+  "fact": "It can follow repeated doses of the steroid isoflupredone. A badly affected cow cannot even lift her head off the ground."
+ },
+ {
+  "set": 17,
+  "promptId": "eye-medication",
+  "text": "A drug or product used in the eye",
+  "quagga": "Serum",
+  "fact": "Spun from the patient's own blood, or a donor's, these drops block the enzymes that melt a corneal ulcer."
+ },
+ {
+  "set": 17,
+  "promptId": "dog-lymph-node",
+  "text": "A lymph node of the dog",
+  "quagga": "Femoral lymph node",
+  "fact": "Most dogs do not have one. An anatomist who looked for it in 40 dogs found it in only five."
+ },
+ {
+  "set": 18,
+  "promptId": "venomous-animal",
+  "text": "A venomous animal",
+  "quagga": "Slow loris",
+  "fact": "This big-eyed primate licks a gland on its arm and mixes the secretion with saliva. Then its bite is toxic."
+ },
+ {
+  "set": 18,
+  "promptId": "dog-sudden-collapse",
+  "text": "A cause of sudden collapse in dogs",
+  "quagga": "Episodic falling syndrome",
+  "fact": "Excited Cavaliers can stiffen, bow into a \"deer-stalking\" pose and tip over while fully awake. It is inherited."
+ },
+ {
+  "set": 18,
+  "promptId": "drug-class",
+  "text": "A class of drug",
+  "quagga": "Arsenical",
+  "fact": "Melarsomine, the injection that kills adult heartworms in dogs, is an organic form of arsenic."
+ },
+ {
+  "set": 18,
+  "promptId": "cattle-sheep-poisonous-plant",
+  "text": "A plant poisonous to cattle or sheep",
+  "quagga": "Ponderosa pine",
+  "fact": "The needles can make pregnant cattle lose their calves. Sheep and deer are not affected."
+ },
+ {
+  "set": 18,
+  "promptId": "body-cell-type",
+  "text": "A type of cell in the body",
+  "quagga": "Interstitial cell of Cajal",
+  "fact": "These cells set the rhythm of the gut. Their slow electrical waves pace the muscle that pushes food along."
+ },
+ {
+  "set": 18,
+  "promptId": "hernia-displaced-organ",
+  "text": "A type of hernia or displaced organ in animals",
+  "quagga": "Epiploic foramen entrapment",
+  "fact": "Bowel slips through a natural gap near a horse's liver. Horses that crib-bite are at much higher risk."
+ },
+ {
+  "set": 18,
+  "promptId": "fish-disease",
+  "text": "A disease or parasite of fish",
+  "quagga": "Sunburn",
+  "fact": "Fish that swim near the surface of an outdoor pond can burn. Shade and water plants help protect them."
+ },
+ {
+  "set": 19,
+  "promptId": "dog-cat-fever-cause",
+  "text": "A cause of fever or a high body temperature in dogs or cats",
+  "quagga": "Hops toxicosis",
+  "fact": "Dogs that eat brewing hops, even the spent ones from a homebrew kit, can develop a malignant hyperthermia-like crisis. In the first published case series, most of the dogs were Greyhounds."
+ },
+ {
+  "set": 19,
+  "promptId": "skin-lesion-term",
+  "text": "A term for a skin lesion",
+  "quagga": "Cutaneous horn",
+  "fact": "A hard column of keratin that can stick out like an extra claw. Cats sometimes grow several at once on their footpads."
+ },
+ {
+  "set": 19,
+  "promptId": "equine-reproductive-problem",
+  "text": "A reproductive problem of mares or stallions",
+  "quagga": "Mare reproductive loss syndrome",
+  "fact": "This wave of abortions is linked to pregnant mares swallowing eastern tent caterpillars while grazing. Exactly how the caterpillars do it is still unsettled."
+ },
+ {
+  "set": 19,
+  "promptId": "dog-abnormal-bleeding",
+  "text": "A cause of abnormal bleeding in dogs",
+  "quagga": "Delayed postoperative hemorrhage",
+  "fact": "Some Greyhounds with normal clotting tests begin to bleed a day or two after routine surgery. In one trial, about 30 percent of untreated Greyhounds did so after being spayed or neutered."
+ },
+ {
+  "set": 19,
+  "promptId": "animal-protozoan",
+  "text": "A protozoan that affects animals",
+  "quagga": "Histomonas",
+  "fact": "The cause of blackhead in turkeys. It hides inside the eggs of the cecal worm, and earthworms can carry that worm to the next bird."
+ },
+ {
+  "set": 19,
+  "promptId": "patient-tube-device",
+  "text": "A tube, catheter or device placed in or on a patient",
+  "quagga": "Amplatz canine duct occluder",
+  "fact": "A small nitinol mesh plug shaped to fit a dog's patent ductus arteriosus. It is threaded in through an artery and seals the vessel without open-chest surgery."
+ },
+ {
+  "set": 19,
+  "promptId": "extinct-animal",
+  "text": "An extinct animal",
+  "quagga": "Quagga",
+  "fact": "A plains zebra with stripes only on its front half. The last one died in Amsterdam in 1883, and it later became the first extinct animal to have its DNA studied. In this game, it is also the best answer you can give."
+ },
+ {
+  "set": 20,
+  "promptId": "small-pet-mammal",
+  "text": "A small mammal kept as a pet",
+  "quagga": "Duprasi",
+  "fact": "A plump little gerbil from the northern Sahara with a club-shaped tail. It is the only species in its genus."
+ },
+ {
+  "set": 20,
+  "promptId": "dog-hind-limb-weakness",
+  "text": "A cause of hind limb weakness or paralysis in dogs",
+  "quagga": "Swimmer puppy syndrome",
+  "fact": "At the age when littermates are starting to walk, a swimmer puppy lies flat with its legs splayed out and paddles like a turtle. With early care, many learn to walk normally."
+ },
+ {
+  "set": 20,
+  "promptId": "animal-disease-fungus",
+  "text": "A fungus that causes disease in animals",
+  "quagga": "Zombie-ant fungus",
+  "fact": "It makes a carpenter ant leave its nest, climb a plant and lock its jaws onto a leaf vein. The ant dies there, and the fungus grows out of its head to shed spores."
+ },
+ {
+  "set": 20,
+  "promptId": "horse-skin-disease",
+  "text": "A skin disease of horses",
+  "quagga": "Cannon keratosis",
+  "fact": "Scaly plaques on the front of the hind cannons. The nickname stud crud came from blaming the stallion's urine, but mares get it too."
+ },
+ {
+  "set": 20,
+  "promptId": "animal-reproductive-tract-part",
+  "text": "A part of the reproductive tract",
+  "quagga": "Hemipenis",
+  "fact": "Male snakes and lizards have a pair of these tucked into the base of the tail. They use just one at a time."
+ },
+ {
+  "set": 20,
+  "promptId": "human-medicine-dangerous-pets",
+  "text": "A human medicine that is dangerous to dogs or cats",
+  "quagga": "Minoxidil",
+  "fact": "A hair-loss treatment. Cats have been poisoned just by lying on a pillow with some of the residue on it and then grooming themselves."
+ },
+ {
+  "set": 20,
+  "promptId": "flightless-bird",
+  "text": "A flightless bird",
+  "quagga": "Inaccessible Island rail",
+  "fact": "The smallest living flightless bird. It weighs about as much as a golf ball and lives only on Inaccessible Island, in the middle of the South Atlantic."
+ },
+ {
+  "set": 21,
+  "promptId": "mustelid-species",
+  "text": "A mustelid",
+  "quagga": "Zorilla",
+  "fact": "Its name comes from a Spanish word for skunk, and it sprays like one. When cornered, it may also play dead for many minutes."
+ },
+ {
+  "set": 21,
+  "promptId": "dog-cat-reproductive-problem",
+  "text": "A reproductive disease or problem of dogs or cats",
+  "quagga": "Male calico infertility",
+  "fact": "Male calico cats usually have an extra X chromosome, which is how they can be both orange and black. Nearly all of them are sterile."
+ },
+ {
+  "set": 21,
+  "promptId": "tapeworm-fluke-genus",
+  "text": "A genus of tapeworm or fluke",
+  "quagga": "Leucochloridium",
+  "fact": "It fills a snail's eyestalks with pulsing, striped sacs that look like caterpillars. A bird pecks them off and becomes the next host."
+ },
+ {
+  "set": 21,
+  "promptId": "lab-stain-or-medium",
+  "text": "A lab stain or culture medium",
+  "quagga": "Birdseed agar",
+  "fact": "It really is made with a bird-feeder seed. Cryptococcus colonies turn brown on it, while most other yeasts stay pale."
+ },
+ {
+  "set": 21,
+  "promptId": "orthopedic-implant-stabilization",
+  "text": "An orthopedic implant or method of stabilizing a bone or joint",
+  "quagga": "Fishing line",
+  "fact": "Fishing leader line, sterilized, became a standard strand for steadying a dog's torn knee. Surgeons knot it or crimp it in a loop on the outside of the joint."
+ },
+ {
+  "set": 21,
+  "promptId": "bird-not-mammal-anatomy",
+  "text": "An anatomical feature found in birds but not in mammals",
+  "quagga": "Pecten",
+  "fact": "A dark, comb-shaped fold of blood vessels sticks out into the back of a bird's eye. It is thought to feed the retina, which has no vessels of its own."
+ },
+ {
+  "set": 21,
+  "promptId": "dog-genetic-test-disease",
+  "text": "An inherited disease of dogs with a genetic test",
+  "quagga": "Musladin-Lueke syndrome",
+  "fact": "Affected Beagles have tight skin and stiff joints, so they stand on their toes like a ballerina."
+ },
+ {
+  "set": 22,
+  "promptId": "turtle-tortoise-species",
+  "text": "A turtle or tortoise species",
+  "quagga": "Mary River turtle",
+  "fact": "Algae can grow on its head like a green mohawk. It also takes in oxygen through its cloaca, which lets it stay underwater for up to three days."
+ },
+ {
+  "set": 22,
+  "promptId": "dog-cat-kidney-injury-cause",
+  "text": "A cause of kidney injury in dogs or cats",
+  "quagga": "Cream of tartar",
+  "fact": "Dogs that ate this baking ingredient, or tamarind, developed kidney injury. Those cases pointed to tartaric acid as the likely culprit in grapes and raisins."
+ },
+ {
+  "set": 22,
+  "promptId": "cattle-bloat-digestive-upset",
+  "text": "A cause of bloat or digestive upset in cattle",
+  "quagga": "Stuck on her back",
+  "fact": "A cow stuck on her back in a ditch cannot belch, because fluid covers the opening gas must leave by. Bloat can kill her even though nothing is wrong with her gut."
+ },
+ {
+  "set": 22,
+  "promptId": "cattle-sudden-death-cause",
+  "text": "A cause of sudden death in cattle",
+  "quagga": "Manure gas",
+  "fact": "Stirring a deep manure pit can release a burst of hydrogen sulfide. In high concentrations, a breath or two is enough to cause collapse."
+ },
+ {
+  "set": 22,
+  "promptId": "us-reportable-animal-disease",
+  "text": "A disease that must be reported to US animal health officials",
+  "quagga": "Rinderpest",
+  "fact": "This cattle plague was declared wiped out in 2011, only the second disease ever eradicated, after smallpox. It is still on the US list, in case it returns."
+ },
+ {
+  "set": 22,
+  "promptId": "neurologic-exam-test",
+  "text": "A test, reflex or observation in the neurologic exam",
+  "quagga": "Cotton ball test",
+  "fact": "Cotton balls are dropped in front of the patient to test its vision. They make no sound or breeze, so only a pet that sees them will follow."
+ },
+ {
+  "set": 22,
+  "promptId": "anesthesia-monitoring-value",
+  "text": "A value or sign monitored while an animal is under anesthesia",
+  "quagga": "Train-of-four",
+  "fact": "Four small electric pulses go to a nerve while staff count the muscle twitches. Missing or fading twitches show that a muscle relaxant is still working."
  }
 ]
