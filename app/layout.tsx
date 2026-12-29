@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Jersey_10, Nunito } from "next/font/google";
+import Analytics from "@/components/Analytics";
 import "./globals.css";
 
 const display = Jersey_10({ subsets: ["latin"], weight: "400", variable: "--display" });
@@ -19,5 +20,5 @@ export const viewport: Viewport = {
 const DRESS = `try{var o=localStorage.getItem("hoofbeats:outfit"),d=document.documentElement.dataset;if(o&&o!=="null"){d.dressing="";setTimeout(function(){delete d.dressing},4000)}}catch(e){}`;
 
 export default function Layout({ children }: { children: React.ReactNode }) {
-  return <html lang="en" className={`${display.variable} ${body.variable}`} suppressHydrationWarning><body><script dangerouslySetInnerHTML={{ __html: DRESS }} />{children}</body></html>;
+  return <html lang="en" className={`${display.variable} ${body.variable}`} suppressHydrationWarning><body><script dangerouslySetInnerHTML={{ __html: DRESS }} />{children}<Analytics /></body></html>;
 }
