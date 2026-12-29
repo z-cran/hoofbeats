@@ -15,12 +15,13 @@ export const TOPICS = {
 export type Topic = keyof typeof TOPICS;
 
 const PROMPTS: Partial<Record<Topic, string>> = {
-  small: "dog-hypercalcemia dog-toxic-food seizure-cause small-animal-heart",
+  small: "dog-hypercalcemia dog-toxic-food seizure-cause small-animal-heart household-toxin polyuria-polydipsia-cause terrier-breed hound-breed gundog-breed human-medicine-dangerous-pets",
   equine: "horse-colic",
   food: "ruminant",
-  infectious: "zoonosis dog-tick-borne small-animal-parasite cattle-infectious",
-  drugs: "sedation-anesthesia-drug",
-  surgery: "horse-forelimb-bone suture-pattern surgical-instrument",
+  infectious: "zoonosis dog-tick-borne small-animal-parasite cattle-infectious nematode-genus arthropod-animal-health animal-protozoan animal-disease-fungus tapeworm-fluke-genus",
+  exotics: "marsupial marine-mammal primate-species guinea-pig-disease hoofed-nonruminant wild-cat-species wild-canid venomous-animal extinct-animal small-pet-mammal mustelid-species",
+  drugs: "sedation-anesthesia-drug antidote-decontamination eye-medication",
+  surgery: "horse-forelimb-bone suture-pattern surgical-instrument eye-part digestive-tract-part animal-joint brain-part named-artery named-vein body-cell-type hernia-displaced-organ animal-reproductive-tract-part patient-tube-device orthopedic-implant-stabilization",
 };
 
 /** Checked in order, so "cattle-vaccine" is Infectious disease rather than Food animal. */
