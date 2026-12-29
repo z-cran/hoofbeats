@@ -42,9 +42,29 @@ Tiers: `h` Horse 10, `p` Painted Horse 15, `m` Mule 30, `z` Zebra 60, `o` Okapi 
 
 To add a day, create `content/set-3.ts` and add it to `SETS` in `lib/game.ts`.
 
+## References
+
+Each prompt can show a **References** list on the results page. Writers keep notes in files named `set-1.md`, `set-2.md` and so on:
+
+```
+## horse-colic
+- https://example.com/page : what it supported
+- General knowledge: everything else
+```
+
+Then rebuild `content/sources.ts`, which should not be edited by hand:
+
+```sh
+npm run sources -- path/to/notes
+```
+
+Point it at the folder with **every** set, because it replaces the whole file. It keeps only links to pages that were opened, and leaves out bullets marked as search results, unread pages or general knowledge. It then prints pages named without a link, links it left out, links that need a title in `scripts/source-titles.json`, and prompts with no references. Read that report and skim the changes before committing.
+
 ## Playtesting
 
 The results page has **Copy playtest notes**, which lists each player's answers and rejected guesses. Nothing is sent automatically. Use the rejected guesses to find missing answers.
+
+Players can also tap **This should count** beside a rejected guess to share it, copy it or open a filled-in GitHub issue. Issues are public.
 
 ## Left out on purpose
 
