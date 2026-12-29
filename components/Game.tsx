@@ -4,7 +4,7 @@ import Link from "next/link";
 import { dayNumber, easternDate, EPOCH, isDate } from "@/lib/day";
 import { getSet, KNOWN_TERMS, setForDay, setNumberOf } from "@/lib/game";
 import { checkAnswer, type Prompt } from "@/lib/match";
-import { load, loadHistory, points, recordGame, store, type Mode } from "@/lib/progress";
+import { load, loadHistory, loadLog, points, recordGame, store, type Mode } from "@/lib/progress";
 import { cue } from "@/lib/sound";
 import { ANSWER_MS, MAX_ANSWER_LENGTH, PREVIEW_MS, ROUNDS, TIERS, type Tier } from "@/lib/tiers";
 import { ChallengeBanner } from "./Challenge";
@@ -63,6 +63,7 @@ export default function Game({ set, day = null, beat = null }: { set: string | n
     // Runs in the browser only: the date and saved progress are not known at build time.
     const found = loadPuzzle(set, day);
     if (!found) return setFailed(true);
+    loadLog(); // Collects games from before the log existed, before a replay can overwrite one.
     setGame(found.saved);
     setHistory(loadHistory());
     setNow(Date.now());
@@ -133,12 +134,12 @@ export default function Game({ set, day = null, beat = null }: { set: string | n
   if (failed) return (
     <main className="center"><Clouds /><Mascot mood="curious" /><h1>{set !== null ? `There is no set ${set}` : "That day isn’t available"}</h1><p><Link className="button primary" href="/">Play today’s set</Link></p></main>
   );
-  if (!puzzle) return <main className="center"><Clouds /><Mascot mood="idle" /><p role="status">Loading today’s prompts…</p></main>;
+  if (!puzzle) return <main className="center"><Clouds /><Mascot mood="idle" /><p role="status">Loading prompts…</p></main>;
   const title = puzzle.mode === "practice" ? `Practice set ${puzzle.set}` : `Day ${puzzle.day}`;
 
   if (game.phase === "done") return (
     <Results puzzle={puzzle} title={title} results={game.results} history={history} beat={beat}
-      onReplay={puzzle.mode !== "daily" ? () => update(FRESH) : undefined} />
+      onReplay={puzzle.mode !== "daily" ? () => setGame(FRESH) : undefined} />
   );
 
   if (game.phase === "intro") return (
@@ -148,6 +149,7 @@ export default function Game({ set, day = null, beat = null }: { set: string | n
         <h1>Hoofbeats</h1>
         <p className="lede">Most people think horses. You’re after zebras.</p>
         <p>Seven veterinary prompts, {ANSWER_MS / 1000} seconds each. Any correct answer scores, and the rarer it is, the farther you get from the herd.</p>
+        {puzzle.mode === "past" && <p><b>This is a past day.</b> Your score is saved, but it won’t change your streak.</p>}
         {beat !== null && <ChallengeBanner beat={beat} />}
         <button className="primary" onClick={startRound}>Start {title.toLowerCase()}</button>
         <details><summary>How scoring works</summary>
