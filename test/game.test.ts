@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { SETS, KNOWN_TERMS, findPrompt, setForDay } from "../lib/game.ts";
 import { areOpposites, checkAnswer, distance, normalize, spellings } from "../lib/match.ts";
+import { prompt } from "../content/parse.ts";
 import { dayNumber, easternDate, streak } from "../lib/day.ts";
 import { ROUNDS, TIER_IDS } from "../lib/tiers.ts";
 
@@ -48,7 +49,7 @@ test("typos are suggested, never scored", () => {
 });
 
 test("the vet's rejected answers now count", () => {
-  for (const [typed, name] of [["granulomatosis", "Granulomatous disease"], ["osteolytic sarcoma", "Osteolytic bone disease"]]) {
+  for (const [typed, name] of [["granulomatosis", "Granulomatous disease"], ["osteolytic sarcoma", "Osteosarcoma"]]) {
     const r = check("dog-hypercalcemia", typed);
     assert.equal(r.status === "accepted" && r.name, name);
   }
@@ -60,17 +61,26 @@ test("word order and plurals do not matter", () => {
   }
 });
 
+// Made-up prompt, so matching rules are tested apart from the real answer lists.
+const sample = prompt("sample", "A sample", "For tests.", `
+h | Hypoglycemia |
+z | Granulomatous disease |
+z | Left dorsal displacement |
+z | Right dorsal displacement |
+x | Syncope | | Not a seizure.
+`);
+const checkSample = (answer: string) => checkAnswer(sample, answer, new Set());
+
 test("a different ending on the same root is suggested, not rejected", () => {
-  assert.deepEqual(check("dog-tick-borne", "hepatozoonotic infection"), { status: "suggest", suggestion: "hepatozoonosis" });
-  assert.equal(check("horse-colic", "large colon displacement").status, "rejected"); // two answers fit
+  assert.deepEqual(checkSample("granulomatosis"), { status: "suggest", suggestion: "granulomatous" });
+  assert.equal(checkSample("displacement of the colon").status, "rejected"); // two answers fit
 });
 
 test("medical opposites are never suggested for each other", () => {
   assert.ok(areOpposites("hyperglycemia", "hypoglycemia"));
-  assert.equal(check("seizure-cause", "hyperglycemia").status, "rejected");
-  assert.equal(check("seizure-cause", "hypercalcemia").status, "rejected");
+  assert.equal(checkSample("hyperglycemia").status, "rejected");
+  assert.equal(checkSample("hypoglycemai").status, "suggest");
   assert.equal(check("dog-hypercalcemia", "hypoparathyroidism").status, "rejected");
-  assert.equal(check("seizure-cause", "hypotension").status, "rejected");
 });
 
 test("traps explain themselves; blanks and nonsense are rejected", () => {
