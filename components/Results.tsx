@@ -2,9 +2,11 @@
 import Link from "next/link";
 import { useState } from "react";
 import { streak } from "@/lib/day";
+import { SETS } from "@/lib/game";
 import { ROUNDS, TIER_IDS, TIERS } from "@/lib/tiers";
 import { points, type Puzzle, type Result } from "./Game";
-import Hide from "./Hide";
+import Mascot, { Clouds, Confetti, Meadow, type Mood } from "./Mascot";
+import { Animal } from "./Pixel";
 
 type Props = { puzzle: Puzzle; title: string; results: Result[]; history: Record<string, number>; onReplay?: () => void };
 
@@ -12,6 +14,7 @@ export default function Results({ puzzle, title, results, history, onReplay }: P
   const [message, setMessage] = useState("");
   const score = points(results);
   const days = streak(history, puzzle.date);
+  const nextSet = (puzzle.set % SETS.length) + 1;
 
   const copy = async (text: string, done: string) => {
     try { await navigator.clipboard.writeText(text); setMessage(done); }
@@ -22,11 +25,19 @@ export default function Results({ puzzle, title, results, history, onReplay }: P
     ...results.map((r, i) => `${i + 1}. ${puzzle.prompts[i].text}\n   Scored: ${r.answer ?? "none"}${r.tier ? ` (${TIERS[r.tier].name})` : ""}\n   Not accepted: ${r.tried.join(", ") || "none"}`),
   ].join("\n");
 
+  const mood: Mood = score >= 400 ? "wow" : score >= 150 ? "cheer" : score > 0 ? "happy" : "console";
+  // Repeated so the parade can loop without a gap on wide screens.
+  const parade = Array.from({ length: 6 }, (_, copy) => results.map((r, i) => <Animal key={`${copy}-${i}`} kind={r.tier ?? "miss"} full />));
+
   return (
     <main className="results">
-      <div className="hero" aria-hidden="true">{results.map((r, i) => <Hide key={i} kind={r.tier ?? "miss"} seed={i} />)}</div>
+      <div className="sky" aria-hidden="true">
+        <Clouds />{score > 0 && <Confetti />}
+        <Mascot mood={mood} hat={score > 0} />
+        <Meadow><div className="parade">{parade.map((animals, i) => <div key={i}>{animals}</div>)}</div></Meadow>
+      </div>
       <section className="summary">
-        <p>{title}</p>
+        <p className="kicker">{title}</p>
         <h1><span className="num">{score}</span> points</h1>
         <p className="lede">You got {(score * 10).toLocaleString("en-US")} meters from the herd.</p>
         {!puzzle.practice && <p>{days}-day streak. New prompts at midnight Eastern.</p>}
@@ -34,21 +45,22 @@ export default function Results({ puzzle, title, results, history, onReplay }: P
           <button className="primary" onClick={() => copy(share, "Result copied. It contains no answers.")}>Copy result</button>
           <button onClick={() => copy(notes, "Playtest notes copied. They include your answers.")}>Copy playtest notes</button>
           {onReplay && <button onClick={onReplay}>Play again</button>}
-          <Link className="button" href={puzzle.practice ? "/" : `/?set=${puzzle.set === 1 ? 2 : 1}`}>{puzzle.practice ? "Today’s set" : "Practice another set"}</Link>
+          <Link className="button" href={`/?set=${nextSet}`}>{puzzle.practice ? `Practice set ${nextSet}` : "Practice another set"}</Link>
+          {puzzle.practice && <Link className="button" href="/">Today’s set</Link>}
         </div>
         <p role="status" className="note">{message}</p>
       </section>
 
-      <h2>Every answer</h2>
+      <h2 className="striped">Every answer</h2>
       {results.map((r, i) => (
-        <details key={r.promptId} className="sheet">
-          <summary><Hide kind={r.tier ?? "miss"} seed={i} />
+        <details key={r.promptId} className="sheet card">
+          <summary><Animal kind={r.tier ?? "miss"} />
             <span><small>{puzzle.prompts[i].text}</small><b>{r.answer ?? "No answer"}</b></span>
             <b className="num">{r.tier ? TIERS[r.tier].points : 0}</b></summary>
           {r.tried.length > 0 && <p>Not accepted: {r.tried.join(", ")}</p>}
           {[...TIER_IDS].reverse().map((t) => {
             const found = puzzle.prompts[i].answers.filter((a) => a.tier === t);
-            return <div key={t} className="tier-row"><h3>{TIERS[t].name}</h3>
+            return <div key={t} className="tier-row"><h3><Animal kind={t} />{TIERS[t].name}</h3>
               <p>{found.map((a, n) => <span key={a.name}><span className={a.name === r.answer ? "yours" : undefined}>{a.name}</span>{n < found.length - 1 ? ", " : ""}</span>)}
                 {found[0]?.fact && <em>{found[0].fact}</em>}</p></div>;
           })}

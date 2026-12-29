@@ -5,8 +5,10 @@ import { dayNumber, easternDate } from "@/lib/day";
 import { getSet, KNOWN_TERMS, setForDay } from "@/lib/game";
 import { checkAnswer, type Prompt } from "@/lib/match";
 import { ANSWER_MS, MAX_ANSWER_LENGTH, PREVIEW_MS, ROUNDS, TIERS, type Tier } from "@/lib/tiers";
-import Hide from "./Hide";
+import Mascot, { Burst, Clouds, Meadow, moodFor, type Mood } from "./Mascot";
+import { Animal, Hoofprint, Sprite } from "./Pixel";
 import Results from "./Results";
+import { HOOF } from "./sprites";
 
 export type Puzzle = {
   date: string; day: number; set: number; practice: boolean;
@@ -123,9 +125,9 @@ export default function Game({ set }: { set: string | null }) {
   };
 
   if (failed) return (
-    <main className="center"><h1>There is no set {set}</h1><p><Link href="/">Play today’s set</Link></p></main>
+    <main className="center"><Clouds /><Mascot mood="curious" /><h1>There is no set {set}</h1><p><Link className="button primary" href="/">Play today’s set</Link></p></main>
   );
-  if (!puzzle) return <main className="center"><p role="status">Loading today’s prompts…</p></main>;
+  if (!puzzle) return <main className="center"><Clouds /><Mascot mood="idle" /><p role="status">Loading today’s prompts…</p></main>;
   const title = puzzle.practice ? `Practice set ${puzzle.set}` : `Day ${puzzle.day}`;
 
   if (game.phase === "done") return (
@@ -135,9 +137,7 @@ export default function Game({ set }: { set: string | null }) {
 
   if (game.phase === "intro") return (
     <main className="intro">
-      <div className="hero" aria-hidden="true">
-        {(["horse", "painted", "mule", "zebra", "okapi", "quagga", "zebra"] as Tier[]).map((k, i) => <Hide key={i} kind={k} seed={i} />)}
-      </div>
+      <div className="sky" aria-hidden="true"><Clouds /><Mascot mood="idle" /><Meadow /></div>
       <div className="intro-copy">
         <h1>Hoofbeats</h1>
         <p className="lede">Most people think horses. You’re after zebras.</p>
@@ -145,7 +145,7 @@ export default function Game({ set }: { set: string | null }) {
         <button className="primary" onClick={startRound}>Start {title.toLowerCase()}</button>
         <details><summary>How scoring works</summary>
           <ul className="tiers">{Object.entries(TIERS).map(([id, t]) => (
-            <li key={id}><Hide kind={id as Tier} seed={2} /><b>{t.name}</b><span>{t.blurb}</span><b className="num">{t.points}</b></li>))}
+            <li key={id}><Animal kind={id as Tier} /><b>{t.name}</b><span>{t.blurb}</span><b className="num">{t.points}</b></li>))}
           </ul>
           <p>Wrong guesses are free until time runs out. Your first accepted answer is final.</p>
         </details>
@@ -156,21 +156,28 @@ export default function Game({ set }: { set: string | null }) {
 
   const last = game.results.at(-1);
   const tier = last?.tier ? TIERS[last.tier] : null;
+  const mood: Mood = game.phase === "feedback" ? moodFor(last?.tier ?? null)
+    : game.phase === "preview" ? "idle" : suggestion ? "curious" : left <= 5000 ? "worried" : "alert";
   return (
     <main className="play">
-      <header>
-        <span>{title}</span>
-        <span className="num">{(points(game.results) * 10).toLocaleString("en-US")} m from the herd</span>
-      </header>
       <div className="strip" role="img" aria-label={`Round ${round + 1} of ${ROUNDS}`}>
         {Array.from({ length: ROUNDS }, (_, i) => {
           const r = game.results[i];
-          return <div key={i} className={i === round ? "slot current" : "slot"}>
-            <Hide kind={r ? r.tier ?? "miss" : "empty"} seed={i} /></div>;
+          return <div key={i} className={`slot${i === round ? " current" : ""}${r ? " done" : ""}`}>
+            {r ? <Animal kind={r.tier ?? "miss"} /> : <Hoofprint current={i === round} />}</div>;
         })}
       </div>
+      <header>
+        <span><b>{title}</b><small aria-hidden="true">Round {round + 1} of {ROUNDS}</small></span>
+        <div className={`perch ${game.phase === "feedback" ? `got-${last?.tier ?? "miss"}` : ""}`} aria-hidden="true">
+          {game.phase === "feedback" && last?.tier && <Burst tier={last.tier} />}
+          <Mascot mood={mood} />
+        </div>
+        <span><b className="num">{(points(game.results) * 10).toLocaleString("en-US")} m</b> <small>from the herd</small></span>
+      </header>
 
-      <section className="prompt">
+      <section className="prompt card">
+        <div className={`hooves is-${mood}`} aria-hidden="true"><Sprite grid={HOOF} /><Sprite grid={HOOF} /></div>
         <p className="scope">Name</p>
         <h1>{prompt?.text}</h1>
         <p className="scope">{prompt?.scope}</p>
@@ -181,10 +188,10 @@ export default function Game({ set }: { set: string | null }) {
       {game.phase === "answering" && (
         <section className="answer">
           <div className={left <= 5000 ? "clock hot" : "clock"} role="timer" aria-label={`${Math.ceil(left / 1000)} seconds left`}>
-            <i style={{ transform: `scaleX(${left / ANSWER_MS})` }} /><b className="num">{Math.ceil(left / 1000)}</b>
+            <span className="track"><i style={{ transform: `translateX(${(left / ANSWER_MS - 1) * 100}%)` }} /></span><b className="num">{Math.ceil(left / 1000)}</b>
           </div>
           {suggestion ? (
-            <div className="suggest" role="alertdialog" aria-label="Spelling suggestion">
+            <div className="suggest card" role="alertdialog" aria-label="Spelling suggestion">
               <p>You typed “{draft}”. Did you mean <b>{suggestion}</b>?</p>
               <button className="primary" autoFocus onClick={() => { const s = suggestion; setSuggestion(null); submit(s); }}>Yes, submit it</button>
               {expired
@@ -204,8 +211,8 @@ export default function Game({ set }: { set: string | null }) {
       )}
 
       {game.phase === "feedback" && last && (
-        <section className="feedback" aria-live="polite">
-          <Hide kind={last.tier ?? "miss"} seed={round} />
+        <section className={`feedback card tier-${last.tier ?? "miss"}`} aria-live="polite">
+          <div className="stage" aria-hidden="true"><Animal kind={last.tier ?? "miss"} full /></div>
           <div>
             <h2>{tier ? tier.name : "No answer"}</h2>
             <p className="num gain">{tier ? `+${tier.points}` : "+0"}</p>
@@ -215,6 +222,7 @@ export default function Game({ set }: { set: string | null }) {
           <button ref={next} className="primary" onClick={advance}>{game.results.length < ROUNDS ? "Next prompt" : "See results"}</button>
         </section>
       )}
+      <Meadow><div className="herd">{game.results.map((r, i) => <Animal key={i} kind={r.tier ?? "miss"} full />)}</div></Meadow>
     </main>
   );
 }

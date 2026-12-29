@@ -27,6 +27,7 @@ Every push to `main` runs `.github/workflows/pages.yml`, which tests, builds a s
 - `content/set-*.ts`: the prompts and answers. Days cycle through the sets, changing at midnight US Eastern.
 - `lib/match.ts`: answer checking. Exact names and aliases score. Near misses only produce a "Did you mean…?", and opposites such as hypo/hyper are never suggested for each other.
 - `components/Game.tsx`: rounds and timer. Everything runs in the browser, including answer checks; progress and streaks stay there too.
+- `components/sprites.ts`: all the pixel art, drawn as text grids. `Mascot.tsx` animates the zebra and `Pixel.tsx` turns grids into inline SVG.
 
 ## Editing answers
 
