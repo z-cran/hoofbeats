@@ -1,0 +1,9 @@
+.box { border-top:2px solid var(--lilac); }
+.box > .summary { display:list-item; list-style-position:inside; padding-block:.6rem; }
+.summary small { display:inline; margin-left:.3rem; font-weight:700; color:var(--dim); }
+.box p { color:var(--dim); font-size:.9375rem; line-height:1.4; }
+.box ul { list-style:none; padding:.3rem 0 .6rem; }
+.box li { line-height:1.35; }
+.box li a { position:relative; display:block; min-height:2.75rem; padding-block:.4rem; text-decoration:none; overflow-wrap:anywhere; }
+.box li b { font-weight:700; text-decoration:underline; text-underline-offset:2px; }
+.box li small { display:block; font-weight:500; font-size:.9375rem; color:var(--dim); }
