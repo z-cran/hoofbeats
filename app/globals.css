@@ -30,19 +30,16 @@ button:active,.button:active { transform:translateY(3px); }
 
 /* Sprites */
 .px { display:block; flex:none; width:calc(var(--w)*var(--px)); height:calc(var(--h)*var(--px)); shape-rendering:crispEdges; overflow:visible; }
-.tail-b,.lids { opacity:0; }
-.tail-a { animation:hide 1.6s step-end infinite; } .tail-b { animation:show 1.6s step-end infinite; }
+.lids { opacity:0; }
 .eyes { animation:blink-open 4.6s step-end infinite; } .lids { animation:blink-shut 4.6s step-end infinite; }
 .head { animation:breathe 1.6s step-end infinite; } .mane { animation:breathe 1.6s .2s step-end infinite reverse; }
 .ear-l { animation:flick-l 5.3s 1s step-end infinite; } .ear-r { animation:flick-r 7.1s 2s step-end infinite; }
 .leg-r { animation:tap 3.7s step-end infinite; } .leg-l { animation:tap 3.7s 1.9s step-end infinite; }
 .arm-l,.arm-r { animation:breathe .3s step-end infinite; } .arm-r { animation-delay:.15s; }
 .bob { animation:breathe 1s step-end infinite; } .sweat { animation:drip 1s step-end infinite; }
-.is-cheer :is(.tail-a,.tail-b),.is-wow :is(.tail-a,.tail-b),.is-happy :is(.tail-a,.tail-b) { animation-duration:.4s; }
 .is-worried :is(.ear-l,.ear-r),.is-console :is(.ear-l,.ear-r) { animation:none; transform:translateY(3px); }
 .is-alert :is(.ear-l,.ear-r) { animation:none; transform:translateY(-1px); }
 .is-worried .head { animation:shiver .24s step-end infinite; }
-@keyframes show { 0%{opacity:0} 50%{opacity:1} } @keyframes hide { 0%{opacity:1} 50%{opacity:0} }
 @keyframes blink-open { 0%,97%{opacity:1} 93%{opacity:0} } @keyframes blink-shut { 0%,97%{opacity:0} 93%{opacity:1} }
 @keyframes breathe { 0%{transform:none} 50%{transform:translateY(1px)} }
 @keyframes flick-l { 0%,90%,96%{transform:none} 86%,93%{transform:translate(-1px,1px)} }

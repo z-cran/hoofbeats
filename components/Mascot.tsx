@@ -3,7 +3,7 @@ import { TIER_IDS, type Tier } from "@/lib/tiers";
 import { Px, Sprite } from "./Pixel";
 import {
   ARM, BLOSSOM, BLUSH, BROW, CLOUD, EAR, EYES, FLOWER, HAT, HEAD_FRONT, HEART, LEG, MANE, MASCOT_H, MASCOT_W, mirrored, MOUTH,
-  NOSTRILS, QUESTION, SPARKLE, STAR, STETHOSCOPE, SWEAT, TAIL, TORSO, TULIP,
+  NOSTRILS, QUESTION, SPARKLE, STAR, STETHOSCOPE, SWEAT, TORSO, TULIP,
 } from "./sprites";
 
 export type Mood = "idle" | "alert" | "curious" | "worried" | "happy" | "cheer" | "wow" | "console";
@@ -33,8 +33,6 @@ export default function Mascot({ mood, hat = false }: { mood: Mood; hat?: boolea
   return (
     <svg className={`px mascot is-${mood}`} viewBox={`0 0 ${MASCOT_W} ${MASCOT_H}`} aria-hidden="true"
       style={{ "--w": MASCOT_W, "--h": MASCOT_H } as CSSProperties}>
-      <Px grid={TAIL[0]} x={24} y={32} className="tail-a" />
-      <Px grid={TAIL[1]} x={24} y={29} className="tail-b" />
       <Px grid={TORSO} y={30} />
       <Px grid={LEG} x={8} y={39} className="leg-l" />
       <Px grid={LEG} x={17} y={39} className="leg-r" />
