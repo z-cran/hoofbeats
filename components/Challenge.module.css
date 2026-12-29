@@ -1,0 +1,12 @@
+.banner { --px:2px; --edge:var(--ink); display:grid; grid-template-columns:auto 1fr auto; gap:.8rem; align-items:center; background:var(--butter); padding:.7rem .9rem; width:calc(100% - 6px); max-width:26rem; line-height:1.35; }
+.banner h2 { font-size:1.75rem; margin-bottom:.15rem; }
+.banner b { font-size:1.25rem; }
+.small { font-size:.9375rem; text-wrap:balance; }
+.outcome,.invite { --px:2px; display:grid; gap:.5rem; justify-items:center; width:calc(100% - 6px); max-width:28rem; margin-block:.6rem; line-height:1.4; }
+.outcome { --edge:var(--ink); }
+.win { background:var(--butter); } .tie { background:var(--mint); } .lose { background:var(--lilac); }
+.title { display:flex; gap:.7rem; align-items:center; justify-content:center; } .title h2 { font-size:2rem; }
+.outcome p,.invite p { text-wrap:balance; }
+.send { display:grid; justify-items:center; gap:.4rem; width:100%; }
+.send input { width:100%; font-size:1rem; }
+.status { font-weight:700; } .status:empty { display:none; }

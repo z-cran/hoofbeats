@@ -12,6 +12,7 @@ import Mascot, { Burst, Clouds, Meadow, moodFor, type Mood } from "./Mascot";
 import Menu from "./Menu";
 import { Animal, Hoofprint, Sprite } from "./Pixel";
 import Results from "./Results";
+import { MuteButton } from "./SoundToggle";
 import { HOOF } from "./sprites";
 
 export type Puzzle = {
@@ -148,7 +149,7 @@ export default function Game({ set, day = null, beat = null }: { set: string | n
         <h1>Hoofbeats</h1>
         <p className="lede">Most people think horses. You’re after zebras.</p>
         <p>Seven veterinary prompts, {ANSWER_MS / 1000} seconds each. Any correct answer scores, and the rarer it is, the farther you get from the herd.</p>
-        {beat !== null && <ChallengeBanner beat={beat} />}
+        {beat !== null && <ChallengeBanner beat={beat} mode={puzzle.mode} />}
         <button className="primary" onClick={startRound}>Start {title.toLowerCase()}</button>
         <details><summary>How scoring works</summary>
           <ul className="tiers">{Object.entries(TIERS).map(([id, t]) => (
@@ -175,6 +176,7 @@ export default function Game({ set, day = null, beat = null }: { set: string | n
             {r ? <Animal kind={r.tier ?? "miss"} /> : <Hoofprint current={i === round} />}</div>;
         })}
       </div>
+      <MuteButton />
       <header>
         <span><b>{title}</b><small aria-hidden="true">Round {round + 1} of {ROUNDS}</small></span>
         <div className={`perch ${game.phase === "feedback" ? `got-${last?.tier ?? "miss"}` : ""}`} aria-hidden="true">

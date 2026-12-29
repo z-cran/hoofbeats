@@ -4,7 +4,7 @@ import { useState } from "react";
 import { streak } from "@/lib/day";
 import { points } from "@/lib/progress";
 import { ROUNDS, TIER_IDS, TIERS } from "@/lib/tiers";
-import { ChallengeResult } from "./Challenge";
+import { ChallengeOutcome, ChallengeResult } from "./Challenge";
 import type { Puzzle, Result } from "./Game";
 import Mascot, { Clouds, Confetti, Meadow, type Mood } from "./Mascot";
 import Menu from "./Menu";
@@ -43,6 +43,7 @@ export default function Results({ puzzle, title, results, history, beat, onRepla
         <p className="kicker">{title}</p>
         <h1><span className="num">{score}</span> points</h1>
         <p className="lede">You got {(score * 10).toLocaleString("en-US")} meters from the herd.</p>
+        <ChallengeOutcome puzzle={puzzle} score={score} beat={beat} />
         {puzzle.mode === "daily" && <p>{days}-day streak. New prompts at midnight Eastern.</p>}
         <div className="actions">
           <button className="primary" onClick={() => copy(share, "Result copied. It contains no answers.")}>Copy result</button>
