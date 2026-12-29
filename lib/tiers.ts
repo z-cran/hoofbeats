@@ -11,5 +11,5 @@ export type Tier = keyof typeof TIERS;
 export const TIER_IDS = Object.keys(TIERS) as Tier[];
 export const ROUNDS = 7;
 export const PREVIEW_MS = 3_000;
-export const ANSWER_MS = 25_000;
+export const ANSWER_MS = 45_000;
 export const MAX_ANSWER_LENGTH = 120;

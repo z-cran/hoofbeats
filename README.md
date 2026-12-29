@@ -1,6 +1,6 @@
 # Hoofbeats
 
-A daily category game for veterinary professionals and students. Seven prompts, 25 seconds each. Any correct answer scores, and rarer answers score more: common ones are horses, rare ones are zebras.
+A daily category game for veterinary professionals and students. Seven prompts, 45 seconds each. Any correct answer scores, and rarer answers score more: common ones are horses, rare ones are zebras.
 
 > **Prototype.** The answers and tiers are drafts and have not been reviewed by a veterinarian.
 
