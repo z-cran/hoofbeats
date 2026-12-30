@@ -15,13 +15,13 @@ export const TOPICS = {
 export type Topic = keyof typeof TOPICS;
 
 const PROMPTS: Partial<Record<Topic, string>> = {
-  small: "dog-hypercalcemia dog-toxic-food seizure-cause small-animal-heart household-toxin polyuria-polydipsia-cause terrier-breed hound-breed gundog-breed human-medicine-dangerous-pets",
-  equine: "horse-colic",
-  food: "ruminant",
-  infectious: "zoonosis dog-tick-borne small-animal-parasite cattle-infectious nematode-genus arthropod-animal-health animal-protozoan animal-disease-fungus tapeworm-fluke-genus",
-  exotics: "marsupial marine-mammal primate-species guinea-pig-disease hoofed-nonruminant wild-cat-species wild-canid venomous-animal extinct-animal small-pet-mammal mustelid-species",
-  drugs: "sedation-anesthesia-drug antidote-decontamination eye-medication",
-  surgery: "horse-forelimb-bone suture-pattern surgical-instrument eye-part digestive-tract-part animal-joint brain-part named-artery named-vein body-cell-type hernia-displaced-organ animal-reproductive-tract-part patient-tube-device orthopedic-implant-stabilization",
+  small: "dog-hypercalcemia dog-toxic-food seizure-cause small-animal-heart household-toxin polyuria-polydipsia-cause terrier-breed hound-breed gundog-breed human-medicine-dangerous-pets dog-coat-color-pattern working-dog-breed dog-job-sport",
+  equine: "horse-colic horse-tack-equipment horse-gait-movement",
+  food: "ruminant camelid-disease mastitis-organism livestock-forage-crop",
+  infectious: "zoonosis dog-tick-borne small-animal-parasite cattle-infectious nematode-genus arthropod-animal-health animal-protozoan animal-disease-fungus tapeworm-fluke-genus tick-species foodborne-illness-cause",
+  exotics: "marsupial marine-mammal primate-species guinea-pig-disease hoofed-nonruminant wild-cat-species wild-canid venomous-animal extinct-animal small-pet-mammal mustelid-species shark-ray-species deer-species antelope-species waterfowl-species wildlife-disease honeybee-disease-pest hibernating-animal rat-mouse-hamster-disease",
+  drugs: "sedation-anesthesia-drug antidote-decontamination eye-medication disinfectant-antiseptic iv-fluid-blood-product skin-ear-medication drug-administration-route",
+  surgery: "horse-forelimb-bone suture-pattern surgical-instrument eye-part digestive-tract-part animal-joint brain-part named-artery named-vein body-cell-type hernia-displaced-organ animal-reproductive-tract-part patient-tube-device orthopedic-implant-stabilization heart-part respiratory-tract-part animal-body-gland kidney-urinary-tract-part small-animal-nerve-block anesthesia-complication",
 };
 
 /** Checked in order, so "cattle-vaccine" is Infectious disease rather than Food animal. */
